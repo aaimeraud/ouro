@@ -22,6 +22,19 @@ export const en = {
     nameTooltip: "But you can call me",
     description: "Looking for an apprenticeship in software development",
     jobTitle: "Junior Full-Stack Developer",
+    openTo: "Open to an apprenticeship",
+  },
+  theme: {
+    toLight: "Switch to light mode",
+    toDark: "Switch to dark mode",
+  },
+  activity: {
+    title: "Activity",
+    contributions: "contributions this year",
+    less: "Less",
+    more: "More",
+    cell: "contributions on",
+    sample: "sample data",
   },
   about: {
     highlight: "Constantly growing.",
@@ -159,6 +172,7 @@ export const en = {
       ". I may not respond to your message, please don't take it personally.",
     commitLabel: "Last commit",
     commitTitle: "See the latest commit on main",
+    localTime: "Paris",
   },
 };
 

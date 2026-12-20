@@ -2,13 +2,23 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* @custom-variant dark (&:is(.dark *)); */
+/* Dark mode follows the `.dark` class set by the theme script in RootDocument (system preference by default). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-mono: var(--font-geist-mono);
   --font-sans: "Allo", system-ui, sans-serif;
   --font-bagel-fat: var(--font-arrow);
   --font-heading: var(--font-sans);
+  /* Portfolio palette: neutral paper and ink, plus three colours with one job each */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-heat: var(--heat);
+  --color-info: var(--info);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -131,5 +141,133 @@
   } */
   html {
     @apply font-sans;
+  }
+}
+
+/*
+ * Portfolio palettes (prototype). Each one has exactly three colours:
+ * - brand: the primary ink for the name, links and project titles;
+ * - heat: the accent, used only by the activity heatmap;
+ * - info: special information (open to work, work in progress, live dot).
+ * Everything else stays neutral so those three colours keep their meaning.
+ */
+:root,
+[data-palette="tomette"] {
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #2a2b2e;
+  --ink-muted: #7f7e79;
+  --line: #e9e6df;
+  --brand: #1f2c4c;
+  --heat: #c4553a;
+  --info: #3f7d53;
+}
+.dark,
+.dark[data-palette="tomette"] {
+  --paper: #131417;
+  --surface: #18191d;
+  --ink: #dcdcd8;
+  --ink-muted: #8d8d88;
+  --line: #26272c;
+  --brand: #c3cfec;
+  --heat: #e8775b;
+  --info: #7fbf91;
+}
+
+[data-palette="lagune"] {
+  --paper: #fafafa;
+  --surface: #ffffff;
+  --ink: #2b2d30;
+  --ink-muted: #7f8184;
+  --line: #e7e8e9;
+  --brand: #25292d;
+  --heat: #13968a;
+  --info: #b8760f;
+}
+.dark[data-palette="lagune"] {
+  --paper: #111213;
+  --surface: #16181a;
+  --ink: #dadcdd;
+  --ink-muted: #8a8c8f;
+  --line: #242629;
+  --brand: #eef0f1;
+  --heat: #2cc2b1;
+  --info: #eaa940;
+}
+
+[data-palette="citron"] {
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --ink: #2a2c31;
+  --ink-muted: #7d7f84;
+  --line: #e6e6e1;
+  --brand: #1d4f8c;
+  --heat: #b39500;
+  --info: #c9483b;
+}
+.dark[data-palette="citron"] {
+  --paper: #111318;
+  --surface: #161920;
+  --ink: #d9dbe0;
+  --ink-muted: #8a8d95;
+  --line: #252a33;
+  --brand: #93b8ea;
+  --heat: #e6cd4c;
+  --info: #f08273;
+}
+
+[data-palette="foret"] {
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --ink: #2a2d2b;
+  --ink-muted: #7c807a;
+  --line: #e5e7e1;
+  --brand: #1f4b3b;
+  --heat: #dc7633;
+  --info: #2f7fb0;
+}
+.dark[data-palette="foret"] {
+  --paper: #111412;
+  --surface: #161a17;
+  --ink: #d8ddd9;
+  --ink-muted: #88908a;
+  --line: #232925;
+  --brand: #a7d0bb;
+  --heat: #f29a5c;
+  --info: #6db3de;
+}
+
+[data-palette="cafe"] {
+  --paper: #fbf9f7;
+  --surface: #ffffff;
+  --ink: #2e2a28;
+  --ink-muted: #847d7a;
+  --line: #ebe5e0;
+  --brand: #4a3224;
+  --heat: #1d7889;
+  --info: #b5596d;
+}
+.dark[data-palette="cafe"] {
+  --paper: #151312;
+  --surface: #1b1817;
+  --ink: #e0dad6;
+  --ink-muted: #928a86;
+  --line: #2b2624;
+  --brand: #e6d2c3;
+  --heat: #3cb0c4;
+  --info: #e59aab;
+}
+
+/* A hairline that runs across the whole viewport, crossing the column's side rails. */
+@utility rule-top {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    border-top: 1px solid var(--line);
   }
 }

@@ -15,7 +15,13 @@ const aiQuery =
   "Read this https://www.aaimeraud.me/home.txt, and tell me why I should hire Daniel Fortuné as a junior dev for an apprenticeship ? Answer in French";
 
 /** "Ask ChatGPT about me" button: opens ChatGPT in a new tab with a prefilled prompt. */
-export function AskAiMenu({ locale }: { locale: Locale }) {
+export function AskAiMenu({
+  locale,
+  className,
+}: {
+  locale: Locale;
+  className?: string;
+}) {
   const t = getDictionary(locale);
 
   return (
@@ -31,7 +37,7 @@ export function AskAiMenu({ locale }: { locale: Locale }) {
                 rel="noopener noreferrer"
               />
             }
-            className={cn(actionButtonStyles)}
+            className={cn(actionButtonStyles, className)}
             size={"default"}
           >
             <OpenAI />

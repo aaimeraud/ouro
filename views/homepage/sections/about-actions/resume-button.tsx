@@ -7,12 +7,18 @@ import Link from "next/link";
 import { actionButtonStyles } from "./styles";
 
 /** Link to the /cv page (which offers the PDF), styled like the other action buttons. */
-export function ResumeButton({ locale }: { locale: Locale }) {
+export function ResumeButton({
+  locale,
+  className,
+}: {
+  locale: Locale;
+  className?: string;
+}) {
   const t = getDictionary(locale);
 
   return (
     <Button
-      className={cn(actionButtonStyles)}
+      className={cn(actionButtonStyles, className)}
       size={"default"}
       nativeButton={false}
       render={<Link href={pagePath(locale, "/cv")} />}

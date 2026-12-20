@@ -1,6 +1,8 @@
-import { getJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
+import PaletteSwitcher from "@/components/custom/home/PaletteSwitcher";
 import type { Locale } from "@/lib/i18n/config";
+import { getJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import About from "@/views/homepage/sections/about.section";
+import Activity from "@/views/homepage/sections/activity.section";
 import Footer from "@/views/homepage/sections/footer.section";
 import Profile from "@/views/homepage/sections/profile.section";
 import Projects from "@/views/homepage/sections/projects.section";
@@ -11,17 +13,22 @@ type HomepageProps = {
 
 export default function Homepage({ locale }: HomepageProps) {
   return (
-    <main className="m-auto flex max-w-lg flex-col gap-8 p-5 transition-all duration-150 selection:bg-blue-600 selection:text-blue-50 md:max-w-3xl lg:max-w-4xl xl:max-w-6xl">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(getJsonLd(locale)),
-        }}
-      />
-      <Profile profilePicture={true} locale={locale} />
-      <About locale={locale} />
-      <Projects locale={locale} />
-      <Footer locale={locale} />
-    </main>
+    // overflow-x-clip keeps the full-width hairlines from adding a horizontal scrollbar
+    <div className="bg-paper text-ink selection:bg-heat/20 min-h-dvh overflow-x-clip transition-colors duration-200">
+      <main className="border-line mx-auto min-h-dvh max-w-[608px] border-x px-6 sm:px-10">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getJsonLd(locale)),
+          }}
+        />
+        <Profile locale={locale} />
+        <About locale={locale} />
+        <Activity locale={locale} />
+        <Projects locale={locale} />
+        <Footer locale={locale} />
+      </main>
+      <PaletteSwitcher />
+    </div>
   );
 }

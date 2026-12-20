@@ -1,3 +1,5 @@
+import DitherPortrait from "@/components/custom/home/DitherPortrait";
+import ThemeToggle from "@/components/custom/home/ThemeToggle";
 import {
   Tooltip,
   TooltipContent,
@@ -6,68 +8,55 @@ import {
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
-import Image from "next/image";
 
 type ProfileProps = {
-  profilePicture?: boolean;
   locale: Locale;
 };
 
-const Profile = ({ profilePicture = false, locale }: ProfileProps) => {
-  const { profile: t } = getDictionary(locale);
+const Profile = ({ locale }: ProfileProps) => {
+  const t = getDictionary(locale);
+  const { profile } = aaimeraud;
 
   return (
-    <section className="w-full">
-      <div className="flex h-full flex-col items-start gap-5 text-neutral-800 dark:text-neutral-50">
-        {profilePicture && (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <div className="w-15 overflow-hidden rounded-full border-2 border-neutral-300 transition-all duration-150 ease-in-out hover:border-blue-600">
-                  <Image
-                    src={aaimeraud.profile.portrait}
-                    alt={`${t.portraitAlt} ${aaimeraud.profile.username}`}
-                    width={500}
-                    height={500}
-                    loading="eager"
-                    className=""
-                  />
-                </div>
-              }
-            />
-            <TooltipContent
-              className={"text-center"}
-              side="right"
-              sideOffset={10}
-            >
-              {t.portraitTooltip}
-            </TooltipContent>
-          </Tooltip>
-        )}
+    <section className="flex items-start gap-4 pt-14 pb-8">
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <div>
+              <DitherPortrait
+                src={profile.portrait}
+                alt={`${t.profile.portraitAlt} ${profile.username}`}
+              />
+            </div>
+          }
+        />
+        <TooltipContent side="right" sideOffset={10}>
+          {t.profile.portraitTooltip}
+        </TooltipContent>
+      </Tooltip>
 
-        <div className="flex flex-col">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <h1 className="w-fit text-xl font-bold tracking-tight text-neutral-800 lg:text-3xl dark:text-neutral-200">
-                  {aaimeraud.profile.username}
-                </h1>
-              }
-            />
-            <TooltipContent
-              className={"text-center"}
-              side="right"
-              sideOffset={10}
-            >
-              {t.nameTooltip}{" "}
-              <span className="font-bold">{aaimeraud.profile.fname}</span>
-            </TooltipContent>
-          </Tooltip>
-          <span className="text-sm tracking-tight text-neutral-600 dark:text-neutral-400">
-            {t.description}
-          </span>
-        </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-0.5">
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <h1 className="text-brand w-fit text-[22px] leading-tight font-semibold tracking-tight">
+                {profile.username}
+              </h1>
+            }
+          />
+          <TooltipContent side="right" sideOffset={10}>
+            {t.profile.nameTooltip}{" "}
+            <span className="font-bold">{profile.fname}</span>
+          </TooltipContent>
+        </Tooltip>
+        <p className="text-ink-muted text-sm">{t.profile.jobTitle} · Paris</p>
+        <p className="bg-info/10 text-info mt-1 inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
+          <span className="bg-info size-1.5 rounded-full" aria-hidden />
+          {t.profile.openTo}
+        </p>
       </div>
+
+      <ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />
     </section>
   );
 };

@@ -19,6 +19,19 @@ export const fr: Dictionary = {
     nameTooltip: "Mais tu peux m'appeler",
     description: "En recherche d'une alternance en développement logiciel",
     jobTitle: "Développeur full-stack junior",
+    openTo: "Ouvert à une alternance",
+  },
+  theme: {
+    toLight: "Passer en mode clair",
+    toDark: "Passer en mode sombre",
+  },
+  activity: {
+    title: "Activité",
+    contributions: "contributions en un an",
+    less: "Moins",
+    more: "Plus",
+    cell: "contributions le",
+    sample: "données d'exemple",
   },
   about: {
     highlight: "En constante évolution.",
@@ -158,5 +171,6 @@ export const fr: Dictionary = {
       ". Je ne répondrai peut-être pas à ton message, ne le prends pas personnellement.",
     commitLabel: "Dernier commit",
     commitTitle: "Voir le dernier commit sur main",
+    localTime: "Paris",
   },
 };

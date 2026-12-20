@@ -16,6 +16,22 @@ const arrow = M_PLUS_Rounded_1c({
   subsets: ["latin"],
 });
 
+/**
+ * Runs before the first paint so the page never flashes the wrong theme:
+ * a saved choice wins, otherwise the system preference decides.
+ * The palette attribute only exists while the redesign prototype is reviewed.
+ */
+const themeScript = `(() => {
+  try {
+    const root = document.documentElement;
+    const theme = localStorage.getItem("theme");
+    const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.classList.toggle("dark", dark);
+    const palette = localStorage.getItem("palette");
+    if (palette) root.dataset.palette = palette;
+  } catch {}
+})();`;
+
 type RootDocumentProps = {
   lang: Locale;
   children: ReactNode;
@@ -30,8 +46,12 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
     <html
       lang={lang}
       className={`${geistMono.variable} ${arrow.variable} antialiased`}
+      // The theme script changes the class and data-palette before React hydrates
+      suppressHydrationWarning
     >
       <body className="bg-neutral-50 dark:bg-neutral-900">
+        {/* First in <body>: a blocking inline script, so it runs before anything paints */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>

@@ -72,6 +72,7 @@ export const fr: Dictionary = {
     },
     sheet: {
       counter: "Projet",
+      previous: "Précédent",
       upNext: "Ensuite",
       note: "En aparté",
       type: "Type",

@@ -1,5 +1,5 @@
 import ProjectList from "@/components/custom/home/ProjectList";
-import PageShell, { Row } from "@/components/custom/PageShell";
+import PageShell from "@/components/custom/PageShell";
 import {
   SubpageNav,
   SubpageSection,
@@ -73,47 +73,45 @@ export default function CvPage({ locale }: CvProps) {
 
   return (
     <PageShell>
-      <Row>
-        <SubpageNav locale={locale} path="/cv" backLabel={t.back}>
-          <a
-            href={RESUME_PDF}
-            className={cn(quietActionStyles, "inline-flex items-center border")}
-          >
-            <FileDown className="size-4" aria-hidden />
-            {t.download}
-          </a>
-        </SubpageNav>
+      <SubpageNav locale={locale} path="/cv" backLabel={t.back}>
+        <a
+          href={RESUME_PDF}
+          className={cn(quietActionStyles, "inline-flex items-center border")}
+        >
+          <FileDown className="size-4" aria-hidden />
+          {t.download}
+        </a>
+      </SubpageNav>
 
-        <header className="flex flex-col gap-2 pb-10">
-          <h1 className={styles.h1}>{cv.name}</h1>
-          <span className={styles.subtitle}>
-            {cv.headline[locale]} · {cv.location[locale]}
-          </span>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
-            <li>
+      <header className="flex flex-col gap-2 pb-10">
+        <h1 className={styles.h1}>{cv.name}</h1>
+        <span className={styles.subtitle}>
+          {cv.headline[locale]} · {cv.location[locale]}
+        </span>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
+          <li>
+            <a
+              href={`mailto:${cv.email}`}
+              className="text-ink-muted hover:text-brand transition-colors"
+            >
+              {cv.email}
+            </a>
+          </li>
+          {cv.links.map((link) => (
+            <li key={link.url}>
               <a
-                href={`mailto:${cv.email}`}
-                className="text-ink-muted hover:text-brand transition-colors"
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-muted hover:text-brand inline-flex items-center gap-0.5 transition-colors"
               >
-                {cv.email}
+                {link.label}
+                <ArrowUpRight className="size-3 opacity-50" aria-hidden />
               </a>
             </li>
-            {cv.links.map((link) => (
-              <li key={link.url}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-muted hover:text-brand inline-flex items-center gap-0.5 transition-colors"
-                >
-                  {link.label}
-                  <ArrowUpRight className="size-3 opacity-50" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </header>
-      </Row>
+          ))}
+        </ul>
+      </header>
 
       <SubpageSection title={t.sections.profile} list={false}>
         {/* One short paragraph per idea, with air between them */}
@@ -157,9 +155,7 @@ export default function CvPage({ locale }: CvProps) {
         />
       </SubpageSection>
 
-      <Row>
-        <Footer locale={locale} />
-      </Row>
+      <Footer locale={locale} />
     </PageShell>
   );
 }

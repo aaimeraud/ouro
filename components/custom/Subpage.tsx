@@ -1,5 +1,4 @@
 import ThemeToggle from "@/components/custom/home/ThemeToggle";
-import { Row } from "@/components/custom/PageShell";
 import { getDictionary } from "@/lib/i18n";
 import { pagePath, type Locale } from "@/lib/i18n/config";
 import { LanguageMenu } from "@/views/homepage/sections/about-actions/language-menu";
@@ -73,12 +72,10 @@ export const SubpageSection = ({
   list?: boolean;
   children: ReactNode;
 }) => (
-  <Row>
-    <section className="rule-top flex flex-col gap-4 py-10 print:break-inside-avoid">
-      <h2 className={subpageStyles.label}>{title}</h2>
-      {list ? <ul className="flex flex-col gap-4">{children}</ul> : children}
-    </section>
-  </Row>
+  <section className="rule-top flex flex-col gap-4 py-10 print:break-inside-avoid">
+    <h2 className={subpageStyles.label}>{title}</h2>
+    {list ? <ul className="flex flex-col gap-4">{children}</ul> : children}
+  </section>
 );
 
 /** An external link with an arrow, or plain medium text when there's no URL. */

@@ -1,4 +1,4 @@
-import PageShell, { Row } from "@/components/custom/PageShell";
+import PageShell from "@/components/custom/PageShell";
 import {
   MaybeLink,
   SubpageNav,
@@ -32,21 +32,19 @@ export default function NowPage({ locale }: NowProps) {
 
   return (
     <PageShell>
-      <Row>
-        <SubpageNav locale={locale} path="/now" backLabel={t.back} />
-        <header className="flex flex-col gap-2 pb-10">
-          <h1 className={styles.h1}>{t.title}</h1>
-          <span className={styles.subtitle}>{t.subtitle}</span>
-          <p className={cn(styles.meta, "mt-2")}>
-            {t.lastUpdated}{" "}
-            <time dateTime={now.lastUpdated}>
-              {formatDate(now.lastUpdated, locale)}
-            </time>
-            {" · "}
-            {t.basedIn} {now.location[locale]}
-          </p>
-        </header>
-      </Row>
+      <SubpageNav locale={locale} path="/now" backLabel={t.back} />
+      <header className="flex flex-col gap-2 pb-10">
+        <h1 className={styles.h1}>{t.title}</h1>
+        <span className={styles.subtitle}>{t.subtitle}</span>
+        <p className={cn(styles.meta, "mt-2")}>
+          {t.lastUpdated}{" "}
+          <time dateTime={now.lastUpdated}>
+            {formatDate(now.lastUpdated, locale)}
+          </time>
+          {" · "}
+          {t.basedIn} {now.location[locale]}
+        </p>
+      </header>
 
       <SubpageSection title={t.sections.work}>
         {now.work.map((job) => (
@@ -106,24 +104,20 @@ export default function NowPage({ locale }: NowProps) {
         ))}
       </SubpageSection>
 
-      <Row>
-        <p className="rule-top text-ink-muted py-8 text-sm leading-relaxed">
-          {t.aboutBefore}{" "}
-          <a
-            href="https://nownownow.com/about"
-            className="decoration-ink-muted/40 hover:text-brand underline underline-offset-2 transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Derek Sivers
-          </a>
-          {t.aboutAfter}
-        </p>
-      </Row>
+      <p className="rule-top text-ink-muted py-8 text-sm leading-relaxed">
+        {t.aboutBefore}{" "}
+        <a
+          href="https://nownownow.com/about"
+          className="decoration-ink-muted/40 hover:text-brand underline underline-offset-2 transition-colors"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Derek Sivers
+        </a>
+        {t.aboutAfter}
+      </p>
 
-      <Row>
-        <Footer locale={locale} />
-      </Row>
+      <Footer locale={locale} />
     </PageShell>
   );
 }

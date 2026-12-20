@@ -75,6 +75,7 @@ export const en = {
     },
     sheet: {
       counter: "Project",
+      previous: "Previous",
       upNext: "Up next",
       note: "Side note",
       type: "Type",

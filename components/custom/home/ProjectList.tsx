@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { projectTags, type Project } from "@/lib/types/projects.types";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
-import { ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
 type ProjectListProps = {
@@ -50,7 +50,7 @@ export default function ProjectList({
     overrides[item.slug]?.description ?? t.items[item.slug].description;
   const yearOf = (item: Project) => overrides[item.slug]?.year ?? item.year;
 
-  // The arrow keys still move between projects; on screen, "Up next" is the only control.
+  // The arrow keys mirror the Previous / Up next buttons at the bottom of the sheet.
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowRight") step(1);
     if (event.key === "ArrowLeft") step(-1);
@@ -58,6 +58,7 @@ export default function ProjectList({
 
   const project = projects[shown];
   const upNext = projects[(shown + 1) % projects.length];
+  const previous = projects[(shown - 1 + projects.length) % projects.length];
   const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter((tag) => tag !== projectTags.wip);
@@ -222,21 +223,39 @@ export default function ProjectList({
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={() => step(1)}
-                className="group/next border-line focus-visible:outline-brand mt-auto flex items-end justify-between gap-4 border-t pt-6 text-left focus-visible:outline-2"
-              >
-                <span className="flex flex-col gap-1">
-                  <span className="text-ink-muted font-mono text-[11px]">
-                    {t.sheet.upNext}
+              {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
+              <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
+                <button
+                  type="button"
+                  onClick={() => step(-1)}
+                  className="group/prev focus-visible:outline-brand flex items-end gap-3 text-left focus-visible:outline-2"
+                >
+                  <ArrowLeft className="text-ink-muted group-hover/prev:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/prev:-translate-x-1" />
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="text-ink-muted font-mono text-[11px]">
+                      {t.sheet.previous}
+                    </span>
+                    <span className="text-ink group-hover/prev:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
+                      {previous.name}
+                    </span>
                   </span>
-                  <span className="text-ink group-hover/next:text-brand text-2xl font-semibold tracking-tight transition-colors">
-                    {upNext.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => step(1)}
+                  className="group/next focus-visible:outline-brand flex items-end justify-end gap-3 text-right focus-visible:outline-2"
+                >
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="text-ink-muted font-mono text-[11px]">
+                      {t.sheet.upNext}
+                    </span>
+                    <span className="text-ink group-hover/next:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
+                      {upNext.name}
+                    </span>
                   </span>
-                </span>
-                <ArrowRight className="text-ink-muted group-hover/next:text-brand mb-1.5 size-5 transition-transform group-hover/next:translate-x-1" />
-              </button>
+                  <ArrowRight className="text-ink-muted group-hover/next:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/next:translate-x-1" />
+                </button>
+              </nav>
             </article>
           </Dialog.Popup>
         </Dialog.Portal>

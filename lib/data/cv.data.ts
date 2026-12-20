@@ -60,16 +60,16 @@ export const cv: Cv = {
   ],
 
   profile: {
-    en: "Third-year student in a Web Development Bachelor at .decode (Paris), already through a full-stack apprenticeship. I'm looking for a full-stack apprenticeship (backend/frontend) in Paris or the Île-de-France region, on a rhythm of 3 weeks at the company and 1 week at school, available immediately. Comfortable prototyping fast by steering AI agents, I'm strengthening my fundamentals by coding myself: Rust, CS50 (Harvard), SQL. Fluent in French and English.",
-    fr: "Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack. Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement. À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, CS50 (Harvard), SQL. Français et anglais courants.",
+    en: "Third-year student in a Web Development Bachelor at .decode (Paris), already through a full-stack apprenticeship. I'm looking for a full-stack apprenticeship (backend/frontend) in Paris or the Île-de-France region, on a rhythm of 3 weeks at the company and 1 week at school, available immediately. Comfortable prototyping fast by steering AI agents, I'm strengthening my fundamentals by coding myself: Rust, Go, CS50 (Harvard), SQL. Fluent in French and English.",
+    fr: "Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack. Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement. À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, Go, CS50 (Harvard), SQL. Français et anglais courants.",
   },
 
   skills: [
     {
       label: { en: "Languages", fr: "Langages" },
       items: {
-        en: "TypeScript, JavaScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Python, SQL",
-        fr: "TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Python, SQL",
+        en: "TypeScript, JavaScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Go, Python, SQL",
+        fr: "TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL",
       },
     },
     {
@@ -195,6 +195,14 @@ export const cv: Cv = {
   ],
 
   projects: [
+    {
+      slug: "gua",
+      date: { en: "December 2026", fr: "Décembre 2026" },
+      description: {
+        en: "CLI that shows the recent public activity of a GitHub user through the GitHub Events API, with the Go standard library only (HTTP client, JSON decoding, tests). Written by hand to learn Go. In progress. Stack: Go, open source.",
+        fr: "CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours. Stack : Go, open source.",
+      },
+    },
     {
       slug: "skills",
       date: { en: "November 2026", fr: "Novembre 2026" },

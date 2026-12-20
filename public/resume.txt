@@ -6,11 +6,11 @@
 
 ## Profil
 
-Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack. Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement. À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, CS50 (Harvard), SQL. Français et anglais courants.
+Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack. Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement. À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, Go, CS50 (Harvard), SQL. Français et anglais courants.
 
 ## Compétences techniques
 
-- **Langages :** TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Python, SQL
+- **Langages :** TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL
 - **Frameworks :** React, Next.js, TailwindCSS
 - **Bases de données :** PostgreSQL, Supabase
 - **Outils :** Git, GitHub, Docker, Bash/Linux, Figma, Penpot
@@ -51,6 +51,12 @@
 **Lycée George Sand**, Domont 95330, France · 2019 – 2023
 
 ## Projets
+
+### [gua](https://github.com/aaimeraud/gua) · Décembre 2026
+
+CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours. ([GitHub](https://github.com/aaimeraud/gua))
+
+*Go · Open source*
 
 ### [skills](https://github.com/aaimeraud/skills) · Novembre 2026
 

@@ -39,7 +39,7 @@ type Now = {
 };
 
 export const now: Now = {
-  lastUpdated: "2026-11-24",
+  lastUpdated: "2026-12-20",
   location: { en: "Paris, France", fr: "Paris, France" },
 
   work: [
@@ -115,10 +115,11 @@ export const now: Now = {
       },
     },
     {
-      name: "rep(g)o",
+      name: "gua",
+      slug: "gua",
       note: {
-        en: "Writing a CLI that creates GitHub repos from a template to learn Go.",
-        fr: "J'écris une CLI qui crée des dépôts GitHub depuis une template pour apprendre le Go.",
+        en: "Writing a CLI that shows the recent activity of a GitHub user to learn Go.",
+        fr: "J'écris une CLI qui affiche l'activité récente d'un utilisateur GitHub pour apprendre le Go.",
       },
     },
     // {

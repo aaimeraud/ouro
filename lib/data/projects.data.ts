@@ -9,6 +9,18 @@ import {
 
 export const projects: Project[] = [
   createProject({
+    slug: "gua",
+    name: "gua",
+    type: type.cli,
+    tags: [tag.go, tag.openSource, tag.wip],
+    repo: createLink({
+      url: "https://github.com/aaimeraud/gua",
+      label: "gua",
+      type: LinkType.external,
+    }),
+    year: "2026",
+  }),
+  createProject({
     slug: "skills",
     name: "skills",
     type: type.collection,

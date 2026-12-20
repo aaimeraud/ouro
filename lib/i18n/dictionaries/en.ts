@@ -81,8 +81,14 @@ export const en = {
       [projectTags.tauri]: "Tauri",
       [projectTags.rust]: "Rust",
       [projectTags.githubActions]: "GitHub Actions",
+      [projectTags.go]: "Go",
     },
     items: {
+      gua: {
+        description: "A CLI tool that shows the recent activity of a GitHub user",
+        tooltip:
+          "I'm learning Go with this one, and I'm writing every line myself, no AI allowed !",
+      },
       skills: {
         description:
           "A collection of AI agent skills, grouped by theme, each use case an installable plugin",

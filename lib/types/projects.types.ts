@@ -22,10 +22,14 @@ export enum projectTags {
   wip = "Work in Progress",
   agentic = "Agentic Coding",
   githubActions = "GitHub Actions",
+  go = "Go",
 }
 
 /** Matches the keys of `projects.items` in the i18n dictionaries */
-export type ProjectSlug = "skills" | "spacejo" | "ouro" | "aimerss" | "aarshi";
+export type ProjectSlug =
+  | "gua"
+  | "skills"
+  | "spacejo" | "ouro" | "aimerss" | "aarshi";
 
 export interface Project {
   slug: ProjectSlug;

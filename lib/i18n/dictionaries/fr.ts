@@ -78,8 +78,15 @@ export const fr: Dictionary = {
       [projectTags.rust]: "Rust",
       [projectTags.tauri]: "Tauri",
       [projectTags.githubActions]: "GitHub Actions",
+      [projectTags.go]: "Go",
     },
     items: {
+      gua: {
+        description:
+          "Un outil en ligne de commandes qui affiche l'activité récente d'un utilisateur GitHub",
+        tooltip:
+          "J'apprends Go avec ce projet, et j'écris chaque ligne moi-même, sans IA !",
+      },
       skills: {
         description:
           "Une collection de skills pour agents IA, classés par thème, chaque cas d'usage étant un plugin installable",

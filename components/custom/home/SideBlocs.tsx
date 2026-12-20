@@ -68,7 +68,7 @@ export function SideBloc({ side }: { side: "left" | "right" }) {
       onPointerEnter={show}
       onPointerLeave={() => setVisible(false)}
       className={cn(
-        "group/bloc absolute inset-y-0 hidden w-[calc((100vw-608px)/2)] lg:block",
+        "group/bloc absolute inset-y-0 hidden w-[calc((100vw-608px)/2)] lg:block print:hidden",
         side === "left"
           ? "right-[calc(100%+2.5rem)]"
           : "left-[calc(100%+2.5rem)]",

@@ -11,12 +11,16 @@ import type { Locale } from "@/lib/i18n/config";
 import { projectTags, type Project } from "@/lib/types/projects.types";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
 type ProjectListProps = {
   projects: Project[];
   locale: Locale;
+  /** Replaces the short homepage text, e.g. with the CV's longer description and dates */
+  overrides?: Partial<
+    Record<Project["slug"], { description?: string; year?: string }>
+  >;
 };
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -25,7 +29,11 @@ const pad = (value: number) => String(value).padStart(2, "0");
  * Project rows plus one large side sheet. The sheet is shared by every row, so
  * moving to the previous or next project only swaps its content.
  */
-export default function ProjectList({ projects, locale }: ProjectListProps) {
+export default function ProjectList({
+  projects,
+  locale,
+  overrides = {},
+}: ProjectListProps) {
   const t = getDictionary(locale).projects;
   const [index, setIndex] = useState<number | null>(null);
   // Keeps the last project on screen while the sheet animates out.
@@ -38,6 +46,11 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
   const step = (delta: number) =>
     open((shown + delta + projects.length) % projects.length);
 
+  const describe = (item: Project) =>
+    overrides[item.slug]?.description ?? t.items[item.slug].description;
+  const yearOf = (item: Project) => overrides[item.slug]?.year ?? item.year;
+
+  // The arrow keys still move between projects; on screen, "Up next" is the only control.
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowRight") step(1);
     if (event.key === "ArrowLeft") step(-1);
@@ -45,7 +58,7 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
 
   const project = projects[shown];
   const upNext = projects[(shown + 1) % projects.length];
-  const description = t.items[project.slug].description;
+  const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter((tag) => tag !== projectTags.wip);
   const links = [
@@ -91,10 +104,10 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
                   )}
                 </span>
                 <span className="text-ink-muted min-w-0 flex-1 text-sm sm:truncate">
-                  {t.items[item.slug].description}
+                  {describe(item)}
                 </span>
                 <span className="text-ink-muted hidden shrink-0 items-center gap-2 font-mono text-xs tabular-nums sm:flex">
-                  {item.year}
+                  {yearOf(item)}
                   <ArrowRight
                     className="size-3 -translate-x-1 opacity-0 transition-[opacity,translate] duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100"
                     aria-hidden
@@ -128,20 +141,12 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
                 / {pad(projects.length)}
               </span>
-              <div className="flex items-center gap-1">
-                <SheetButton label={t.sheet.previous} onClick={() => step(-1)}>
-                  <ArrowLeft className="size-4" />
-                </SheetButton>
-                <SheetButton label={t.sheet.next} onClick={() => step(1)}>
-                  <ArrowRight className="size-4" />
-                </SheetButton>
-                <Dialog.Close
-                  aria-label={t.actions.close}
-                  className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand ml-2 grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
-                >
-                  <X className="size-4" />
-                </Dialog.Close>
-              </div>
+              <Dialog.Close
+                aria-label={t.actions.close}
+                className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
+              >
+                <X className="size-4" />
+              </Dialog.Close>
             </div>
 
             {/* Keyed by project so the content fades in again on every change */}
@@ -176,7 +181,7 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
 
               <dl className="border-line grid grid-cols-[6rem_1fr] border-t text-sm">
                 <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
-                <Meta label={t.sheet.year}>{project.year}</Meta>
+                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
                 {tags.length > 0 && (
                   <Meta label={t.sheet.stack}>
                     <span className="flex flex-wrap gap-1.5">
@@ -237,28 +242,6 @@ export default function ProjectList({ projects, locale }: ProjectListProps) {
         </Dialog.Portal>
       </Dialog.Root>
     </>
-  );
-}
-
-function SheetButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-      className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
-    >
-      {children}
-    </button>
   );
 }
 

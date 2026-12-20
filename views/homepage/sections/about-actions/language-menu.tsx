@@ -44,7 +44,7 @@ export function LanguageMenu({
       />
       <DropdownMenuContent
         className={
-          "w-full border border-neutral-700 bg-neutral-800 text-neutral-200"
+          "w-full border border-line bg-surface text-ink shadow-lg shadow-black/5"
         }
       >
         {locales.map((code) => (

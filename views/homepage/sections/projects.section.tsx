@@ -1,4 +1,4 @@
-import ProjectRow from "@/components/custom/home/ProjectRow";
+import ProjectList from "@/components/custom/home/ProjectList";
 import {
   Tooltip,
   TooltipContent,
@@ -28,18 +28,7 @@ const Projects = ({ locale }: ProjectsProps) => {
         <span className="tabular-nums">{projects.length}</span>
       </div>
 
-      <ul className="flex flex-col">
-        {projects.map((project) => (
-          <Tooltip key={project.slug}>
-            <TooltipTrigger
-              render={<ProjectRow project={project} locale={locale} />}
-            />
-            <TooltipContent side="top" sideOffset={6} className="text-center">
-              {t.items[project.slug].tooltip}
-            </TooltipContent>
-          </Tooltip>
-        ))}
-      </ul>
+      <ProjectList projects={projects} locale={locale} />
     </section>
   );
 };

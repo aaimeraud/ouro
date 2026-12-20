@@ -70,6 +70,17 @@ export const fr: Dictionary = {
       viewRepo: "Voir le repo GitHub",
       close: "Fermer",
     },
+    sheet: {
+      counter: "Projet",
+      previous: "Projet précédent",
+      next: "Projet suivant",
+      upNext: "Ensuite",
+      note: "En aparté",
+      type: "Type",
+      year: "Année",
+      stack: "Stack",
+      links: "Liens",
+    },
     kind: {
       [projectTypes.website]: "Un site web",
       [projectTypes.design]: "Un projet de design",

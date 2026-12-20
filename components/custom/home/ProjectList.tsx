@@ -1,0 +1,280 @@
+"use client";
+
+import { Github } from "@/components/icons/github";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { getDictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
+import { projectTags, type Project } from "@/lib/types/projects.types";
+import { Dialog } from "@base-ui/react/dialog";
+import { cn } from "cn";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
+import { useState, type KeyboardEvent } from "react";
+
+type ProjectListProps = {
+  projects: Project[];
+  locale: Locale;
+};
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
+/**
+ * Project rows plus one large side sheet. The sheet is shared by every row, so
+ * moving to the previous or next project only swaps its content.
+ */
+export default function ProjectList({ projects, locale }: ProjectListProps) {
+  const t = getDictionary(locale).projects;
+  const [index, setIndex] = useState<number | null>(null);
+  // Keeps the last project on screen while the sheet animates out.
+  const [shown, setShown] = useState(0);
+
+  const open = (next: number) => {
+    setShown(next);
+    setIndex(next);
+  };
+  const step = (delta: number) =>
+    open((shown + delta + projects.length) % projects.length);
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "ArrowRight") step(1);
+    if (event.key === "ArrowLeft") step(-1);
+  };
+
+  const project = projects[shown];
+  const upNext = projects[(shown + 1) % projects.length];
+  const description = t.items[project.slug].description;
+  const inProgress = project.tags.includes(projectTags.wip);
+  const tags = project.tags.filter((tag) => tag !== projectTags.wip);
+  const links = [
+    project.website && {
+      href: project.website.url,
+      label: t.actions.viewSite,
+      Icon: Globe,
+    },
+    project.repo && {
+      href: project.repo.url,
+      label: t.actions.viewRepo,
+      Icon: Github,
+    },
+  ].filter((link) => !!link);
+
+  return (
+    <>
+      <ul className="flex flex-col">
+        {projects.map((item, position) => (
+          <li key={item.slug} className="-mx-3">
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <button
+                    type="button"
+                    onClick={() => open(position)}
+                    className="group/row hover:bg-brand/[0.05] focus-visible:outline-brand flex w-full cursor-pointer flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-visible:outline-2 sm:flex-row sm:items-baseline sm:gap-3"
+                  />
+                }
+              >
+                <span className="flex shrink-0 items-baseline gap-2">
+                  <span className="text-brand text-[15px] font-medium">
+                    {item.name}
+                  </span>
+                  {item.tags.includes(projectTags.wip) && (
+                    <span className="text-info inline-flex items-center gap-1 font-mono text-[10px]">
+                      <span
+                        className="bg-info size-1.5 rounded-full"
+                        aria-hidden
+                      />
+                      {t.tags[projectTags.wip]}
+                    </span>
+                  )}
+                </span>
+                <span className="text-ink-muted min-w-0 flex-1 text-sm sm:truncate">
+                  {t.items[item.slug].description}
+                </span>
+                <span className="text-ink-muted hidden shrink-0 items-center gap-2 font-mono text-xs tabular-nums sm:flex">
+                  {item.year}
+                  <ArrowRight
+                    className="size-3 -translate-x-1 opacity-0 transition-[opacity,translate] duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100"
+                    aria-hidden
+                  />
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={6} className="text-center">
+                {t.items[item.slug].tooltip}
+              </TooltipContent>
+            </Tooltip>
+          </li>
+        ))}
+      </ul>
+
+      <Dialog.Root
+        open={index !== null}
+        onOpenChange={(isOpen) => !isOpen && setIndex(null)}
+      >
+        <Dialog.Portal>
+          <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:bg-black/50" />
+          <Dialog.Popup
+            onKeyDown={onKeyDown}
+            className={cn(
+              "border-line bg-paper text-ink fixed inset-y-0 right-0 z-50 flex w-full max-w-[640px] flex-col overflow-y-auto border-l shadow-2xl shadow-black/10 outline-none",
+              "transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full",
+            )}
+          >
+            <div className="border-line text-ink-muted flex items-center justify-between border-b px-6 py-4 font-mono text-xs sm:px-10">
+              <span>
+                {t.sheet.counter}{" "}
+                <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
+                / {pad(projects.length)}
+              </span>
+              <div className="flex items-center gap-1">
+                <SheetButton label={t.sheet.previous} onClick={() => step(-1)}>
+                  <ArrowLeft className="size-4" />
+                </SheetButton>
+                <SheetButton label={t.sheet.next} onClick={() => step(1)}>
+                  <ArrowRight className="size-4" />
+                </SheetButton>
+                <Dialog.Close
+                  aria-label={t.actions.close}
+                  className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand ml-2 grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
+                >
+                  <X className="size-4" />
+                </Dialog.Close>
+              </div>
+            </div>
+
+            {/* Keyed by project so the content fades in again on every change */}
+            <article
+              key={project.slug}
+              className="animate-in fade-in-0 slide-in-from-bottom-2 flex flex-1 flex-col gap-10 px-6 pt-14 pb-10 duration-300 sm:px-10"
+            >
+              <header className="flex flex-col gap-4">
+                {inProgress && (
+                  <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
+                    <span
+                      className="bg-info size-1.5 rounded-full"
+                      aria-hidden
+                    />
+                    {t.tags[projectTags.wip]}
+                  </span>
+                )}
+                <Dialog.Title className="text-brand text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+                  {project.name}
+                </Dialog.Title>
+                <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
+                  {description}
+                </Dialog.Description>
+              </header>
+
+              <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
+                <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
+                  {t.sheet.note}
+                </span>
+                {t.items[project.slug].tooltip}
+              </aside>
+
+              <dl className="border-line grid grid-cols-[6rem_1fr] border-t text-sm">
+                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
+                <Meta label={t.sheet.year}>{project.year}</Meta>
+                {tags.length > 0 && (
+                  <Meta label={t.sheet.stack}>
+                    <span className="flex flex-wrap gap-1.5">
+                      {tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border-line bg-surface text-ink-muted rounded border px-1.5 py-0.5 font-mono text-[11px]"
+                        >
+                          {t.tags[tag]}
+                        </span>
+                      ))}
+                    </span>
+                  </Meta>
+                )}
+              </dl>
+
+              {links.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-ink-muted font-mono text-[11px]">
+                    {t.sheet.links}
+                  </span>
+                  {links.map(({ href, label, Icon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3.5 text-[15px] transition-colors focus-visible:outline-2"
+                    >
+                      <Icon className="size-4" />
+                      {label}
+                      <ArrowUpRight
+                        className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => step(1)}
+                className="group/next border-line focus-visible:outline-brand mt-auto flex items-end justify-between gap-4 border-t pt-6 text-left focus-visible:outline-2"
+              >
+                <span className="flex flex-col gap-1">
+                  <span className="text-ink-muted font-mono text-[11px]">
+                    {t.sheet.upNext}
+                  </span>
+                  <span className="text-ink group-hover/next:text-brand text-2xl font-semibold tracking-tight transition-colors">
+                    {upNext.name}
+                  </span>
+                </span>
+                <ArrowRight className="text-ink-muted group-hover/next:text-brand mb-1.5 size-5 transition-transform group-hover/next:translate-x-1" />
+              </button>
+            </article>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
+  );
+}
+
+function SheetButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
+    >
+      {children}
+    </button>
+  );
+}
+
+function Meta({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <dt className="border-line text-ink-muted border-b py-3 font-mono text-[11px]">
+        {label}
+      </dt>
+      <dd className="border-line text-ink border-b py-3">{children}</dd>
+    </>
+  );
+}

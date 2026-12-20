@@ -73,6 +73,17 @@ export const en = {
       viewRepo: "See the repo",
       close: "Close",
     },
+    sheet: {
+      counter: "Project",
+      previous: "Previous project",
+      next: "Next project",
+      upNext: "Up next",
+      note: "Side note",
+      type: "Type",
+      year: "Year",
+      stack: "Stack",
+      links: "Links",
+    },
     kind: {
       [projectTypes.website]: "This one's a website",
       [projectTypes.design]: "This one's a design project",

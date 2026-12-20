@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The homepage lists public/images/blocs when it regenerates on the server,
+  // so the folder's web images must ship with that server code.
+  outputFileTracingIncludes: {
+    "/": ["./public/images/blocs/*.{webp,avif,jpg,jpeg,png,gif}"],
+    "/fr": ["./public/images/blocs/*.{webp,avif,jpg,jpeg,png,gif}"],
+  },
   async headers() {
     return [
       {

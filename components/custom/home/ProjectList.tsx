@@ -191,11 +191,11 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex min-h-0 flex-1 flex-col gap-4 px-4 pt-4 pb-6 duration-300 sm:gap-3 sm:px-8 sm:pt-6 sm:pb-5"
+              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex min-h-0 flex-1 flex-col gap-4 px-4 pt-4 pb-6 duration-300 sm:gap-2 sm:px-8 sm:pt-5 sm:pb-4"
             >
               {/* Bento grid: one column on phones, two from sm up. Blocks with no
                   content are not rendered, so no empty cell is left behind. */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2 sm:gap-2">
                 <BentoCell className="sm:col-span-2">
                   {inProgress && (
                     <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
@@ -212,7 +212,7 @@ export default function ProjectList({
                 </BentoCell>
 
                 <BentoCell className="sm:col-span-2">
-                  <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
+                  <Dialog.Description className="text-ink max-w-[46ch] text-[17px] leading-relaxed sm:text-base">
                     {description}
                   </Dialog.Description>
                 </BentoCell>
@@ -292,7 +292,7 @@ export default function ProjectList({
               </div>
 
               {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
-              <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
+              <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6 sm:pt-4">
                 <button
                   type="button"
                   onClick={() => step(-1)}
@@ -343,7 +343,7 @@ function BentoCell({
   return (
     <div
       className={cn(
-        "border-line bg-surface flex flex-col gap-3 rounded-lg border p-4",
+        "border-line bg-surface flex flex-col gap-3 rounded-lg border p-4 sm:gap-2 sm:p-3",
         className,
       )}
     >

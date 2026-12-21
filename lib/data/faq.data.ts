@@ -20,7 +20,7 @@ const email = `[${cv.email}](mailto:${cv.email})`;
 export const faq = {
   /** Who answers */
   bot: "aaimebot",
-  title: { en: "A bit more about Daniel", fr: "Un peu plus sur Daniel" },
+  title: { en: "About Me", fr: "À propos" },
   reset: { en: "Start over", fr: "Recommencer" },
   /** Read by screen readers before each of the visitor's messages */
   you: { en: "You", fr: "Toi" },

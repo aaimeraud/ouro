@@ -3,18 +3,20 @@ import { parseSkillItems } from "@/lib/skills";
 import { Fragment, type CSSProperties } from "react";
 
 /**
- * One skills line as a single row that wraps when needed: each skill is its logo
- * in the brand colour, then its name, and skills are separated by a dot.
- * A qualifier such as "learning:" stays as small muted text before its skills.
+ * One skills group, with each part on its own line: the part's name (a qualifier
+ * such as "learning:", when it has one) comes first, then its logos. Each logo is
+ * followed by its name, and skills are separated by a dot. Lines wrap when needed.
  */
 export default function SkillTags({ text }: { text: string }) {
   return (
-    <p className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5 leading-relaxed">
+    <div className="flex flex-col gap-1.5 leading-relaxed">
       {parseSkillItems(text).map((part, partIndex) => (
-        <Fragment key={partIndex}>
-          {partIndex > 0 && <Dot />}
+        <p
+          key={partIndex}
+          className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5"
+        >
           {part.qualifier && (
-            <span className="text-ink-muted font-mono text-xs">
+            <span className="text-ink-muted mr-1 font-mono text-xs">
               {part.qualifier}
             </span>
           )}
@@ -24,9 +26,9 @@ export default function SkillTags({ text }: { text: string }) {
               <SkillItem name={skill} />
             </Fragment>
           ))}
-        </Fragment>
+        </p>
       ))}
-    </p>
+    </div>
   );
 }
 

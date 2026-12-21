@@ -1,6 +1,10 @@
 "use client";
 
-import type { StackTag } from "@/components/custom/tag-styles";
+import {
+  tagGroups,
+  tagStyles,
+  type GroupedTag,
+} from "@/components/custom/tag-styles";
 import TechTag from "@/components/custom/TechTag";
 import { Github } from "@/components/icons/github";
 import {
@@ -64,8 +68,14 @@ export default function ProjectList({
   const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter(
-    (tag): tag is StackTag => tag !== projectTags.wip,
+    (tag): tag is GroupedTag => tag !== projectTags.wip,
   );
+  const groups = tagGroups
+    .map((group) => ({
+      group,
+      tags: tags.filter((tag) => tagStyles[tag].group === group),
+    }))
+    .filter((entry) => entry.tags.length > 0);
   const links = [
     project.website && {
       href: project.website.url,
@@ -195,15 +205,15 @@ export default function ProjectList({
               <dl className="border-line grid grid-cols-[6rem_1fr] border-t text-sm">
                 <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
                 <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
-                {tags.length > 0 && (
-                  <Meta label={t.sheet.stack}>
+                {groups.map(({ group, tags }) => (
+                  <Meta key={group} label={t.sheet[group]}>
                     <span className="flex flex-wrap gap-1.5">
                       {tags.map((tag) => (
                         <TechTag key={tag} tag={tag} label={t.tags[tag]} />
                       ))}
                     </span>
                   </Meta>
-                )}
+                ))}
               </dl>
 
               {links.length > 0 && (

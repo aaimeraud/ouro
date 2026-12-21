@@ -1,4 +1,4 @@
-import { tagStyles, type StackTag } from "@/components/custom/tag-styles";
+import { tagStyles, type GroupedTag } from "@/components/custom/tag-styles";
 import type { CSSProperties } from "react";
 
 /**
@@ -10,7 +10,7 @@ export default function TechTag({
   tag,
   label,
 }: {
-  tag: StackTag;
+  tag: GroupedTag;
   label: string;
 }) {
   const { Icon, color } = tagStyles[tag];

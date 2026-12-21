@@ -82,6 +82,7 @@ export const en = {
       type: "Type",
       year: "Year",
       stack: "Stack",
+      domains: "Domains",
       links: "Links",
     },
     kind: {

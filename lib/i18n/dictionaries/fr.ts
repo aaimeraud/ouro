@@ -79,6 +79,7 @@ export const fr: Dictionary = {
       type: "Type",
       year: "Année",
       stack: "Stack",
+      domains: "Domaines",
       links: "Liens",
     },
     kind: {

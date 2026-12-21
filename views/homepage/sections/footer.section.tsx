@@ -16,7 +16,7 @@ const Footer = async ({ locale }: FooterProps) => {
   const shortSha = sha?.slice(0, 7);
 
   return (
-    <footer className="rule-top flex flex-col gap-6 pt-8 pb-24 sm:pt-10">
+    <footer className="rule-top flex min-h-40 flex-col items-center justify-center gap-6 py-12 text-center sm:py-16">
       <div className="flex flex-col items-center gap-3 text-center">
         <ul className="text-ink-muted flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs">
           {aaimeraud.socials.map((social) => (

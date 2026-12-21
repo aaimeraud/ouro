@@ -191,3 +191,23 @@
     border-top: 1px solid var(--line);
   }
 }
+
+/*
+ * Footer flowers: a slow sway from the base, so they lean like plants in a light breeze.
+ * Duration and delay come from inline custom properties (see FooterFlowers), so the
+ * three flowers never move in step. Only used under motion-safe: (prefers-reduced-motion).
+ */
+@utility animate-footer-sway {
+  animation: footer-sway var(--sway-duration, 10s) ease-in-out
+    var(--sway-delay, 0s) infinite;
+}
+
+@keyframes footer-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}

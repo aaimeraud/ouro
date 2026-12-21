@@ -37,32 +37,52 @@ export const faq = {
   items: [
     {
       question: {
-        en: "What is Daniel looking for?",
-        fr: "Daniel cherche quoi en ce moment ?",
+        en: "What is Daniel looking for right now?",
+        fr: "Qu'est-ce que Daniel cherche en ce moment ?",
       },
       answer: {
-        en: "An apprenticeship in full-stack development, in Paris or the Île-de-France region. The rhythm: 3 weeks at the company, 1 week at school. He's available immediately.",
-        fr: "Une alternance en développement full-stack, à Paris ou en Île-de-France. Le rythme : 3 semaines en entreprise, 1 semaine à l'école. Il est disponible immédiatement.",
+        en: "An apprenticeship in front-end, back-end or full-stack development, in Paris or the Île-de-France region. The rhythm: 3 weeks at the company, 1 week at school. Available right away.",
+        fr: "Une alternance en développement front-end, back-end ou full-stack, à Paris ou en Île-de-France. Le rythme : 3 semaines en entreprise, 1 semaine à l'école. Disponible tout de suite.",
       },
     },
     {
       question: {
-        en: "Has he worked at a company before?",
-        fr: "Il a déjà travaillé en entreprise ?",
+        en: "Has Daniel already worked at a company?",
+        fr: "Est-ce que Daniel a déjà travaillé en entreprise ?",
       },
       answer: {
-        en: "Yes, at ComKani in Paris, from April to November 2026: an internship, then an apprenticeship. He rebuilt an architecture firm's WordPress site, built a taxi company's site with Next.js and PayloadCMS, and worked on a SaaS MVP with Supabase.",
-        fr: "Oui, chez ComKani à Paris, d'avril à novembre 2026 : un stage, puis une alternance. Il a refait le site WordPress d'un cabinet d'architecture, créé celui d'une société de taxi avec Next.js et PayloadCMS, et travaillé sur le MVP d'un SaaS avec Supabase.",
+        en: "Yes, at ComKani in Paris, from April to November 2026: first an internship, then an apprenticeship. On the program: rebuilding an architecture firm's WordPress site, creating a taxi company's site with Next.js and PayloadCMS, and working on a SaaS MVP with Next.js and Supabase.",
+        fr: "Oui, chez ComKani, à Paris, d'avril à novembre 2026 : d'abord un stage, puis une alternance. Au programme : refaire le site WordPress d'un cabinet d'architecture, créer celui d'une société de taxi avec Next.js et PayloadCMS, et travailler sur le MVP d'un SaaS avec Next.js et Supabase.",
       },
     },
     {
       question: {
-        en: "What does he code with?",
-        fr: "Il code avec quoi ?",
+        en: "What does Daniel code with?",
+        fr: "Avec quoi Daniel code ?",
       },
       answer: {
-        en: "Mostly TypeScript, React and Next.js, with Tailwind CSS. For data, PostgreSQL and Supabase. For CMSs, WordPress and PayloadCMS. He also knows some PHP, Java and C++.",
-        fr: "Surtout TypeScript, React et Next.js, avec Tailwind CSS. Côté données, PostgreSQL et Supabase. Côté CMS, WordPress et PayloadCMS. Il a aussi des notions de PHP, Java et C++.",
+        en: "Mostly TypeScript, React and Next.js, with Tailwind CSS. For data: PostgreSQL and Supabase. For websites you manage yourself: WordPress and PayloadCMS. And some knowledge of PHP, Java and C++. Right now, Daniel is learning Go by building [gua](https://github.com/aaimeraud/gua).",
+        fr: "Surtout TypeScript, React et Next.js, avec Tailwind CSS. Pour les données : PostgreSQL et Supabase. Pour les sites à gérer soi-même : WordPress et PayloadCMS. Et quelques notions de PHP, Java et C++. En ce moment, Daniel apprend Go en construisant [gua](https://github.com/aaimeraud/gua).",
+      },
+    },
+    {
+      question: {
+        en: "Which project should I look at first?",
+        fr: "Quel projet regarder en premier ?",
+      },
+      answer: {
+        en: "[spacejo](https://github.com/aaimeraud/spacejo), to see what developing with AI can do. And [gua](https://github.com/aaimeraud/gua), to practise and get familiar with the language by developing without AI.",
+        fr: "[spacejo](https://github.com/aaimeraud/spacejo), pour voir ce que le développement avec l'IA peut donner. Et [gua](https://github.com/aaimeraud/gua), pour s'entraîner et se familiariser avec le langage en développant sans IA.",
+      },
+    },
+    {
+      question: {
+        en: "Does Daniel code with AI?",
+        fr: "Est-ce que Daniel code avec l'IA ?",
+      },
+      answer: {
+        en: "Yes, he adapts to his time: he is learning to prototype and design programs and apps with AI. But he does not plan to rely on it entirely — understanding what he is doing matters to him.",
+        fr: "Oui, il s'adapte à son temps : il apprend à prototyper et à concevoir des programmes et des applications avec l'IA. Mais il ne compte pas s'y reposer entièrement — comprendre ce qu'il fait compte pour lui.",
       },
     },
     {

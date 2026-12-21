@@ -30,7 +30,8 @@ const Profile = ({ locale }: ProfileProps) => {
       <Tooltip>
         <TooltipTrigger
           render={
-            <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1">
+            // sm:h-auto + sm:self-stretch: from sm up the photo spans the height of the text block, and object-cover keeps the photo's ratio
+            <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1 sm:h-auto sm:self-stretch">
               <RotatingPortrait
                 sources={profile.portraitFrames}
                 alt={`${t.profile.portraitAlt} ${profile.username}`}

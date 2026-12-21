@@ -82,8 +82,8 @@ export const cv: Cv = {
     {
       label: { en: "Languages", fr: "Langages" },
       items: {
-        en: "TypeScript, JavaScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Go, Python, SQL",
-        fr: "TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL",
+        en: "TypeScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Go, Python, SQL",
+        fr: "TypeScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL",
       },
     },
     {
@@ -100,8 +100,8 @@ export const cv: Cv = {
     {
       label: { en: "Tools", fr: "Outils" },
       items: {
-        en: "Git, GitHub, Docker, Linux, Figma",
-        fr: "Git, GitHub, Docker, Linux, Figma",
+        en: "GitHub, Docker, Linux, Figma",
+        fr: "GitHub, Docker, Linux, Figma",
       },
     },
     {

@@ -1,7 +1,9 @@
 import LocalClock from "@/components/custom/home/LocalClock";
+import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getLatestCommitSha } from "@/lib/github";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import { LinkType } from "@/lib/types/links.types";
 import { GITHUB_BRANCH, GITHUB_REPO } from "@/lib/site";
 
 type FooterProps = {
@@ -14,27 +16,52 @@ const Footer = async ({ locale }: FooterProps) => {
   const shortSha = sha?.slice(0, 7);
 
   return (
-    <footer className="rule-top flex flex-col gap-4 pt-6 pb-24 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-      <span className="text-ink-muted inline-flex items-center gap-1.5 font-mono text-[11px]">
-        <span className="relative flex size-1.5" aria-hidden>
-          <span className="bg-info absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2.4s]" />
-          <span className="bg-info relative size-1.5 rounded-full" />
-        </span>
-        {t.footer.localTime} · <LocalClock />
-      </span>
+    <footer className="rule-top flex min-h-40 flex-col items-center justify-center gap-6 py-12 text-center sm:py-16">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <ul className="text-ink-muted flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs">
+          {aaimeraud.socials.map((social) => (
+            <li key={social.label}>
+              <a
+                href={
+                  social.type === LinkType.email
+                    ? `mailto:${social.url}`
+                    : social.url
+                }
+                className="hover:text-brand transition-colors"
+                target={social.type === LinkType.email ? undefined : "_blank"}
+                rel={
+                  social.type === LinkType.email
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+              >
+                {social.name}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-      <div className="text-ink-muted flex shrink-0 items-center gap-3 font-mono text-[11px]">
-        {sha && shortSha ? (
-          <a
-            className="hover:text-brand transition-colors"
-            href={`https://github.com/${GITHUB_REPO}/commit/${sha}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={t.footer.commitTitle}
-          >
-            {GITHUB_BRANCH}@{shortSha}
-          </a>
-        ) : null}
+        <div className="text-ink-muted flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="relative flex size-1.5" aria-hidden>
+              <span className="bg-info absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2.4s]" />
+              <span className="bg-info relative size-1.5 rounded-full" />
+            </span>
+            {t.footer.localTime} · <LocalClock />
+          </span>
+
+          {sha && shortSha ? (
+            <a
+              className="hover:text-brand transition-colors"
+              href={`https://github.com/${GITHUB_REPO}/commit/${sha}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t.footer.commitTitle}
+            >
+              {GITHUB_BRANCH}@{shortSha}
+            </a>
+          ) : null}
+        </div>
       </div>
     </footer>
   );

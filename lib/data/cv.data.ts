@@ -256,7 +256,7 @@ export const cv: Cv = {
     },
     {
       slug: "aimerss",
-      date: { en: "June 2025", fr: "Juin 2025" },
+      date: { en: "May 2026", fr: "Mai 2026" },
       description: {
         en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel.",
         fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel.",

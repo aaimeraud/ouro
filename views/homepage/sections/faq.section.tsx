@@ -1,13 +1,17 @@
 import FaqChat from "@/components/custom/home/FaqChat";
 import { faq } from "@/lib/data/faq.data";
 import type { Locale } from "@/lib/i18n/config";
+import type { CSSProperties } from "react";
 
 type FaqProps = {
   locale: Locale;
 };
 
 const Faq = ({ locale }: FaqProps) => (
-  <section className="page-enter rule-top flex flex-col gap-3 py-10">
+  <section
+    style={{ "--enter": 4 } as CSSProperties}
+    className="page-enter rule-top flex flex-col gap-3 py-10"
+  >
     <h2 className="text-ink-muted font-mono text-xs">{faq.title[locale]}</h2>
 
     {/* Only the current language is sent to the browser */}

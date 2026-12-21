@@ -93,7 +93,7 @@ export default function CvPage({ locale }: CvProps) {
         </ul>
       </header>
 
-      <SubpageSection title={t.sections.profile} list={false}>
+      <SubpageSection title={t.sections.profile} list={false} enter={1}>
         {/* One short paragraph per idea, with air between them */}
         <div className="text-ink flex flex-col gap-3 text-[15px] leading-relaxed">
           {cv.profile[locale].map((paragraph) => (
@@ -102,7 +102,7 @@ export default function CvPage({ locale }: CvProps) {
         </div>
       </SubpageSection>
 
-      <SubpageSection title={t.sections.skills} list={false}>
+      <SubpageSection title={t.sections.skills} list={false} enter={2}>
         <dl className="grid gap-x-6 gap-y-2 text-[15px] md:grid-cols-[max-content_1fr]">
           {cv.skills.map((skill) => (
             <div key={skill.label.en} className="contents">
@@ -115,7 +115,7 @@ export default function CvPage({ locale }: CvProps) {
         </dl>
       </SubpageSection>
 
-      <SubpageSection title={t.sections.experience}>
+      <SubpageSection title={t.sections.experience} enter={3}>
         {cv.experience.map((entry, index) => (
           <CvEntryItem
             key={entry.title.en}
@@ -126,7 +126,7 @@ export default function CvPage({ locale }: CvProps) {
         ))}
       </SubpageSection>
 
-      <SubpageSection title={t.sections.education}>
+      <SubpageSection title={t.sections.education} enter={4}>
         {cv.education.map((entry, index) => (
           <CvEntryItem
             key={entry.title.en}
@@ -137,7 +137,7 @@ export default function CvPage({ locale }: CvProps) {
         ))}
       </SubpageSection>
 
-      <SubpageSection title={t.sections.projects} list={false}>
+      <SubpageSection title={t.sections.projects} list={false} enter={5}>
         <ProjectList
           projects={homeProjects}
           locale={locale}

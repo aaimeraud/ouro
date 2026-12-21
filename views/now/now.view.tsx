@@ -46,7 +46,7 @@ export default function NowPage({ locale }: NowProps) {
         </p>
       </header>
 
-      <SubpageSection title={t.sections.work}>
+      <SubpageSection title={t.sections.work} enter={1}>
         {now.work.map((job) => (
           <li key={job.role.en} className={styles.item}>
             <p>
@@ -66,7 +66,7 @@ export default function NowPage({ locale }: NowProps) {
         ))}
       </SubpageSection>
 
-      <SubpageSection title={t.sections.learning}>
+      <SubpageSection title={t.sections.learning} enter={2}>
         {now.learning.map((item) => (
           <li
             key={item.topic}
@@ -85,7 +85,7 @@ export default function NowPage({ locale }: NowProps) {
         ))}
       </SubpageSection>
 
-      <SubpageSection title={t.sections.projects}>
+      <SubpageSection title={t.sections.projects} enter={3}>
         {now.projects.map((project) => (
           <li
             key={project.name}

@@ -205,8 +205,18 @@
   }
 }
 
+/*
+ * --enter is the block's place in the page (0 for the first). Each step waits 75 ms,
+ * capped at 480 ms so the last block starts by then and the whole sequence ends
+ * within about 1.1 s. Set inline on each block; 0 when it is not set.
+ */
+.page-enter {
+  --enter: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {
     animation: page-enter 600ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    animation-delay: min(calc(var(--enter) * 75ms), 480ms);
   }
 }

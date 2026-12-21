@@ -14,6 +14,7 @@ import {
   ClaudeLogo,
   CppLogo,
   Css3Logo,
+  JavaLogo,
   DockerLogo,
   FigmaLogo,
   GitLogo,
@@ -29,7 +30,7 @@ import {
   WordPressLogo,
 } from "@/components/icons/skill-logos";
 import { projectTags } from "@/lib/types/projects.types";
-import { Bot, FileText, GitPullRequest, Palette } from "lucide-react";
+import { Bot, Database, FileText, GitPullRequest, Palette } from "lucide-react";
 import type { ComponentType } from "react";
 
 /** The labelled rows of the project panel, in display order. */
@@ -101,7 +102,9 @@ export const skillStyles: Record<string, TagLook> = {
   HTML: { Icon: Html5Logo, color: "#E34F26" },
   CSS: { Icon: Css3Logo, color: "#1572B6" },
   PHP: { Icon: Php, color: "#777BB4" },
+  Java: { Icon: JavaLogo, color: NEUTRAL },
   "C++": { Icon: CppLogo, color: "#00599C" },
+  SQL: { Icon: Database, color: NEUTRAL },
   Rust: { Icon: Rust, color: NEUTRAL },
   Go: { Icon: Go, color: "#00ADD8" },
   Python: { Icon: PythonLogo, color: "#3776AB" },

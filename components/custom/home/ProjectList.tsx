@@ -122,7 +122,7 @@ export default function ProjectList({
                 <span className="text-ink-muted min-w-0 flex-1 text-sm sm:truncate">
                   {describe(item)}
                 </span>
-                {/* At rest the year ends where the header count ends; on hover or
+                {/* At rest the year sits at the row's right edge; on hover or
                     focus it slides left to make room for the arrow, which sits
                     on top of the freed space instead of taking layout room.
                     The left padding reserves the slide's distance, so the year
@@ -151,15 +151,18 @@ export default function ProjectList({
         onOpenChange={(isOpen) => !isOpen && setIndex(null)}
       >
         <Dialog.Portal>
-          <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:bg-black/50" />
+          <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
+          {/* A floating panel inset from the viewport edges, with the same
+              rounded-lg radius as the site's cards. It slides in from the right;
+              the offset also moves it fully past the edge, including its inset. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-y-0 right-0 z-50 flex w-full max-w-[640px] flex-col overflow-y-auto border-l shadow-2xl shadow-black/10 outline-none",
-              "transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full",
+              "border-line bg-paper text-ink fixed inset-y-3 right-3 z-50 flex w-[calc(100%-1.5rem)] max-w-[640px] flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none",
+              "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[calc(100%+0.75rem)] motion-safe:data-[starting-style]:translate-x-[calc(100%+0.75rem)]",
             )}
           >
-            <div className="border-line text-ink-muted flex items-center justify-between border-b px-6 py-4 font-mono text-xs sm:px-10">
+            <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
               <span>
                 {t.sheet.counter}{" "}
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
@@ -185,7 +188,7 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="animate-in fade-in-0 slide-in-from-bottom-2 flex flex-1 flex-col gap-10 px-6 pt-14 pb-10 duration-300 sm:px-10"
+              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex flex-1 flex-col gap-10 px-6 pt-12 pb-10 duration-300 sm:px-10"
             >
               <header className="flex flex-col gap-4">
                 {inProgress && (
@@ -197,7 +200,7 @@ export default function ProjectList({
                     {t.tags[projectTags.wip]}
                   </span>
                 )}
-                <Dialog.Title className="text-brand text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+                <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
                   {project.name}
                 </Dialog.Title>
                 <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">

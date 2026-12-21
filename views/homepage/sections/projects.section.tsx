@@ -18,14 +18,13 @@ const Projects = ({ locale }: ProjectsProps) => {
 
   return (
     <section className="rule-top flex flex-col gap-3 py-10">
-      <div className="text-ink-muted flex items-baseline justify-between font-mono text-xs">
+      <div className="text-ink-muted flex items-baseline font-mono text-xs">
         <Tooltip>
           <TooltipTrigger render={<h2 className="w-fit">{t.title}</h2>} />
           <TooltipContent side="top" sideOffset={8}>
             {t.moreTooltip}
           </TooltipContent>
         </Tooltip>
-        <span className="tabular-nums">{projects.length}</span>
       </div>
 
       <ProjectList projects={projects} locale={locale} />

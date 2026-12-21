@@ -35,6 +35,7 @@ export const en = {
     more: "More",
     cell: "contributions on",
     sample: "sample data",
+    lastWeeks: "last {weeks} weeks",
   },
   about: {
     highlight: "Constantly growing.",

@@ -32,6 +32,7 @@ export const fr: Dictionary = {
     more: "Plus",
     cell: "contributions le",
     sample: "données d'exemple",
+    lastWeeks: "{weeks} dernières semaines",
   },
   about: {
     highlight: "En constante évolution.",

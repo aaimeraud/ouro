@@ -7,14 +7,17 @@ export type Bloc = {
   caption: string;
 };
 
-/** Public folder whose photos appear in the page margins on hover. */
-const FOLDER = "images/blocs";
-
-/** Formats every browser can show, best first: WebP wins when a photo exists twice. */
-const FORMATS = [".webp", ".avif", ".jpg", ".jpeg", ".png", ".gif"];
+/** Public folder whose images appear in the page margins on hover. */
+const FOLDER = "images/cursor-trail";
 
 /**
- * Lists the margin photos. Any image dropped into public/images/blocs shows up
+ * Formats every browser can show, best first: WebP wins when an image exists twice.
+ * SVG comes last: it is vector, so it is never resized, only served as it is.
+ */
+const FORMATS = [".webp", ".avif", ".jpg", ".jpeg", ".png", ".gif", ".svg"];
+
+/**
+ * Lists the margin images. Any image dropped into public/images/cursor-trail shows up
  * on the next build, with no code change. Formats browsers can't display
  * (HEIC, for instance) are skipped.
  */

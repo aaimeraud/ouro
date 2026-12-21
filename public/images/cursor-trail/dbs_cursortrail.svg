@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 212 212" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(0.375,0,0,0.375,0,-1.27693)">
+        <g id="cursor-trail-red" serif:id="cursor trail red" transform="matrix(1,0,0,1,412.081,1418.08)">
+            <rect x="-412.081" y="-1414.67" width="565.063" height="565.063" style="fill:none;"/>
+            <g transform="matrix(1.28631e-17,0.21007,-0.21007,1.28631e-17,178.939,-1468.47)">
+                <path d="M845.705,1620.17L378.865,1468.49L845.705,1316.83L378.865,674.287L1312.55,977.647L1601.07,370.947L1889.59,977.647L2823.26,674.287L2356.41,1316.83L2823.26,1468.49L2356.41,1620.17L2823.26,2262.73L1889.59,1959.37L1601.07,2566.07L1312.55,1959.37L378.865,2262.73L845.705,1620.17Z" style="fill:rgb(255,71,55);"/>
+            </g>
+        </g>
+    </g>
+</svg>

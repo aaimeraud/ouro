@@ -27,10 +27,15 @@ type Photo = {
   leaving: boolean;
 };
 
-/** Optimised URL for one photo, small enough for the trail. */
-const optimised = (bloc: Bloc) =>
-  getImageProps({ src: bloc.src, alt: "", width: 640, height: 800 }).props
-    .src as string;
+/**
+ * URL for one image, small enough for the trail. next/image only resizes
+ * raster formats, so an SVG is used as it is.
+ */
+const optimised = (bloc: Bloc) => {
+  if (bloc.src.endsWith(".svg")) return bloc.src;
+  return getImageProps({ src: bloc.src, alt: "", width: 640, height: 800 })
+    .props.src as string;
+};
 
 /**
  * A trail of photos that follows the mouse in the page margins, never over the

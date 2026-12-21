@@ -19,9 +19,9 @@ const Profile = ({ locale }: ProfileProps) => {
 
   return (
     // On phones the photo sits above the text (column), and from sm up it sits beside it (row).
-    // From sm up the pair is centred on both axes: the row is centred and the photo and text share the same vertical centre
+    // From sm up the photo and text share the same vertical centre
     // The photo starts below the controls, so the text keeps the full width
-    <section className="relative flex flex-col items-start gap-4 pt-24 pb-8 sm:flex-row sm:items-center sm:justify-center sm:pt-14">
+    <section className="relative flex flex-col items-start gap-4 pt-24 pb-8 sm:flex-row sm:items-center sm:pt-14">
       {/* top-10 is the padding above the /now and /cv nav: same spot on every page */}
       <div className="absolute top-10 right-0">
         <PageControls locale={locale} />
@@ -45,7 +45,7 @@ const Profile = ({ locale }: ProfileProps) => {
       </Tooltip>
 
       {/* self-stretch: on phones the text takes the full width under the photo */}
-      <div className="flex min-w-0 flex-col gap-1.5 self-stretch sm:self-auto">
+      <div className="flex min-w-0 flex-col gap-1.5 self-stretch sm:flex-1 sm:self-auto">
         <Tooltip>
           <TooltipTrigger
             render={

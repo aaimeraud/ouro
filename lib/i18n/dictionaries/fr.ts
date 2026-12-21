@@ -167,7 +167,7 @@ export const fr: Dictionary = {
         "CV de Daniel Fortuné (aaimeraud), développeur full-stack junior à Paris : compétences, expérience, formation et projets.",
     },
     back: "Retour à l'accueil",
-    download: "PDF",
+    download: "Télécharger en PDF",
     sections: {
       profile: "Profil",
       skills: "Compétences techniques",

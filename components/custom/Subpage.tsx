@@ -1,8 +1,5 @@
-import ThemeToggle from "@/components/custom/home/ThemeToggle";
-import { getDictionary } from "@/lib/i18n";
+import PageControls from "@/components/custom/PageControls";
 import { pagePath, type Locale } from "@/lib/i18n/config";
-import { LanguageMenu } from "@/views/homepage/sections/about-actions/language-menu";
-import { quietActionStyles } from "@/views/homepage/sections/about-actions/styles";
 import { cn } from "@sglara/cn";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -34,33 +31,23 @@ export const SubpageNav = ({
   path: string;
   backLabel: string;
   children?: ReactNode;
-}) => {
-  const t = getDictionary(locale);
-
-  return (
-    <nav className="flex items-center justify-between gap-3 pt-10 pb-12 print:hidden">
-      <Link
-        href={pagePath(locale)}
-        className="group/back text-ink-muted hover:text-brand inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap transition-colors"
-      >
-        <ArrowLeft
-          className="size-3.5 transition-transform group-hover/back:-translate-x-0.5"
-          aria-hidden
-        />
-        {backLabel}
-      </Link>
-      <div className="flex items-center gap-2">
-        {children}
-        <LanguageMenu
-          locale={locale}
-          path={path}
-          className={quietActionStyles}
-        />
-        <ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />
-      </div>
-    </nav>
-  );
-};
+}) => (
+  <nav className="flex items-center justify-between gap-3 pt-10 pb-12 print:hidden">
+    <Link
+      href={pagePath(locale)}
+      className="group/back text-ink-muted hover:text-brand inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap transition-colors"
+    >
+      <ArrowLeft
+        className="size-3.5 transition-transform group-hover/back:-translate-x-0.5"
+        aria-hidden
+      />
+      {backLabel}
+    </Link>
+    <PageControls locale={locale} path={path}>
+      {children}
+    </PageControls>
+  </nav>
+);
 
 /** A ruled band with a small mono label; `list` wraps the children in a <ul>. */
 export const SubpageSection = ({

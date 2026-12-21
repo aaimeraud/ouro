@@ -10,7 +10,6 @@ import { LinkType } from "@/lib/types/links.types";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AskAiMenu } from "./about-actions/ask-ai-menu";
-import { LanguageMenu } from "./about-actions/language-menu";
 import { ResumeButton } from "./about-actions/resume-button";
 import { quietActionStyles } from "./about-actions/styles";
 
@@ -62,7 +61,6 @@ const About = ({ locale }: AboutProps) => {
       <div className="flex flex-wrap items-center gap-2">
         <AskAiMenu locale={locale} className={quietActionStyles} />
         <ResumeButton locale={locale} className={quietActionStyles} />
-        <LanguageMenu locale={locale} className={quietActionStyles} />
       </div>
 
       <ul className="text-ink-muted flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">

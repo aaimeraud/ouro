@@ -7,13 +7,18 @@ import {
   SubpageSection,
   subpageStyles as styles,
 } from "@/components/custom/Subpage";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { cv, type CvEntry } from "@/lib/data/cv.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { RESUME_PDF } from "@/lib/site";
 import Footer from "@/views/homepage/sections/footer.section";
-import { quietActionStyles } from "@/views/homepage/sections/about-actions/styles";
+import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { cn } from "@sglara/cn";
 import { ArrowUpRight, FileDown } from "lucide-react";
 
@@ -64,13 +69,22 @@ export default function CvPage({ locale }: CvProps) {
   return (
     <PageShell>
       <SubpageNav locale={locale} path="/cv" backLabel={t.back}>
-        <a
-          href={RESUME_PDF}
-          className={cn(quietActionStyles, "inline-flex items-center border")}
-        >
-          <FileDown className="size-4" aria-hidden />
-          {t.download}
-        </a>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <a
+                href={RESUME_PDF}
+                className={iconButtonStyles}
+                aria-label={t.download}
+              />
+            }
+          >
+            <FileDown className="size-4" aria-hidden />
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={6}>
+            {t.download}
+          </TooltipContent>
+        </Tooltip>
       </SubpageNav>
 
       <header className="flex flex-col gap-2 pb-10">

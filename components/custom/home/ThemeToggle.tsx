@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { Moon, Sun } from "lucide-react";
 
 type ThemeToggleProps = {
@@ -23,15 +29,21 @@ export default function ThemeToggle({ toLight, toDark }: ThemeToggleProps) {
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="text-ink-muted hover:bg-ink/5 hover:text-ink focus-visible:outline-brand grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
-    >
-      <Moon className="size-4 dark:hidden" aria-hidden />
-      <Sun className="hidden size-4 dark:block" aria-hidden />
-      <span className="sr-only dark:hidden">{toDark}</span>
-      <span className="sr-only hidden dark:inline">{toLight}</span>
-    </button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button type="button" onClick={toggle} className={iconButtonStyles} />
+        }
+      >
+        <Moon className="size-4 dark:hidden" aria-hidden />
+        <Sun className="hidden size-4 dark:block" aria-hidden />
+        <span className="sr-only dark:hidden">{toDark}</span>
+        <span className="sr-only hidden dark:inline">{toLight}</span>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6}>
+        <span className="dark:hidden">{toDark}</span>
+        <span className="hidden dark:inline">{toLight}</span>
+      </TooltipContent>
+    </Tooltip>
   );
 }

@@ -1,4 +1,4 @@
-import ThemeToggle from "@/components/custom/home/ThemeToggle";
+import PageControls from "@/components/custom/PageControls";
 import {
   Tooltip,
   TooltipContent,
@@ -18,7 +18,13 @@ const Profile = ({ locale }: ProfileProps) => {
   const { profile } = aaimeraud;
 
   return (
-    <section className="flex items-start gap-4 pt-14 pb-8">
+    // On phones the photo starts below the controls, so the text keeps the full width
+    <section className="relative flex items-start gap-4 pt-24 pb-8 sm:pt-14">
+      {/* top-10 is the padding above the /now and /cv nav: same spot on every page */}
+      <div className="absolute top-10 right-0">
+        <PageControls locale={locale} />
+      </div>
+
       <Tooltip>
         <TooltipTrigger
           render={
@@ -59,8 +65,6 @@ const Profile = ({ locale }: ProfileProps) => {
           {t.profile.openTo}
         </p>
       </div>
-
-      <ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />
     </section>
   );
 };

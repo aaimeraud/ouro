@@ -21,7 +21,7 @@ app/
 views/
   homepage/homepage.view.tsx    → assemble les sections + injecte le JSON-LD
   homepage/sections/            → une section = un fichier (profile, about, projects, footer)
-  homepage/sections/about-actions/  → les 3 boutons d'action (CV, Ask AI, langue)
+  homepage/sections/about-actions/  → boutons d'action (CV, Ask AI), menu de langue et leurs styles
 lib/
   i18n/config.ts                → liste des langues et leurs chemins publics
   i18n/dictionaries/en.ts       → textes anglais (source de vérité du typage)

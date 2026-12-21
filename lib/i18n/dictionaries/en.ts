@@ -168,7 +168,7 @@ export const en = {
         "Resume of Daniel Fortuné (aaimeraud), junior full-stack developer in Paris: skills, experience, education and projects.",
     },
     back: "Back home",
-    download: "PDF",
+    download: "Download as PDF",
     sections: {
       profile: "Profile",
       skills: "Technical skills",

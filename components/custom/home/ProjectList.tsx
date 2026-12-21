@@ -110,8 +110,10 @@ export default function ProjectList({
                 {/* At rest the year ends where the header count ends; on hover or
                     focus it slides left to make room for the arrow, which sits
                     on top of the freed space instead of taking layout room.
+                    The left padding reserves the slide's distance, so the year
+                    never reaches the description.
                     With reduced motion the row stays put: no slide, no arrow. */}
-                <span className="text-ink-muted relative hidden shrink-0 font-mono text-xs tabular-nums sm:block">
+                <span className="text-ink-muted relative hidden shrink-0 pl-5 font-mono text-xs tabular-nums sm:block">
                   <span className="block duration-200 motion-safe:transition-transform motion-safe:group-hover/row:-translate-x-5 motion-safe:group-focus-visible/row:-translate-x-5">
                     {yearOf(item)}
                   </span>

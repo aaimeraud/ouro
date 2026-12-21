@@ -47,13 +47,17 @@ const Activity = ({ locale }: ActivityProps) => {
     timeZone: "UTC",
   });
 
-  // A month label sits above the first week that starts in that month.
+  // A month label sits above the first column showing that month: the week
+  // holding the 1st (as on GitHub), plus the opening column for a month the
+  // grid starts in after its 1st.
   const months = Array.from({ length: weeks }, (_, week) => {
     const first = new Date(activity[week * 7].date);
-    const previous = week > 0 ? new Date(activity[(week - 1) * 7].date) : null;
-    return !previous || previous.getUTCMonth() !== first.getUTCMonth()
-      ? month.format(first).replace(".", "")
-      : null;
+    const last = new Date(
+      activity[Math.min(week * 7 + 6, activity.length - 1)].date,
+    );
+    const crosses = first.getUTCMonth() !== last.getUTCMonth();
+    if (week > 0 && !crosses && first.getUTCDate() !== 1) return null;
+    return month.format(crosses ? last : first).replace(".", "");
   });
 
   return (

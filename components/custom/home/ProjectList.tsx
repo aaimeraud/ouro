@@ -154,13 +154,14 @@ export default function ProjectList({
         <Dialog.Portal>
           {/* Only mounted while open. It also stops taking clicks as soon as it starts fading out. */}
           <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] data-[ending-style]:pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
-          {/* A near full-screen panel, 12px in from every edge, with the same
+          {/* A near full-screen panel, 8px in from every edge on phones and 16px
+              from sm up, with the same
               rounded-lg radius as the site's cards. It slides in from the right;
               100vw moves it fully past the viewport edge. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-3 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none",
+              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-4",
               "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[starting-style]:translate-x-[100vw]",
             )}
           >

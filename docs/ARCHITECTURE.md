@@ -78,6 +78,8 @@ Le contenu de `/cv` et `/fr/cv` est dans `lib/data/cv.data.ts`, recopié du PDF
 `public/pdf/daniel_fortune_[public].pdf` : quand l'un change, mettre l'autre à jour.
 Les projets sont rangés du plus récent au plus ancien ; leurs liens viennent des
 projets de la home via `slug`. Le chemin du PDF est `RESUME_PDF` dans `lib/site.ts`.
+Les expériences s'affichent en lignes dépliables
+(`components/custom/cv/ExperienceEntry.tsx`), toutes ouvertes à l'impression.
 Les blocs communs aux sous-pages (nav, sections `##`, liens) sont dans
 `components/custom/Subpage.tsx`.
 

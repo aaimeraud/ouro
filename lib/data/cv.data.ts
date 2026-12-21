@@ -8,6 +8,8 @@ export type CvSkill = {
 
 export type CvEntry = {
   title: Localized;
+  /** Kind of contract, e.g. "Observation internship" */
+  note?: Localized;
   /** Company or school */
   org: string;
   place: Localized;
@@ -117,14 +119,18 @@ export const cv: Cv = {
   experience: [
     {
       title: {
-        en: "Full-Stack Developer (internship, then apprenticeship)",
-        fr: "Développeur Full-Stack (stage puis alternance)",
+        en: "Full-Stack Developer",
+        fr: "Développeur Full-Stack",
+      },
+      note: {
+        en: "Internship (Apr.–Jul.), then apprenticeship (Aug.–Nov.)",
+        fr: "Stage (avr.–juil.), puis alternance (août–nov.)",
       },
       org: "ComKani",
       place: { en: "Paris, France", fr: "Paris, France" },
       period: {
-        en: "April – November 2026 (internship Apr.–Jul., apprenticeship Aug.–Nov.)",
-        fr: "Avril – Novembre 2026 (stage avr.–juil., alternance août–nov.)",
+        en: "April – November 2026",
+        fr: "Avril – Novembre 2026",
       },
       points: [
         {
@@ -155,9 +161,10 @@ export const cv: Cv = {
     },
     {
       title: {
-        en: "IT Support Assistant (observation internship)",
-        fr: "Assistant Support Informatique (stage d'observation)",
+        en: "IT Support Assistant",
+        fr: "Assistant Support Informatique",
       },
+      note: { en: "Observation internship", fr: "Stage d'observation" },
       org: "Chloé",
       place: { en: "Paris, France", fr: "Paris, France" },
       period: { en: "March 2022", fr: "Mars 2022" },

@@ -1,3 +1,5 @@
+import EntryPoints from "@/components/custom/cv/EntryPoints";
+import ExperienceEntry from "@/components/custom/cv/ExperienceEntry";
 import ProjectList from "@/components/custom/home/ProjectList";
 import PageShell from "@/components/custom/PageShell";
 import {
@@ -19,7 +21,7 @@ type CvProps = {
   locale: Locale;
 };
 
-/** A job or a degree: title and dates, then the place, then the bullet points. */
+/** A degree: title and dates, then the place, then the bullet points. */
 const Entry = ({ entry, locale }: { entry: CvEntry; locale: Locale }) => (
   <li className={styles.item}>
     {/* Title then dates, always stacked: the column is too narrow to share a line */}
@@ -36,21 +38,9 @@ const Entry = ({ entry, locale }: { entry: CvEntry; locale: Locale }) => (
       {entry.place[locale]}
     </p>
     {entry.points ? (
-      <ul className="mt-1 flex flex-col gap-1">
-        {entry.points.map((point) => (
-          <li
-            key={point.en}
-            className={cn(
-              styles.note,
-              // A small accent block, like a heatmap cell, centred on the first line.
-              // print-color-adjust keeps it coloured when the CV is printed.
-              "before:bg-heat flex gap-2.5 text-sm before:mt-[0.6em] before:size-1.5 before:shrink-0 before:rounded-[1.5px] before:content-[''] print:[print-color-adjust:exact]",
-            )}
-          >
-            {point[locale]}
-          </li>
-        ))}
-      </ul>
+      <div className="mt-1">
+        <EntryPoints points={entry.points} locale={locale} />
+      </div>
     ) : null}
   </li>
 );
@@ -136,8 +126,13 @@ export default function CvPage({ locale }: CvProps) {
       </SubpageSection>
 
       <SubpageSection title={t.sections.experience}>
-        {cv.experience.map((entry) => (
-          <Entry key={entry.title.en} entry={entry} locale={locale} />
+        {cv.experience.map((entry, index) => (
+          <ExperienceEntry
+            key={entry.title.en}
+            entry={entry}
+            locale={locale}
+            defaultOpen={index === 0}
+          />
         ))}
       </SubpageSection>
 

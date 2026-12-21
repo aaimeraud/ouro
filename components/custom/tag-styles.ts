@@ -118,11 +118,11 @@ export const skillStyles: Record<string, TagLook> = {
   WordPress: { Icon: WordPressLogo, color: "#21759B" },
   PayloadCMS: { Icon: PayloadLogo, color: NEUTRAL },
   N8N: { Icon: N8nLogo, color: "#EA4B71" },
-  "Agentic development (Claude Code, OpenCode, T3 Code, Conductor)": {
+  "Agentic development (Claude Code, Conductor)": {
     Icon: ClaudeLogo,
     color: "#D97757",
   },
-  "Développement agentique (Claude Code, OpenCode, T3 Code, Conductor)": {
+  "Développement agentique (Claude Code, Conductor)": {
     Icon: ClaudeLogo,
     color: "#D97757",
   },

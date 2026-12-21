@@ -111,8 +111,8 @@ export const cv: Cv = {
     {
       label: { en: "AI", fr: "IA" },
       items: {
-        en: "Agentic development (Claude Code, OpenCode, T3 Code, Conductor), N8N",
-        fr: "Développement agentique (Claude Code, OpenCode, T3 Code, Conductor), N8N",
+        en: "Agentic development (Claude Code, Conductor), N8N",
+        fr: "Développement agentique (Claude Code, Conductor), N8N",
       },
     },
   ],

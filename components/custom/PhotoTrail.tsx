@@ -15,6 +15,16 @@ const MAX_VISIBLE = 5;
 const LINGER = 1000;
 const STAGGER = 140;
 const FADE = 320;
+/** Degrees of lean per px the cursor moves in one frame: a brisk move leans fully. */
+const LEAN_PER_PX = 0.3;
+/** Largest lean either way, in degrees. */
+const MAX_LEAN = 12;
+/** Without a move for this long, the cursor counts as stopped and the photos stand up. */
+const STILL = 120;
+/** Share of the remaining lean covered each frame: higher is snappier. */
+const LEAN_EASE = 0.15;
+/** Frame length used to turn a move into a per-frame speed. */
+const FRAME = 1000 / 60;
 
 type Photo = {
   id: number;
@@ -57,6 +67,28 @@ export default function PhotoTrail({ blocs }: { blocs: Bloc[] }) {
     if (blocs.length === 0) return;
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     counter.current = Math.floor(Math.random() * blocs.length);
+    // Reduced motion: the photos never lean, whatever the cursor does.
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    /** Where the cursor was on the last move, to measure its speed. */
+    let lastMove: { x: number; t: number } | null = null;
+    /**
+     * Lean of every photo, in degrees. `target` follows the cursor; `value` eases
+     * towards it one frame at a time, so the photos swing rather than snap.
+     */
+    const lean = { target: 0, value: 0, moved: 0, frame: 0 };
+
+    // Runs on animation frames only while the lean is moving, then stops.
+    const leanStep = () => {
+      if (performance.now() - lean.moved > STILL) lean.target = 0;
+      lean.value += (lean.target - lean.value) * LEAN_EASE;
+      if (lean.target === 0 && Math.abs(lean.value) < 0.05) lean.value = 0;
+      // A CSS variable on the layer: each photo reads it, so only one write per frame.
+      layer.current?.style.setProperty("--lean", `${lean.value}deg`);
+      lean.frame =
+        lean.target === 0 && lean.value === 0
+          ? 0
+          : requestAnimationFrame(leanStep);
+    };
 
     const preload = (index: number) => {
       const image = new window.Image();
@@ -83,6 +115,25 @@ export default function PhotoTrail({ blocs }: { blocs: Bloc[] }) {
 
     const onMove = (event: PointerEvent) => {
       if (!fine.matches || event.pointerType !== "mouse") return;
+
+      if (!calm.matches) {
+        const now = performance.now();
+        const before = lastMove;
+        lastMove = { x: event.clientX, t: now };
+        // A pause longer than STILL is not a speed: the photos just stand up.
+        if (before && now > before.t && now - before.t < STILL) {
+          const perFrame =
+            ((event.clientX - before.x) / (now - before.t)) * FRAME;
+          // Positive when moving right: the photos lean the way the cursor goes.
+          lean.target = Math.min(
+            Math.max(perFrame * LEAN_PER_PX, -MAX_LEAN),
+            MAX_LEAN,
+          );
+        }
+        lean.moved = now;
+        if (lean.frame === 0) lean.frame = requestAnimationFrame(leanStep);
+      }
+
       const margin = (window.innerWidth - COLUMN) / 2;
       const inLeft = event.clientX < margin;
       const inRight = event.clientX > window.innerWidth - margin;
@@ -163,6 +214,7 @@ export default function PhotoTrail({ blocs }: { blocs: Bloc[] }) {
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(lean.frame);
       clearIdle();
     };
   }, [blocs]);
@@ -184,7 +236,8 @@ export default function PhotoTrail({ blocs }: { blocs: Bloc[] }) {
             left: photo.x,
             top: photo.y,
             width: photo.width,
-            rotate: `${photo.rotate}deg`,
+            // Its own tilt, plus the cursor lean set on the layer by leanStep.
+            rotate: `calc(${photo.rotate}deg + var(--lean, 0deg))`,
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- already an optimised next/image URL */}

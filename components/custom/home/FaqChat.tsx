@@ -69,7 +69,7 @@ const BotMessage = ({
   <div className={cn("flex items-end gap-2", className)}>
     <Avatar />
     <div className="flex max-w-[86%] min-w-0 flex-col gap-1">
-      <span className="text-ink-muted pl-1 font-mono text-xs">{name}</span>
+      <span className="text-ink-muted pl-1 text-xs font-medium">{name}</span>
       <div className="bg-ink/[0.07] min-w-0 rounded-2xl rounded-bl-[5px] px-3.5 py-2 wrap-anywhere">
         {children}
       </div>

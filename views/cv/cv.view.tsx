@@ -1,5 +1,4 @@
-import EntryPoints from "@/components/custom/cv/EntryPoints";
-import ExperienceEntry from "@/components/custom/cv/ExperienceEntry";
+import CvEntryItem from "@/components/custom/cv/CvEntryItem";
 import ProjectList from "@/components/custom/home/ProjectList";
 import PageShell from "@/components/custom/PageShell";
 import {
@@ -13,7 +12,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
-import { cv, type CvEntry } from "@/lib/data/cv.data";
+import { cv } from "@/lib/data/cv.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { RESUME_PDF } from "@/lib/site";
@@ -25,30 +24,6 @@ import { ArrowUpRight, FileDown } from "lucide-react";
 type CvProps = {
   locale: Locale;
 };
-
-/** A degree: title and dates, then the place, then the bullet points. */
-const Entry = ({ entry, locale }: { entry: CvEntry; locale: Locale }) => (
-  <li className={styles.item}>
-    {/* Title then dates, always stacked: the column is too narrow to share a line */}
-    <div className="flex flex-col gap-0.5">
-      <h3 className="text-brand font-medium">{entry.title[locale]}</h3>
-      {entry.period ? (
-        <span className={cn(styles.meta, "shrink-0")}>
-          {entry.period[locale]}
-        </span>
-      ) : null}
-    </div>
-    <p className={cn(styles.note, "text-sm")}>
-      <span className="text-ink font-medium">{entry.org}</span>,{" "}
-      {entry.place[locale]}
-    </p>
-    {entry.points ? (
-      <div className="mt-1">
-        <EntryPoints points={entry.points} locale={locale} />
-      </div>
-    ) : null}
-  </li>
-);
 
 export default function CvPage({ locale }: CvProps) {
   const t = getDictionary(locale).cvPage;
@@ -141,7 +116,7 @@ export default function CvPage({ locale }: CvProps) {
 
       <SubpageSection title={t.sections.experience}>
         {cv.experience.map((entry, index) => (
-          <ExperienceEntry
+          <CvEntryItem
             key={entry.title.en}
             entry={entry}
             locale={locale}
@@ -151,8 +126,13 @@ export default function CvPage({ locale }: CvProps) {
       </SubpageSection>
 
       <SubpageSection title={t.sections.education}>
-        {cv.education.map((entry) => (
-          <Entry key={entry.title.en} entry={entry} locale={locale} />
+        {cv.education.map((entry, index) => (
+          <CvEntryItem
+            key={entry.title.en}
+            entry={entry}
+            locale={locale}
+            defaultOpen={index === 0}
+          />
         ))}
       </SubpageSection>
 

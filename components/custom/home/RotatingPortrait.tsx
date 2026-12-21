@@ -44,8 +44,8 @@ const useIsTabVisible = () =>
 /**
  * Cycles through several photos of the same person.
  * Every photo is rendered up front and only one is shown (the others get the
- * `hidden` attribute). So they are all downloaded before the first swap, and
- * screen readers only see the visible one.
+ * `hidden` attribute), so screen readers only see the visible one. Hidden photos
+ * are lazy-loaded: they download when they are first shown, not at page load.
  */
 const RotatingPortrait = ({ sources, alt, size }: RotatingPortraitProps) => {
   const [index, setIndex] = useState(0);
@@ -76,7 +76,8 @@ const RotatingPortrait = ({ sources, alt, size }: RotatingPortraitProps) => {
           alt={alt}
           width={size}
           height={size}
-          loading="eager"
+          // Only the visible frame is needed at first paint; hidden frames load when they are shown
+          loading={i === activeIndex ? "eager" : "lazy"}
           hidden={i !== activeIndex}
           className="size-full object-cover"
         />

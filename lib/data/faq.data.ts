@@ -105,5 +105,15 @@ export const faq = {
         fr: `Par email : ${email}. Va droit au but dès le premier message, sans attendre une réponse à un simple « bonjour » (voir [nohello.net](https://nohello.net)).`,
       },
     },
+    {
+      question: {
+        en: "What do employers say about Daniel?",
+        fr: "Que disent les employeurs de Daniel ?",
+      },
+      answer: {
+        en: "Kani Diarra, founder of ComKani, in a [recommendation](RECOMMENDATION_URL): “Daniel showed strong technical skills, real intellectual curiosity and a constant desire to learn and grow.” “Daniel is a respectful, dedicated and pleasant person with whom I enjoyed working.”",
+        fr: "Kani Diarra, fondatrice de ComKani, dans une [recommandation](RECOMMENDATION_URL) : « Daniel a su démontrer de solides compétences techniques, une réelle curiosité intellectuelle et une volonté constante d’apprendre et de progresser. » « Daniel est une personne respectueuse, investie et agréable avec laquelle j’ai pris plaisir à travailler. »",
+      },
+    },
   ] satisfies FaqItem[],
 };

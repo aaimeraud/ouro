@@ -152,14 +152,14 @@ export default function ProjectList({
       >
         <Dialog.Portal>
           <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
-          {/* A floating panel inset from the viewport edges, with the same
-              rounded-lg radius as the site's cards. It slides in from the right;
-              the offset also moves it fully past the edge, including its inset. */}
+          {/* A floating panel as wide as the page column (max 700px, centred),
+              with the same rounded-lg radius as the site's cards. It slides in
+              from the right; 100vw moves it fully past the viewport edge. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-y-3 right-3 z-50 flex w-[calc(100%-1.5rem)] max-w-[640px] flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none",
-              "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[calc(100%+0.75rem)] motion-safe:data-[starting-style]:translate-x-[calc(100%+0.75rem)]",
+              "border-line bg-paper text-ink fixed inset-x-0 inset-y-3 z-50 mx-auto flex w-full max-w-[700px] flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none",
+              "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[starting-style]:translate-x-[100vw]",
             )}
           >
             <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">

@@ -87,7 +87,7 @@ export const projects: Project[] = [
     slug: "aimerss",
     name: "AimeRSS",
     type: type.website,
-    tags: [tag.next, tag.react],
+    tags: [tag.next, tag.react, tag.tailwind],
     website: createLink({
       url: "https://feed.fortunedaniel.com",
       label: "feed.com",

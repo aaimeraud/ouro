@@ -94,6 +94,7 @@ export const fr: Dictionary = {
       [projectTags.uiUx]: "Design UI/UX",
       [projectTags.next]: "Next.js",
       [projectTags.react]: "React",
+      [projectTags.tailwind]: "Tailwind CSS",
       [projectTags.php]: "PHP",
       [projectTags.content]: "Gestion de contenu",
       [projectTags.openSource]: "Open-Source",

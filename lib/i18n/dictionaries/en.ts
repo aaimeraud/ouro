@@ -97,6 +97,7 @@ export const en = {
       [projectTags.uiUx]: "UI/UX Design",
       [projectTags.next]: "Next.js",
       [projectTags.react]: "React",
+      [projectTags.tailwind]: "Tailwind CSS",
       [projectTags.php]: "PHP",
       [projectTags.content]: "Content Management",
       [projectTags.openSource]: "Open-Source",

@@ -167,11 +167,14 @@ export default function ProjectList({
           {/* A near full-screen panel, 8px in from every edge on phones and 16px
               from sm up, with the same
               rounded-lg radius as the site's cards. It slides in from the right;
-              100vw moves it fully past the viewport edge. */}
+              100vw moves it fully past the viewport edge.
+              overflow-x-clip hides the sideways slide of the switched content
+              without making a horizontal scrollbar: on phones the panel scrolls
+              vertically, which would otherwise turn overflow-x into auto. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
+              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >

@@ -51,7 +51,7 @@ export const faq = {
         fr: "Est-ce que Daniel a déjà travaillé en entreprise ?",
       },
       answer: {
-        en: "Yes, at ComKani in Paris, from April to November 2026: first an internship, then an apprenticeship. On the program: rebuilding an architecture firm's WordPress site, creating a taxi company's site with Next.js and PayloadCMS, and working on a SaaS MVP with Next.js and Supabase.",
+        en: "Yes, at ComKani in Paris, from April to November 2026: first as an intern, then as an apprentice. There, he rebuilt an architecture firm's WordPress site, built a taxi company's website with Next.js and PayloadCMS, and worked on the MVP of a SaaS with Next.js and Supabase.",
         fr: "Oui, chez ComKani, à Paris, d'avril à novembre 2026 : d'abord un stage, puis une alternance. Au programme : refaire le site WordPress d'un cabinet d'architecture, créer celui d'une société de taxi avec Next.js et PayloadCMS, et travailler sur le MVP d'un SaaS avec Next.js et Supabase.",
       },
     },
@@ -71,7 +71,7 @@ export const faq = {
         fr: "Quel projet regarder en premier ?",
       },
       answer: {
-        en: "[spacejo](https://github.com/aaimeraud/spacejo), to see what developing with AI can do. And [gua](https://github.com/aaimeraud/gua), to practise and get familiar with the language by developing without AI.",
+        en: "[spacejo](https://github.com/aaimeraud/spacejo), to see what developing with AI can do. And [gua](https://github.com/aaimeraud/gua), to practice and get familiar with the language by developing without AI.",
         fr: "[spacejo](https://github.com/aaimeraud/spacejo), pour voir ce que le développement avec l'IA peut donner. Et [gua](https://github.com/aaimeraud/gua), pour s'entraîner et se familiariser avec le langage en développant sans IA.",
       },
     },
@@ -81,8 +81,8 @@ export const faq = {
         fr: "Est-ce que Daniel code avec l'IA ?",
       },
       answer: {
-        en: "Yes, he adapts to his time: he is learning to prototype and design programs and apps with AI. But he does not plan to rely on it entirely — understanding what he is doing matters to him.",
-        fr: "Oui, il s'adapte à son temps : il apprend à prototyper et à concevoir des programmes et des applications avec l'IA. Mais il ne compte pas s'y reposer entièrement — comprendre ce qu'il fait compte pour lui.",
+        en: "Yes, he keeps up with the times: he is learning to prototype and design programs and apps with AI. He does not plan to rely on it entirely, though. Understanding what he builds matters to him.",
+        fr: "Oui, il s'adapte à son temps : il apprend à prototyper et à concevoir des programmes et des applications avec l'IA. Mais il ne compte pas s'y reposer entièrement : comprendre ce qu'il fait compte pour lui.",
       },
     },
     {
@@ -101,8 +101,8 @@ export const faq = {
         fr: "Comment je le contacte ?",
       },
       answer: {
-        en: `By email: ${email}. Get straight to the point in your first message, no need to wait for a reply to a plain "hello" (see [nohello.net](https://nohello.net)).`,
-        fr: `Par email : ${email}. Va droit au but dès le premier message, sans attendre une réponse à un simple « bonjour » (voir [nohello.net](https://nohello.net)).`,
+        en: `By email: ${email}, on [LinkedIn](https://www.linkedin.com/in/danielfortun%C3%A9/) or on [Twitter](https://x.com/mlvr004/).`,
+        fr: `Par email : ${email}, sur [LinkedIn](https://www.linkedin.com/in/danielfortun%C3%A9/) ou sur [Twitter](https://x.com/mlvr004/).`,
       },
     },
     {

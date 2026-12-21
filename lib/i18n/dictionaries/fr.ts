@@ -183,9 +183,7 @@ export const fr: Dictionary = {
     },
   },
   footer: {
-    nohelloBefore: "S'il vous plaît lisez ceci avant de me contacter :",
-    nohelloAfter:
-      ". Je ne répondrai peut-être pas à ton message, ne le prends pas personnellement.",
+    note: "Je ne répondrai peut-être pas à ton message, ne le prends pas personnellement.",
     commitLabel: "Dernier commit",
     commitTitle: "Voir le dernier commit sur main",
     localTime: "Paris",

@@ -16,14 +16,7 @@ const Footer = async ({ locale }: FooterProps) => {
   return (
     <footer className="rule-top flex flex-col gap-4 pt-6 pb-24 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
       <small className="text-ink-muted max-w-sm text-xs leading-relaxed">
-        {t.footer.nohelloBefore}{" "}
-        <a
-          href="https://nohello.net"
-          className="decoration-ink-muted/40 hover:text-brand underline underline-offset-2 transition-colors"
-        >
-          nohello.net
-        </a>
-        {t.footer.nohelloAfter}
+        {t.footer.note}
       </small>
 
       <div className="text-ink-muted flex shrink-0 items-center gap-3 font-mono text-[11px]">

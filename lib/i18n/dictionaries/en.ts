@@ -184,9 +184,7 @@ export const en = {
     },
   },
   footer: {
-    nohelloBefore: "Please read this before contacting me:",
-    nohelloAfter:
-      ". I may not respond to your message, please don't take it personally.",
+    note: "I may not respond to your message, please don't take it personally.",
     commitLabel: "Last commit",
     commitTitle: "See the latest commit on main",
     localTime: "Paris",

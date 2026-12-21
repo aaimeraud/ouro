@@ -2,12 +2,17 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+// Bump when the content below changes, so AI tools can tell how fresh it is.
+const LAST_UPDATED = "2026-12-21";
+
 export function GET() {
   const body = `# Daniel Fortuné
 
 > Bachelor 3 student and former full-stack apprentice based in Paris, aiming for backend / software engineering. Looking for an apprenticeship (alternance) in Paris and Île-de-France, as a backend or frontend developer.
 
 I mostly work with TypeScript, React and Next.js, and I am learning Rust by building real projects: aarshi, a CLI that scaffolds multilingual Next.js sites. I speak French and English fluently.
+
+Last updated: ${LAST_UPDATED}
 
 Skills: TypeScript, React, Next.js, TailwindCSS, PostgreSQL, Supabase, Git/GitHub, Bash/Linux. CMS: WordPress, PayloadCMS. Design: Figma, Penpot, Affinity, Illustrator.
 

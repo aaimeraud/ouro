@@ -44,7 +44,8 @@ const Footer = async ({ locale }: FooterProps) => {
         <div className="text-ink-muted flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px]">
           <span className="inline-flex items-center gap-1.5">
             <span className="relative flex size-1.5" aria-hidden>
-              <span className="bg-info absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2.4s]" />
+              {/* Looping ping: a live-status hint, so it stops under reduced motion (the dot stays) */}
+              <span className="bg-info absolute inset-0 rounded-full opacity-40 [animation-duration:2.4s] motion-safe:animate-ping" />
               <span className="bg-info relative size-1.5 rounded-full" />
             </span>
             {t.footer.localTime} · <LocalClock />

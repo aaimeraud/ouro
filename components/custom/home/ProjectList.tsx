@@ -46,13 +46,20 @@ export default function ProjectList({
   const [index, setIndex] = useState<number | null>(null);
   // Keeps the last project on screen while the sheet animates out.
   const [shown, setShown] = useState(0);
+  // Which way the content slides when switching: 1 = next (from the right), -1 = previous.
+  const [direction, setDirection] = useState<1 | -1>(1);
+  // Opening staggers the bento cells in; switching only slides the new content.
+  const [staggered, setStaggered] = useState(true);
 
   const open = (next: number) => {
     setShown(next);
     setIndex(next);
   };
-  const step = (delta: number) =>
+  const step = (delta: number) => {
+    setDirection(delta > 0 ? 1 : -1);
+    setStaggered(false);
     open((shown + delta + projects.length) % projects.length);
+  };
 
   const describe = (item: Project) =>
     overrides[item.slug]?.description ?? t.items[item.slug].description;
@@ -101,7 +108,10 @@ export default function ProjectList({
                 render={
                   <button
                     type="button"
-                    onClick={() => open(position)}
+                    onClick={() => {
+                      setStaggered(true);
+                      open(position);
+                    }}
                     className="group/row hover:bg-brand/[0.05] focus-visible:outline-brand flex w-full cursor-pointer flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-visible:outline-2 sm:flex-row sm:items-baseline sm:gap-3"
                   />
                 }
@@ -162,7 +172,7 @@ export default function ProjectList({
             onKeyDown={onKeyDown}
             className={cn(
               "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)]",
-              "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[starting-style]:translate-x-[100vw]",
+              "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
             <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
@@ -191,11 +201,25 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex flex-1 flex-col gap-6 px-4 pt-6 pb-8 duration-300 sm:px-10 sm:pt-10"
+              className={cn(
+                "animate-in fade-in-0 flex flex-1 flex-col gap-6 px-4 pt-6 pb-8 duration-300 [animation-timing-function:var(--ease-sheet)] sm:px-10 sm:pt-10",
+                // Switching: the new content slides in from the side it comes from
+                !staggered &&
+                  (direction > 0
+                    ? "motion-safe:slide-in-from-right-4"
+                    : "motion-safe:slide-in-from-left-4"),
+              )}
             >
               {/* Bento grid: one column on phones, two from sm up. Blocks with no
                   content are not rendered, so no empty cell is left behind. */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2">
+              <div
+                className={cn(
+                  "grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2",
+                  // Opening: each cell fades and rises in, 60ms apart
+                  staggered &&
+                    "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:60ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:180ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:240ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:300ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:360ms]",
+                )}
+              >
                 <BentoCell className="sm:col-span-2">
                   {inProgress && (
                     <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">

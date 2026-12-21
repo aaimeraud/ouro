@@ -10,6 +10,24 @@ import {
   Tauri,
 } from "@/components/icons/tech";
 import { Github } from "@/components/icons/github";
+import {
+  ClaudeLogo,
+  CppLogo,
+  Css3Logo,
+  DockerLogo,
+  FigmaLogo,
+  GitLogo,
+  Html5Logo,
+  JavaScriptLogo,
+  LinuxLogo,
+  N8nLogo,
+  PayloadLogo,
+  PostgresLogo,
+  PythonLogo,
+  SupabaseLogo,
+  TypeScriptLogo,
+  WordPressLogo,
+} from "@/components/icons/skill-logos";
 import { projectTags } from "@/lib/types/projects.types";
 import { Bot, FileText, GitPullRequest, Palette } from "lucide-react";
 import type { ComponentType } from "react";
@@ -78,24 +96,36 @@ export type TagLook = {
  * Logos and brand colours where they exist, neutral otherwise (see skillLook).
  */
 export const skillStyles: Record<string, TagLook> = {
-  TypeScript: { color: "#3178C6" },
-  JavaScript: { color: "#F7DF1E" },
-  HTML: { color: "#E34F26" },
-  CSS: { color: "#1572B6" },
+  TypeScript: { Icon: TypeScriptLogo, color: "#3178C6" },
+  JavaScript: { Icon: JavaScriptLogo, color: "#F7DF1E" },
+  HTML: { Icon: Html5Logo, color: "#E34F26" },
+  CSS: { Icon: Css3Logo, color: "#1572B6" },
   PHP: { Icon: Php, color: "#777BB4" },
+  "C++": { Icon: CppLogo, color: "#00599C" },
   Rust: { Icon: Rust, color: NEUTRAL },
   Go: { Icon: Go, color: "#00ADD8" },
-  Python: { color: "#3776AB" },
+  Python: { Icon: PythonLogo, color: "#3776AB" },
   React: { Icon: ReactLogo, color: "#61DAFB" },
   "Next.js": { Icon: NextJs, color: NEUTRAL },
   TailwindCSS: { Icon: TailwindCss, color: "#06B6D4" },
-  PostgreSQL: { color: "#4169E1" },
-  Supabase: { color: "#3ECF8E" },
-  Docker: { color: "#2496ED" },
-  Git: { color: "#F05032" },
+  PostgreSQL: { Icon: PostgresLogo, color: "#4169E1" },
+  Supabase: { Icon: SupabaseLogo, color: "#3FCF8E" },
+  Docker: { Icon: DockerLogo, color: "#2496ED" },
+  Git: { Icon: GitLogo, color: "#F05032" },
   GitHub: { Icon: Github, color: NEUTRAL },
-  Figma: { color: "#F24E1E" },
-  WordPress: { color: "#21759B" },
+  Linux: { Icon: LinuxLogo, color: "#FCC624" },
+  Figma: { Icon: FigmaLogo, color: "#F24E1E" },
+  WordPress: { Icon: WordPressLogo, color: "#21759B" },
+  PayloadCMS: { Icon: PayloadLogo, color: NEUTRAL },
+  N8N: { Icon: N8nLogo, color: "#EA4B71" },
+  "Agentic development (Claude Code, OpenCode, T3 Code, Conductor)": {
+    Icon: ClaudeLogo,
+    color: "#D97757",
+  },
+  "Développement agentique (Claude Code, OpenCode, T3 Code, Conductor)": {
+    Icon: ClaudeLogo,
+    color: "#D97757",
+  },
 };
 
 /** Look of a skill without a brand colour or logo of its own. */

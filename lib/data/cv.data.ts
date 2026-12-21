@@ -100,8 +100,8 @@ export const cv: Cv = {
     {
       label: { en: "Tools", fr: "Outils" },
       items: {
-        en: "Git, GitHub, Docker, Bash/Linux, Figma, Penpot",
-        fr: "Git, GitHub, Docker, Bash/Linux, Figma, Penpot",
+        en: "Git, GitHub, Docker, Linux, Figma",
+        fr: "Git, GitHub, Docker, Linux, Figma",
       },
     },
     {
@@ -111,8 +111,8 @@ export const cv: Cv = {
     {
       label: { en: "AI", fr: "IA" },
       items: {
-        en: "Agentic development (Claude Code, OpenCode, T3 Code), automation workflows (n8n)",
-        fr: "Développement agentique (Claude Code, OpenCode, T3 Code), workflows d'automatisation (n8n)",
+        en: "Agentic development (Claude Code, OpenCode, T3 Code, Conductor), N8N",
+        fr: "Développement agentique (Claude Code, OpenCode, T3 Code, Conductor), N8N",
       },
     },
   ],

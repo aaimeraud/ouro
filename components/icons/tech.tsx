@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 import { cn } from "cn";
 
 /** Official single-colour logos, taken from Simple Icons (https://simpleicons.org, CC0). */
-const createLogo = (path: string) => {
+export const createLogo = (path: string) => {
   const Logo = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
     <svg
       className={cn("size-4", className)}

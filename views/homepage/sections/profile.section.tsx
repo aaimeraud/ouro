@@ -1,4 +1,5 @@
 import PageControls from "@/components/custom/PageControls";
+import RotatingPortrait from "@/components/custom/home/RotatingPortrait";
 import {
   Tooltip,
   TooltipContent,
@@ -7,7 +8,6 @@ import {
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
-import Image from "next/image";
 
 type ProfileProps = {
   locale: Locale;
@@ -29,13 +29,10 @@ const Profile = ({ locale }: ProfileProps) => {
         <TooltipTrigger
           render={
             <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1">
-              <Image
-                src={profile.portrait}
+              <RotatingPortrait
+                sources={profile.portraitFrames}
                 alt={`${t.profile.portraitAlt} ${profile.username}`}
-                width={128}
-                height={128}
-                loading="eager"
-                className="size-full object-cover"
+                size={128}
               />
             </div>
           }

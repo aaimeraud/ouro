@@ -9,6 +9,14 @@ export const aaimeraud = {
   socials,
   profile: {
     portrait: "/images/portrait.png",
+    // Shown in turn on the home page; the first one is the still photo for reduced motion
+    portraitFrames: [
+      "/images/profile/portrait-01.webp",
+      "/images/profile/portrait-02.webp",
+      "/images/profile/portrait-03.webp",
+      "/images/profile/portrait-04.webp",
+      "/images/profile/portrait-05.webp",
+    ],
     username: "aaimeraud",
     fname: "Daniel",
     lname: "Fortuné",

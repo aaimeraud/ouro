@@ -1,6 +1,6 @@
 import { skillLook } from "@/components/custom/tag-styles";
 import { parseSkillItems } from "@/lib/skills";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 /**
  * One skills line as a single row that wraps when needed: each skill is its logo
@@ -36,14 +36,24 @@ const Dot = () => (
   </span>
 );
 
-/** Logo and name. The logo takes the brand colour; neutral skills follow the ink. */
+/**
+ * Logo and name. The logo takes the brand colour; on the light paper it may be
+ * a darker shade of it (lightColor). Neutral skills follow the ink.
+ */
 const SkillItem = ({ name }: { name: string }) => {
-  const { Icon, color } = skillLook(name);
+  const { Icon, color, lightColor } = skillLook(name);
+  const colours = {
+    "--logo-light": lightColor ?? color,
+    "--logo-dark": color,
+  } as CSSProperties;
 
   return (
     <span className="inline-flex items-center gap-1.5">
       {Icon && (
-        <span style={{ color }} className="inline-flex">
+        <span
+          style={colours}
+          className="inline-flex text-(--logo-light) dark:text-(--logo-dark)"
+        >
           <Icon className="size-4 shrink-0" />
         </span>
       )}

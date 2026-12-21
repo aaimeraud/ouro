@@ -90,6 +90,11 @@ export type TagLook = {
   Icon?: ComponentType<{ className?: string }>;
   /** Any CSS colour, see TagStyle.color */
   color: string;
+  /**
+   * Darker colour for the light paper, when `color` is too pale there.
+   * Only the CV logo line uses it; the dark theme keeps `color`.
+   */
+  lightColor?: string;
 };
 
 /**
@@ -105,10 +110,10 @@ export const skillStyles: Record<string, TagLook> = {
   Java: { Icon: JavaLogo, color: "#5382A1" },
   "C++": { Icon: CppLogo, color: "#00599C" },
   SQL: { Icon: Database, color: NEUTRAL },
-  Rust: { Icon: Rust, color: NEUTRAL },
+  Rust: { Icon: Rust, color: "#CE422B" },
   Go: { Icon: Go, color: "#00ADD8" },
   Python: { Icon: PythonLogo, color: "#3776AB" },
-  React: { Icon: ReactLogo, color: "#61DAFB" },
+  React: { Icon: ReactLogo, color: "#61DAFB", lightColor: "#148AA3" },
   "Next.js": { Icon: NextJs, color: NEUTRAL },
   TailwindCSS: { Icon: TailwindCss, color: "#06B6D4" },
   PostgreSQL: { Icon: PostgresLogo, color: "#4169E1" },
@@ -116,7 +121,7 @@ export const skillStyles: Record<string, TagLook> = {
   Docker: { Icon: DockerLogo, color: "#2496ED" },
   Git: { Icon: GitLogo, color: "#F05032" },
   GitHub: { Icon: Github, color: NEUTRAL },
-  Linux: { Icon: LinuxLogo, color: "#FCC624" },
+  Linux: { Icon: LinuxLogo, color: "#FCC624", lightColor: "#B07800" },
   Figma: { Icon: FigmaLogo, color: "#F24E1E" },
   WordPress: { Icon: WordPressLogo, color: "#21759B" },
   PayloadCMS: { Icon: PayloadLogo, color: NEUTRAL },

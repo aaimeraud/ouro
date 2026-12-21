@@ -19,6 +19,7 @@ import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
+import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
 
 type ProjectListProps = {
@@ -45,13 +46,20 @@ export default function ProjectList({
   const [index, setIndex] = useState<number | null>(null);
   // Keeps the last project on screen while the sheet animates out.
   const [shown, setShown] = useState(0);
+  // Which way the content slides when switching: 1 = next (from the right), -1 = previous.
+  const [direction, setDirection] = useState<1 | -1>(1);
+  // Opening staggers the bento cells in; switching only slides the new content.
+  const [staggered, setStaggered] = useState(true);
 
   const open = (next: number) => {
     setShown(next);
     setIndex(next);
   };
-  const step = (delta: number) =>
+  const step = (delta: number) => {
+    setDirection(delta > 0 ? 1 : -1);
+    setStaggered(false);
     open((shown + delta + projects.length) % projects.length);
+  };
 
   const describe = (item: Project) =>
     overrides[item.slug]?.description ?? t.items[item.slug].description;
@@ -100,7 +108,10 @@ export default function ProjectList({
                 render={
                   <button
                     type="button"
-                    onClick={() => open(position)}
+                    onClick={() => {
+                      setStaggered(true);
+                      open(position);
+                    }}
                     className="group/row hover:bg-brand/[0.05] focus-visible:outline-brand flex w-full cursor-pointer flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-visible:outline-2 sm:flex-row sm:items-baseline sm:gap-3"
                   />
                 }
@@ -122,7 +133,7 @@ export default function ProjectList({
                 <span className="text-ink-muted min-w-0 flex-1 text-sm sm:truncate">
                   {describe(item)}
                 </span>
-                {/* At rest the year ends where the header count ends; on hover or
+                {/* At rest the year sits at the row's right edge; on hover or
                     focus it slides left to make room for the arrow, which sits
                     on top of the freed space instead of taking layout room.
                     The left padding reserves the slide's distance, so the year
@@ -151,15 +162,23 @@ export default function ProjectList({
         onOpenChange={(isOpen) => !isOpen && setIndex(null)}
       >
         <Dialog.Portal>
-          <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:bg-black/50" />
+          {/* Only mounted while open. It also stops taking clicks as soon as it starts fading out. */}
+          <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] data-[ending-style]:pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
+          {/* A near full-screen panel, 8px in from every edge on phones and 16px
+              from sm up, with the same
+              rounded-lg radius as the site's cards. It slides in from the right;
+              100vw moves it fully past the viewport edge.
+              overflow-x-clip hides the sideways slide of the switched content
+              without making a horizontal scrollbar: on phones the panel scrolls
+              vertically, which would otherwise turn overflow-x into auto. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-y-0 right-0 z-50 flex w-full max-w-[640px] flex-col overflow-y-auto border-l shadow-2xl shadow-black/10 outline-none",
-              "transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full",
+              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
+              "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
-            <div className="border-line text-ink-muted flex items-center justify-between border-b px-6 py-4 font-mono text-xs sm:px-10">
+            <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
               <span>
                 {t.sheet.counter}{" "}
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
@@ -185,9 +204,19 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="animate-in fade-in-0 slide-in-from-bottom-2 flex flex-1 flex-col gap-10 px-6 pt-14 pb-10 duration-300 sm:px-10"
+              className={cn(
+                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
+                // Opening: each block fades and rises in, 40ms apart
+                staggered &&
+                  "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",
+                // Switching: the new content slides in from the side it comes from
+                !staggered &&
+                  (direction > 0
+                    ? "motion-safe:slide-in-from-right-4"
+                    : "motion-safe:slide-in-from-left-4"),
+              )}
             >
-              <header className="flex flex-col gap-4">
+              <header className="flex flex-col gap-3">
                 {inProgress && (
                   <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
                     <span
@@ -197,13 +226,30 @@ export default function ProjectList({
                     {t.tags[projectTags.wip]}
                   </span>
                 )}
-                <Dialog.Title className="text-brand text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+                <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
                   {project.name}
                 </Dialog.Title>
-                <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
+                <Dialog.Description className="text-ink max-w-[46ch] text-[17px] leading-relaxed sm:text-lg">
                   {description}
                 </Dialog.Description>
               </header>
+
+              {project.previewImage && (
+                <div className="border-line bg-surface relative aspect-video overflow-hidden rounded-lg border">
+                  <Image
+                    src={project.previewImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 640px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              <dl className="grid grid-cols-2 gap-4">
+                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
+                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
+              </dl>
 
               <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
                 <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
@@ -212,24 +258,24 @@ export default function ProjectList({
                 {t.items[project.slug].tooltip}
               </aside>
 
-              <dl className="border-line grid grid-cols-[6rem_1fr] border-t text-sm">
-                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
-                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
-                {groups.map(({ group, tags }) => (
-                  <Meta key={group} label={t.sheet[group]}>
-                    <span className="flex flex-wrap gap-1.5">
-                      {tags.map((tag) => (
-                        <TechTag
-                          key={tag}
-                          label={t.tags[tag]}
-                          color={tagStyles[tag].color}
-                          Icon={tagStyles[tag].Icon}
-                        />
-                      ))}
-                    </span>
-                  </Meta>
-                ))}
-              </dl>
+              {groups.length > 0 && (
+                <dl className="border-line flex flex-col gap-3 border-t pt-4">
+                  {groups.map(({ group, tags }) => (
+                    <Meta key={group} label={t.sheet[group]}>
+                      <span className="flex flex-wrap gap-1.5">
+                        {tags.map((tag) => (
+                          <TechTag
+                            key={tag}
+                            label={t.tags[tag]}
+                            color={tagStyles[tag].color}
+                            Icon={tagStyles[tag].Icon}
+                          />
+                        ))}
+                      </span>
+                    </Meta>
+                  ))}
+                </dl>
+              )}
 
               {links.length > 0 && (
                 <div className="flex flex-col gap-2">
@@ -242,7 +288,7 @@ export default function ProjectList({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3.5 text-[15px] transition-colors focus-visible:outline-2"
+                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3 text-[15px] transition-[color,border-color,transform] duration-200 ease-out focus-visible:outline-2 motion-safe:active:scale-[0.98]"
                     >
                       <Icon className="size-4" />
                       {label}
@@ -304,11 +350,9 @@ function Meta({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <dt className="border-line text-ink-muted border-b py-3 font-mono text-[11px]">
-        {label}
-      </dt>
-      <dd className="border-line text-ink border-b py-3">{children}</dd>
-    </>
+    <div className="flex flex-col gap-1">
+      <dt className="text-ink-muted font-mono text-[11px]">{label}</dt>
+      <dd className="text-ink text-[15px]">{children}</dd>
+    </div>
   );
 }

@@ -30,7 +30,11 @@ export const fr: Dictionary = {
     contributions: "contributions en un an",
     less: "Moins",
     more: "Plus",
-    cell: "contributions le",
+    cell: {
+      zero: "Aucune contribution le {date}",
+      one: "1 contribution le {date}",
+      many: "{count} contributions le {date}",
+    },
     sample: "données d'exemple",
     lastWeeks: "{weeks} dernières semaines",
   },

@@ -1,4 +1,10 @@
-import { getActivity } from "@/lib/data/activity";
+import ActivityGrid from "@/components/custom/home/ActivityGrid";
+import {
+  hiddenWeekStyles,
+  levelStyles,
+  periods,
+} from "@/components/custom/home/activity-styles";
+import { getActivity, getActivityLabels } from "@/lib/data/activity";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "cn";
@@ -6,33 +12,6 @@ import { cn } from "cn";
 type ActivityProps = {
   locale: Locale;
 };
-
-/** One accent colour, stronger as the day gets busier. Level 0 stays neutral. */
-const levelStyles = [
-  "bg-ink/[0.07]",
-  "bg-heat/30",
-  "bg-heat/55",
-  "bg-heat/80",
-  "bg-heat",
-] as const;
-
-/**
- * How many recent weeks fit, by width of the card (container queries). Older weeks
- * are hidden instead of shrinking the cells or scrolling: a cell never gets
- * smaller than about 7px. `cell` hides weeks, `period` shows the matching caption.
- */
-const FULL_FROM = 39;
-const hiddenWeekStyles = (weeksAgo: number) => {
-  if (weeksAgo >= FULL_FROM) return "hidden @[34rem]:block";
-  if (weeksAgo >= 26) return "hidden @[26rem]:block";
-  if (weeksAgo >= 20) return "hidden @[18rem]:block";
-  return "";
-};
-const periods = [
-  { weeks: 20, style: "@[18rem]:hidden" },
-  { weeks: 26, style: "hidden @[18rem]:inline @[26rem]:hidden" },
-  { weeks: FULL_FROM, style: "hidden @[26rem]:inline @[34rem]:hidden" },
-];
 
 const Activity = async ({ locale }: ActivityProps) => {
   const t = getDictionary(locale).activity;
@@ -42,11 +21,8 @@ const Activity = async ({ locale }: ActivityProps) => {
     month: "short",
     timeZone: "UTC",
   });
-  const day = new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  });
+
+  const labels = getActivityLabels(days, locale);
 
   // A month label sits above the first column showing that month: the week
   // holding the 1st, as on GitHub. A month that began before the grid opened
@@ -87,19 +63,7 @@ const Activity = async ({ locale }: ActivityProps) => {
               </span>
             ))}
           </div>
-          <div className="grid auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
-            {days.map((entry, index) => (
-              <span
-                key={entry.date}
-                title={`${entry.count} ${t.cell} ${day.format(new Date(entry.date))}`}
-                className={cn(
-                  "hover:ring-ink/40 aspect-square rounded-[2px] transition-shadow hover:ring-1",
-                  levelStyles[entry.level],
-                  hiddenWeekStyles(weeks - 1 - Math.floor(index / 7)),
-                )}
-              />
-            ))}
-          </div>
+          <ActivityGrid days={days} labels={labels} />
 
           <div className="text-ink-muted mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[10px]">
             <span>

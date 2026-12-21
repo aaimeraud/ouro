@@ -33,7 +33,11 @@ export const en = {
     contributions: "contributions this year",
     less: "Less",
     more: "More",
-    cell: "contributions on",
+    cell: {
+      zero: "No contributions on {date}",
+      one: "1 contribution on {date}",
+      many: "{count} contributions on {date}",
+    },
     sample: "sample data",
     lastWeeks: "last {weeks} weeks",
   },

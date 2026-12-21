@@ -1,4 +1,6 @@
 import { getContributionCalendar } from "@/lib/github";
+import { getDictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
 import { aaimeraud } from "./aaimeraud.data";
 import {
@@ -90,4 +92,35 @@ export async function getActivity(): Promise<Activity> {
   }
 
   return { days: sampleActivity, total: sampleActivityTotal, isSample: true };
+}
+
+/**
+ * Every day's tooltip and screen-reader label: its contribution count and
+ * localised date. GitHub counts commits, pull requests, issues and reviews, so
+ * the wording stays "contributions". Zero and one get their own phrasing.
+ */
+export function getActivityLabels(
+  days: ActivityDay[],
+  locale: Locale,
+): string[] {
+  const { cell } = getDictionary(locale).activity;
+  const fullDate = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  return days.map((entry) => {
+    const date = fullDate.format(new Date(entry.date));
+    const template =
+      entry.count === 0
+        ? cell.zero
+        : entry.count === 1
+          ? cell.one
+          : cell.many;
+    return template
+      .replace("{count}", String(entry.count))
+      .replace("{date}", date);
+  });
 }

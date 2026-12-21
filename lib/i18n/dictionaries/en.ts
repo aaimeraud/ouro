@@ -22,6 +22,24 @@ export const en = {
     nameTooltip: "But you can call me",
     description: "Looking for an apprenticeship in software development",
     jobTitle: "Junior Full-Stack Developer",
+    openTo: "Looking for an apprenticeship",
+  },
+  theme: {
+    toLight: "Switch to light mode",
+    toDark: "Switch to dark mode",
+  },
+  activity: {
+    title: "Activity",
+    contributions: "contributions this year",
+    less: "Less",
+    more: "More",
+    cell: {
+      zero: "No contributions on {date}",
+      one: "1 contribution on {date}",
+      many: "{count} contributions on {date}",
+    },
+    sample: "sample data",
+    lastWeeks: "last {weeks} weeks",
   },
   about: {
     highlight: "Constantly growing.",
@@ -60,6 +78,17 @@ export const en = {
       viewRepo: "See the repo",
       close: "Close",
     },
+    sheet: {
+      counter: "Project",
+      previous: "Previous",
+      upNext: "Up next",
+      note: "Side note",
+      type: "Type",
+      year: "Year",
+      stack: "Stack",
+      domains: "Domains",
+      links: "Links",
+    },
     kind: {
       [projectTypes.website]: "This one's a website",
       [projectTypes.design]: "This one's a design project",
@@ -72,6 +101,7 @@ export const en = {
       [projectTags.uiUx]: "UI/UX Design",
       [projectTags.next]: "Next.js",
       [projectTags.react]: "React",
+      [projectTags.tailwind]: "Tailwind CSS",
       [projectTags.php]: "PHP",
       [projectTags.content]: "Content Management",
       [projectTags.openSource]: "Open-Source",
@@ -144,7 +174,7 @@ export const en = {
         "Resume of Daniel Fortuné (aaimeraud), junior full-stack developer in Paris: skills, experience, education and projects.",
     },
     back: "Back home",
-    download: "PDF",
+    download: "Download as PDF",
     sections: {
       profile: "Profile",
       skills: "Technical skills",
@@ -159,6 +189,7 @@ export const en = {
       ". I may not respond to your message, please don't take it personally.",
     commitLabel: "Last commit",
     commitTitle: "See the latest commit on main",
+    localTime: "Paris",
   },
 };
 

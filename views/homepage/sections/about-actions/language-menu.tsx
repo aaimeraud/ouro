@@ -1,50 +1,56 @@
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { getDictionary } from "@/lib/i18n";
 import { locales, pagePath, type Locale } from "@/lib/i18n/config";
 import { cn } from "cn";
 import { Check, Languages } from "lucide-react";
-import { actionButtonStyles } from "./styles";
+import { iconButtonStyles } from "./styles";
 
 /**
- * Locale switcher. Plain links: each locale is its own root layout, so switching does a full page load.
+ * Locale switcher, an icon button. Plain links: each locale is its own root layout, so switching does a full page load.
  * `path` keeps the visitor on the same page, e.g. "/now" ↔ "/fr/now".
  */
 export function LanguageMenu({
   locale,
   path = "",
-  className,
 }: {
   locale: Locale;
   path?: string;
-  className?: string;
 }) {
   const t = getDictionary(locale);
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            className={cn(actionButtonStyles, className)}
-            size={"default"}
-            // Includes the visible label so the accessible name matches it (WCAG 2.5.3)
-            aria-label={`${t.language[locale]} - ${t.language.label}`}
-          >
-            <Languages />
-            <span className="md:hidden">{locale}</span>
-            <span className="hidden md:inline">{t.language[locale]}</span>
-          </Button>
-        }
-      />
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              className={iconButtonStyles}
+              // Says which language is active, since only the icon is visible
+              aria-label={`${t.language.label} (${t.language[locale]})`}
+            />
+          }
+        >
+          <Languages className="size-4" aria-hidden />
+        </TooltipTrigger>
+        <TooltipContent side="bottom" sideOffset={6}>
+          {t.language.label}
+        </TooltipContent>
+      </Tooltip>
       <DropdownMenuContent
+        align="end"
         className={
-          "w-full border border-neutral-700 bg-neutral-800 text-neutral-200"
+          // The highlighted item uses the accent colours, which have no dark version
+          "w-full border border-line bg-surface text-ink shadow-lg shadow-black/5 [--accent-foreground:var(--ink)] [--accent:color-mix(in_oklab,var(--ink)_7%,transparent)]"
         }
       >
         {locales.map((code) => (

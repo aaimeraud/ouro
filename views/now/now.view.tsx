@@ -1,3 +1,4 @@
+import PageShell from "@/components/custom/PageShell";
 import {
   MaybeLink,
   SubpageNav,
@@ -8,6 +9,7 @@ import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { now } from "@/lib/data/now.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import Footer from "@/views/homepage/sections/footer.section";
 import { cn } from "@sglara/cn";
 
 type NowProps = {
@@ -29,13 +31,12 @@ export default function NowPage({ locale }: NowProps) {
   };
 
   return (
-    <main className={styles.main}>
+    <PageShell>
       <SubpageNav locale={locale} path="/now" backLabel={t.back} />
-
-      <header className="flex flex-col text-neutral-800 dark:text-neutral-50">
+      <header className="flex flex-col gap-2 pb-10">
         <h1 className={styles.h1}>{t.title}</h1>
         <span className={styles.subtitle}>{t.subtitle}</span>
-        <p className={cn(styles.meta, "mt-3")}>
+        <p className={cn(styles.meta, "mt-2")}>
           {t.lastUpdated}{" "}
           <time dateTime={now.lastUpdated}>
             {formatDate(now.lastUpdated, locale)}
@@ -49,7 +50,7 @@ export default function NowPage({ locale }: NowProps) {
         {now.work.map((job) => (
           <li key={job.role.en} className={styles.item}>
             <p>
-              <span className="font-semibold">{job.role[locale]}</span>{" "}
+              <span className="font-medium">{job.role[locale]}</span>{" "}
               <MaybeLink url={job.url}>{job.place[locale]}</MaybeLink>
               {job.since ? (
                 <span className={styles.note}>
@@ -59,7 +60,7 @@ export default function NowPage({ locale }: NowProps) {
               ) : null}
             </p>
             {job.note ? (
-              <p className={styles.note}>{job.note[locale]}</p>
+              <p className={cn(styles.note, "text-sm")}>{job.note[locale]}</p>
             ) : null}
           </li>
         ))}
@@ -69,17 +70,16 @@ export default function NowPage({ locale }: NowProps) {
         {now.learning.map((item) => (
           <li
             key={item.topic}
-            className={cn(styles.item, "flex-row flex-wrap gap-x-2")}
+            className={cn(
+              styles.item,
+              "flex-row flex-wrap items-baseline gap-x-3",
+            )}
           >
-            <span
-              className={cn(
-                "font-bold",
-              )}
-            >
-              {item.topic}
-            </span>
+            <span className="text-brand font-medium">{item.topic}</span>
             {item.note ? (
-              <span className={styles.note}>{item.note[locale]}</span>
+              <span className={cn(styles.note, "text-sm")}>
+                {item.note[locale]}
+              </span>
             ) : null}
           </li>
         ))}
@@ -87,20 +87,28 @@ export default function NowPage({ locale }: NowProps) {
 
       <SubpageSection title={t.sections.projects}>
         {now.projects.map((project) => (
-          <li key={project.name} className={cn(styles.item, styles.card)}>
+          <li
+            key={project.name}
+            className={cn(
+              styles.item,
+              "sm:flex-row sm:items-baseline sm:gap-3",
+            )}
+          >
             <MaybeLink url={project.url ?? projectUrl(project.slug)}>
               {project.name}
             </MaybeLink>
-            <span className={styles.note}>{project.note[locale]}</span>
+            <span className={cn(styles.note, "text-sm")}>
+              {project.note[locale]}
+            </span>
           </li>
         ))}
       </SubpageSection>
 
-      <p className={styles.note}>
+      <p className="rule-top text-ink-muted py-8 text-sm leading-relaxed">
         {t.aboutBefore}{" "}
         <a
           href="https://nownownow.com/about"
-          className="underline"
+          className="decoration-ink-muted/40 hover:text-brand underline underline-offset-2 transition-colors"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -108,6 +116,8 @@ export default function NowPage({ locale }: NowProps) {
         </a>
         {t.aboutAfter}
       </p>
-    </main>
+
+      <Footer locale={locale} />
+    </PageShell>
   );
 }

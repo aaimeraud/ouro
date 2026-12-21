@@ -1,4 +1,3 @@
-import LinkCustom from "@/components/custom/LinkCustom";
 import {
   Tooltip,
   TooltipContent,
@@ -7,84 +6,89 @@ import {
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getDictionary } from "@/lib/i18n";
 import { pagePath, type Locale } from "@/lib/i18n/config";
-import { cn } from "@sglara/cn";
+import { LinkType } from "@/lib/types/links.types";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ActionsButtonGroup } from "./about-actions/actions-button-group";
 import { AskAiMenu } from "./about-actions/ask-ai-menu";
+import { ResumeButton } from "./about-actions/resume-button";
+import { quietActionStyles } from "./about-actions/styles";
 
 type AboutProps = {
   locale: Locale;
 };
 
+const linkStyles =
+  "font-medium text-brand underline decoration-brand/25 underline-offset-4 transition-colors hover:decoration-brand";
+
 const About = ({ locale }: AboutProps) => {
   const t = getDictionary(locale);
 
   return (
-    <section
-      className={cn(
-        "text-neutral-800 dark:text-neutral-50",
-        "w-full",
-        "flex flex-col gap-5",
-      )}
-    >
+    <section className="flex flex-col gap-6 pb-10">
       {/* Visually hidden heading: gives the section its h2 for heading order without changing the design */}
       <h2 className="sr-only">{t.about.sectionTitle}</h2>
 
-      <div className="flex flex-col-reverse justify-between gap-3 md:flex-row">
-        <p className="content-center text-sm">
-          <span
-            className={cn(
-              "font-bold",
-            )}
-          >
-            {t.about.highlight}
-          </span>{" "}
-          <br />
+      <div className="text-ink flex flex-col gap-3 text-[15px] leading-relaxed">
+        <p>
+          <span className="font-semibold">{t.about.highlight}</span>{" "}
           {t.about.intro}
         </p>
-        <div className="my-5 flex w-full flex-col gap-2 md:my-0 md:w-fit md:items-end">
-          <AskAiMenu locale={locale} />
-          <ActionsButtonGroup locale={locale} />
-        </div>
+        <p>
+          {t.about.currently}{" "}
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <span className="text-brand decoration-brand/25 font-medium underline decoration-dotted underline-offset-4">
+                  {t.about.role}
+                </span>
+              }
+            />
+            <TooltipContent sideOffset={8}>
+              {t.about.jobTooltip} {t.about.company}
+            </TooltipContent>
+          </Tooltip>{" "}
+          {t.about.stack} {t.about.learning}
+        </p>
+        <p>
+          {t.about.nowBefore}{" "}
+          <Link href={pagePath(locale, "/now")} className={linkStyles}>
+            {t.about.nowLink}
+          </Link>
+          .
+        </p>
       </div>
 
-      <Tooltip>
-        <p className="text-sm">
-          {t.about.currently}{" "}
-          <TooltipTrigger
-            render={<span className="font-semibold">{t.about.role}</span>}
-          />
-          <TooltipContent
-            sideOffset={10}
-            className={"text-center hover:text-blue-400"}
-          >
-            {t.about.jobTooltip} {t.about.company}
-          </TooltipContent>
-          <br /> {t.about.stack}
-        </p>
-      </Tooltip>
+      <div className="flex flex-wrap items-center gap-2">
+        <AskAiMenu locale={locale} className={quietActionStyles} />
+        <ResumeButton locale={locale} className={quietActionStyles} />
+      </div>
 
-      <p className="text-sm">{t.about.learning}</p>
-
-      <p className="text-sm">
-        {t.about.nowBefore}{" "}
-        <Link
-          href={pagePath(locale, "/now")}
-          className="font-semibold underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600 dark:decoration-neutral-600 dark:hover:text-blue-300"
-        >
-          {t.about.nowLink}
-        </Link>
-      </p>
-
-      <ul className="grid grid-cols-2 gap-2 md:flex md:flex-row md:gap-3">
+      <ul className="text-ink-muted flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
         {aaimeraud.socials.map((social) => (
           <li key={social.label}>
-            <LinkCustom
-              href={social.url}
-              type={social.type}
-              label={social.name}
-              tooltipLabel={t.socials[social.label]}
-            />
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <a
+                    href={
+                      social.type === LinkType.email
+                        ? `mailto:${social.url}`
+                        : social.url
+                    }
+                    className="group/social hover:text-brand inline-flex items-center gap-0.5 transition-colors"
+                  >
+                    {social.name}
+                    <ArrowUpRight
+                      className="size-3 opacity-50 transition-[opacity,translate] group-hover/social:translate-x-px group-hover/social:-translate-y-px group-hover/social:opacity-100"
+                      aria-hidden
+                    />
+                  </a>
+                }
+              />
+              <TooltipContent sideOffset={8}>
+                {t.socials[social.label]}
+              </TooltipContent>
+            </Tooltip>
           </li>
         ))}
       </ul>

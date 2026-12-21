@@ -1,4 +1,4 @@
-import type { Localized } from "../i18n/config";
+import type { Locale, Localized } from "../i18n/config";
 import type { ProjectSlug } from "../types/projects.types";
 
 export type CvSkill = {
@@ -8,6 +8,8 @@ export type CvSkill = {
 
 export type CvEntry = {
   title: Localized;
+  /** Kind of contract, e.g. "Observation internship" */
+  note?: Localized;
   /** Company or school */
   org: string;
   place: Localized;
@@ -30,7 +32,8 @@ type Cv = {
   location: Localized;
   email: string;
   links: { label: string; url: string }[];
-  profile: Localized;
+  /** One idea per paragraph, so the text breathes */
+  profile: Record<Locale, string[]>;
   skills: CvSkill[];
   experience: CvEntry[];
   education: CvEntry[];
@@ -41,6 +44,7 @@ type Cv = {
 /**
  * Content of the /cv page, copied from public/pdf/daniel_fortune_[public].pdf.
  * Keep both in sync when one changes.
+ * Exception: the PDF ends project descriptions with "Stack: …"; here the tags show it.
  */
 export const cv: Cv = {
   name: "Daniel Fortuné",
@@ -60,8 +64,18 @@ export const cv: Cv = {
   ],
 
   profile: {
-    en: "Third-year student in a Web Development Bachelor at .decode (Paris), already through a full-stack apprenticeship. I'm looking for a full-stack apprenticeship (backend/frontend) in Paris or the Île-de-France region, on a rhythm of 3 weeks at the company and 1 week at school, available immediately. Comfortable prototyping fast by steering AI agents, I'm strengthening my fundamentals by coding myself: Rust, Go, CS50 (Harvard), SQL. Fluent in French and English.",
-    fr: "Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack. Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement. À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, Go, CS50 (Harvard), SQL. Français et anglais courants.",
+    en: [
+      "Third-year student in a Web Development Bachelor at .decode (Paris), already through a full-stack apprenticeship.",
+      "I'm looking for a full-stack apprenticeship (backend/frontend) in Paris or the Île-de-France region, on a rhythm of 3 weeks at the company and 1 week at school, available immediately.",
+      "Comfortable prototyping fast by steering AI agents, I'm strengthening my fundamentals by coding myself: Rust, Go, CS50 (Harvard), SQL.",
+      "Fluent in French and English.",
+    ],
+    fr: [
+      "Étudiant en 3e année de Bachelor Développement Web à .decode (Paris), déjà passé par une alternance full-stack.",
+      "Je recherche une alternance full-stack (backend/frontend) à Paris ou en Île-de-France, rythme 3 semaines en entreprise / 1 semaine à l'école, disponible immédiatement.",
+      "À l'aise pour prototyper vite en pilotant des agents IA, je consolide mes fondamentaux en codant moi-même : Rust, Go, CS50 (Harvard), SQL.",
+      "Français et anglais courants.",
+    ],
   },
 
   skills: [
@@ -106,14 +120,18 @@ export const cv: Cv = {
   experience: [
     {
       title: {
-        en: "Full-Stack Developer (internship, then apprenticeship)",
-        fr: "Développeur Full-Stack (stage puis alternance)",
+        en: "Full-Stack Developer",
+        fr: "Développeur Full-Stack",
+      },
+      note: {
+        en: "Internship (Apr.–Jul.), then apprenticeship (Aug.–Nov.)",
+        fr: "Stage (avr.–juil.), puis alternance (août–nov.)",
       },
       org: "ComKani",
       place: { en: "Paris, France", fr: "Paris, France" },
       period: {
-        en: "April – November 2026 (internship Apr.–Jul., apprenticeship Aug.–Nov.)",
-        fr: "Avril – Novembre 2026 (stage avr.–juil., alternance août–nov.)",
+        en: "April – November 2026",
+        fr: "Avril – Novembre 2026",
       },
       points: [
         {
@@ -144,9 +162,10 @@ export const cv: Cv = {
     },
     {
       title: {
-        en: "IT Support Assistant (observation internship)",
-        fr: "Assistant Support Informatique (stage d'observation)",
+        en: "IT Support Assistant",
+        fr: "Assistant Support Informatique",
       },
+      note: { en: "Observation internship", fr: "Stage d'observation" },
       org: "Chloé",
       place: { en: "Paris, France", fr: "Paris, France" },
       period: { en: "March 2022", fr: "Mars 2022" },
@@ -199,8 +218,8 @@ export const cv: Cv = {
       slug: "gua",
       date: { en: "December 2026", fr: "Décembre 2026" },
       description: {
-        en: "CLI that shows the recent public activity of a GitHub user through the GitHub Events API, with the Go standard library only (HTTP client, JSON decoding, tests). Written by hand to learn Go. In progress. Stack: Go, open source.",
-        fr: "CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours. Stack : Go, open source.",
+        en: "CLI that shows the recent public activity of a GitHub user through the GitHub Events API, with the Go standard library only (HTTP client, JSON decoding, tests). Written by hand to learn Go. In progress.",
+        fr: "CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours.",
       },
     },
     {
@@ -215,32 +234,32 @@ export const cv: Cv = {
       slug: "spacejo",
       date: { en: "November 2026", fr: "Novembre 2026" },
       description: {
-        en: "Online multiplayer card game inspired by Skyjo. Fast prototype built with agentic development: I defined the architecture (Rust API, real-time, database, React front-end) and led the agents to a working game. Stack: Rust, React, open source.",
-        fr: "Jeu de cartes multijoueur en ligne inspiré de Skyjo. Prototype rapide en développement agentique : j'ai défini l'architecture (API Rust, temps réel, base de données, front React) et dirigé les agents jusqu'à un jeu fonctionnel. Stack : Rust, React, open source.",
+        en: "Online multiplayer card game inspired by Skyjo. Fast prototype built with agentic development: I defined the architecture (Rust API, real-time, database, React front-end) and led the agents to a working game.",
+        fr: "Jeu de cartes multijoueur en ligne inspiré de Skyjo. Prototype rapide en développement agentique : j'ai défini l'architecture (API Rust, temps réel, base de données, front React) et dirigé les agents jusqu'à un jeu fonctionnel.",
       },
     },
     {
       slug: "aarshi",
       date: { en: "October 2026", fr: "Octobre 2026" },
       description: {
-        en: "Rust CLI that generates a multilingual (i18n) Next.js site in one command: route tree, typed dictionaries, sitemap and language switcher. Designed and led through agentic development. Stack: Rust, open source.",
-        fr: "CLI en Rust qui génère un site Next.js multilingue (i18n) en une commande : arbre de routes, dictionnaires typés, sitemap et sélecteur de langue. Conçu et piloté en développement agentique. Stack : Rust, open source.",
+        en: "Rust CLI that generates a multilingual (i18n) Next.js site in one command: route tree, typed dictionaries, sitemap and language switcher. Designed and led through agentic development.",
+        fr: "CLI en Rust qui génère un site Next.js multilingue (i18n) en une commande : arbre de routes, dictionnaires typés, sitemap et sélecteur de langue. Conçu et piloté en développement agentique.",
       },
     },
     {
       slug: "ouro",
       date: { en: "October 2026", fr: "Octobre 2026" },
       description: {
-        en: "Personal website, rebuilt from scratch with Next.js and React, with special attention to UI/UX design. Stack: Next.js, React.",
-        fr: "Site personnel, refait de zéro avec Next.js et React, avec une attention particulière au design UI/UX. Stack : Next.js, React.",
+        en: "Personal website, rebuilt from scratch with Next.js and React, with special attention to UI/UX design.",
+        fr: "Site personnel, refait de zéro avec Next.js et React, avec une attention particulière au design UI/UX.",
       },
     },
     {
       slug: "aimerss",
-      date: { en: "June 2025", fr: "Juin 2025" },
+      date: { en: "May 2026", fr: "Mai 2026" },
       description: {
-        en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel. Stack: Next.js, TailwindCSS.",
-        fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel. Stack : Next.js, TailwindCSS.",
+        en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel.",
+        fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel.",
       },
     },
   ],

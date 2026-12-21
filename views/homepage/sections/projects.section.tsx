@@ -1,4 +1,4 @@
-import ProjectCard from "@/components/custom/ProjectCard";
+import ProjectList from "@/components/custom/home/ProjectList";
 import {
   Tooltip,
   TooltipContent,
@@ -7,7 +7,6 @@ import {
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
-import { cn } from "@sglara/cn";
 
 type ProjectsProps = {
   locale: Locale;
@@ -18,40 +17,18 @@ const Projects = ({ locale }: ProjectsProps) => {
   const { projects: t } = getDictionary(locale);
 
   return (
-    <section className={cn("flex flex-col gap-3")}>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <h2
-              className={cn(
-                "text-md w-fit font-bold text-neutral-950 lg:text-xl dark:text-neutral-50",
-              )}
-            >
-              {t.title}
-            </h2>
-          }
-        />
-        <TooltipContent className={"text-center"} side="top" sideOffset={10}>
-          {t.moreTooltip}
-        </TooltipContent>
-      </Tooltip>
+    <section className="rule-top flex flex-col gap-3 py-10">
+      <div className="text-ink-muted flex items-baseline justify-between font-mono text-xs">
+        <Tooltip>
+          <TooltipTrigger render={<h2 className="w-fit">{t.title}</h2>} />
+          <TooltipContent side="top" sideOffset={8}>
+            {t.moreTooltip}
+          </TooltipContent>
+        </Tooltip>
+        <span className="tabular-nums">{projects.length}</span>
+      </div>
 
-      <ul className="flex flex-col gap-4">
-        {projects.map((project) => (
-          <Tooltip key={project.slug}>
-            <TooltipTrigger
-              render={<ProjectCard project={project} locale={locale} />}
-            />
-            <TooltipContent
-              className={"text-center"}
-              side="top"
-              sideOffset={10}
-            >
-              {t.items[project.slug].tooltip}
-            </TooltipContent>
-          </Tooltip>
-        ))}
-      </ul>
+      <ProjectList projects={projects} locale={locale} />
     </section>
   );
 };

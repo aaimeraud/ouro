@@ -19,6 +19,24 @@ export const fr: Dictionary = {
     nameTooltip: "Mais tu peux m'appeler",
     description: "En recherche d'une alternance en développement logiciel",
     jobTitle: "Développeur full-stack junior",
+    openTo: "En recherche d'alternance",
+  },
+  theme: {
+    toLight: "Passer en mode clair",
+    toDark: "Passer en mode sombre",
+  },
+  activity: {
+    title: "Activité",
+    contributions: "contributions en un an",
+    less: "Moins",
+    more: "Plus",
+    cell: {
+      zero: "Aucune contribution le {date}",
+      one: "1 contribution le {date}",
+      many: "{count} contributions le {date}",
+    },
+    sample: "données d'exemple",
+    lastWeeks: "{weeks} dernières semaines",
   },
   about: {
     highlight: "En constante évolution.",
@@ -57,6 +75,17 @@ export const fr: Dictionary = {
       viewRepo: "Voir le repo GitHub",
       close: "Fermer",
     },
+    sheet: {
+      counter: "Projet",
+      previous: "Précédent",
+      upNext: "Ensuite",
+      note: "En aparté",
+      type: "Type",
+      year: "Année",
+      stack: "Stack",
+      domains: "Domaines",
+      links: "Liens",
+    },
     kind: {
       [projectTypes.website]: "Un site web",
       [projectTypes.design]: "Un projet de design",
@@ -69,6 +98,7 @@ export const fr: Dictionary = {
       [projectTags.uiUx]: "Design UI/UX",
       [projectTags.next]: "Next.js",
       [projectTags.react]: "React",
+      [projectTags.tailwind]: "Tailwind CSS",
       [projectTags.php]: "PHP",
       [projectTags.content]: "Gestion de contenu",
       [projectTags.openSource]: "Open-Source",
@@ -143,7 +173,7 @@ export const fr: Dictionary = {
         "CV de Daniel Fortuné (aaimeraud), développeur full-stack junior à Paris : compétences, expérience, formation et projets.",
     },
     back: "Retour à l'accueil",
-    download: "PDF",
+    download: "Télécharger en PDF",
     sections: {
       profile: "Profil",
       skills: "Compétences techniques",
@@ -158,5 +188,6 @@ export const fr: Dictionary = {
       ". Je ne répondrai peut-être pas à ton message, ne le prends pas personnellement.",
     commitLabel: "Dernier commit",
     commitTitle: "Voir le dernier commit sur main",
+    localTime: "Paris",
   },
 };

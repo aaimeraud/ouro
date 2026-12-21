@@ -21,7 +21,7 @@ app/
 views/
   homepage/homepage.view.tsx    → assemble les sections + injecte le JSON-LD
   homepage/sections/            → une section = un fichier (profile, about, projects, footer)
-  homepage/sections/about-actions/  → les 3 boutons d'action (CV, Ask AI, langue)
+  homepage/sections/about-actions/  → boutons d'action (CV, Ask AI), menu de langue et leurs styles
 lib/
   i18n/config.ts                → liste des langues et leurs chemins publics
   i18n/dictionaries/en.ts       → textes anglais (source de vérité du typage)
@@ -78,6 +78,8 @@ Le contenu de `/cv` et `/fr/cv` est dans `lib/data/cv.data.ts`, recopié du PDF
 `public/pdf/daniel_fortune_[public].pdf` : quand l'un change, mettre l'autre à jour.
 Les projets sont rangés du plus récent au plus ancien ; leurs liens viennent des
 projets de la home via `slug`. Le chemin du PDF est `RESUME_PDF` dans `lib/site.ts`.
+Les expériences s'affichent en lignes dépliables
+(`components/custom/cv/ExperienceEntry.tsx`), toutes ouvertes à l'impression.
 Les blocs communs aux sous-pages (nav, sections `##`, liens) sont dans
 `components/custom/Subpage.tsx`.
 

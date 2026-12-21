@@ -49,21 +49,15 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   // A month label sits above the first column showing that month: the week
-  // holding the 1st (as on GitHub), plus the opening column for a month the
-  // grid starts in after its 1st.
+  // holding the 1st, as on GitHub. A month that began before the grid opened
+  // (the partial first week) gets none, so no stray December leads the grid.
   const months = Array.from({ length: weeks }, (_, week) => {
     const first = new Date(days[week * 7].date);
     const last = new Date(days[Math.min(week * 7 + 6, days.length - 1)].date);
     const crosses = first.getUTCMonth() !== last.getUTCMonth();
-    if (week > 0 && !crosses && first.getUTCDate() !== 1) return null;
+    if (!crosses && first.getUTCDate() !== 1) return null;
     return month.format(crosses ? last : first).replace(".", "");
   });
-
-  // When the grid opens on the tail of a month, its label would collide with
-  // the next month's label: skip it, as GitHub does with close labels.
-  const MIN_LABEL_GAP = 3;
-  const nextLabel = months.findIndex((label, week) => week > 0 && label);
-  if (nextLabel > 0 && nextLabel < MIN_LABEL_GAP) months[0] = null;
 
   return (
     <section className="rule-top flex flex-col gap-3 py-10">

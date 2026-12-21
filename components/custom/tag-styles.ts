@@ -102,7 +102,7 @@ export const skillStyles: Record<string, TagLook> = {
   HTML: { Icon: Html5Logo, color: "#E34F26" },
   CSS: { Icon: Css3Logo, color: "#1572B6" },
   PHP: { Icon: Php, color: "#777BB4" },
-  Java: { Icon: JavaLogo, color: NEUTRAL },
+  Java: { Icon: JavaLogo, color: "#5382A1" },
   "C++": { Icon: CppLogo, color: "#00599C" },
   SQL: { Icon: Database, color: NEUTRAL },
   Rust: { Icon: Rust, color: NEUTRAL },

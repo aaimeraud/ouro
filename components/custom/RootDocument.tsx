@@ -61,7 +61,7 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24 [mask-image:linear-gradient(to_top,black,transparent)] backdrop-blur-sm"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-40 [mask-image:linear-gradient(to_top,black_0%,rgb(0_0_0/0.9)_30%,rgb(0_0_0/0.5)_60%,rgb(0_0_0/0.15)_85%,transparent_100%)] backdrop-blur-md"
         />
       </body>
     </html>

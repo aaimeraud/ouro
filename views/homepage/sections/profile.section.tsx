@@ -44,11 +44,12 @@ const Profile = ({ locale }: ProfileProps) => {
       </Tooltip>
 
       {/* self-stretch: on phones the text takes the full width under the photo */}
-      <div className="flex min-w-0 flex-col gap-1.5 self-stretch pt-0.5 sm:flex-1 sm:self-auto">
+      <div className="flex min-w-0 flex-col gap-1.5 self-stretch sm:flex-1 sm:self-auto">
         <Tooltip>
           <TooltipTrigger
             render={
-              <h1 className="text-brand w-fit text-[22px] leading-tight font-semibold tracking-tight">
+              // text-box: the box starts at the capital letters, so the top of the name lines up with the top of the photo
+              <h1 className="text-brand w-fit text-[22px] leading-tight font-semibold tracking-tight [text-box:trim-start_cap]">
                 {profile.username}
               </h1>
             }

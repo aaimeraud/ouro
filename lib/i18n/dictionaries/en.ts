@@ -184,7 +184,6 @@ export const en = {
     },
   },
   footer: {
-    note: "I may not respond to your message, please don't take it personally.",
     commitLabel: "Last commit",
     commitTitle: "See the latest commit on main",
     localTime: "Paris",

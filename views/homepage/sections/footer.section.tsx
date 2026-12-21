@@ -15,18 +15,15 @@ const Footer = async ({ locale }: FooterProps) => {
 
   return (
     <footer className="rule-top flex flex-col gap-4 pt-6 pb-24 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-      <small className="text-ink-muted max-w-sm text-xs leading-relaxed">
-        {t.footer.note}
-      </small>
+      <span className="text-ink-muted inline-flex items-center gap-1.5 font-mono text-[11px]">
+        <span className="relative flex size-1.5" aria-hidden>
+          <span className="bg-info absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2.4s]" />
+          <span className="bg-info relative size-1.5 rounded-full" />
+        </span>
+        {t.footer.localTime} · <LocalClock />
+      </span>
 
       <div className="text-ink-muted flex shrink-0 items-center gap-3 font-mono text-[11px]">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="relative flex size-1.5" aria-hidden>
-            <span className="bg-info absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2.4s]" />
-            <span className="bg-info relative size-1.5 rounded-full" />
-          </span>
-          {t.footer.localTime} <LocalClock />
-        </span>
         {sha && shortSha ? (
           <a
             className="hover:text-brand transition-colors"

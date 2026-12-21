@@ -1,5 +1,11 @@
 import PageControls from "@/components/custom/PageControls";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { pagePath, type Locale } from "@/lib/i18n/config";
+import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { cn } from "@sglara/cn";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -33,16 +39,23 @@ export const SubpageNav = ({
   children?: ReactNode;
 }) => (
   <nav className="flex items-center justify-between gap-3 pt-10 pb-12 print:hidden">
-    <Link
-      href={pagePath(locale)}
-      className="group/back text-ink-muted hover:text-brand inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap transition-colors"
-    >
-      <ArrowLeft
-        className="size-3.5 transition-transform group-hover/back:-translate-x-0.5"
-        aria-hidden
-      />
-      {backLabel}
-    </Link>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Link
+            href={pagePath(locale)}
+            // Icon only, so the label moves to the accessible name
+            aria-label={backLabel}
+            className={iconButtonStyles}
+          />
+        }
+      >
+        <ArrowLeft className="size-4" aria-hidden />
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6}>
+        {backLabel}
+      </TooltipContent>
+    </Tooltip>
     <PageControls locale={locale} path={path}>
       {children}
     </PageControls>

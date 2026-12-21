@@ -9,6 +9,7 @@ import {
   TailwindCss,
   Tauri,
 } from "@/components/icons/tech";
+import { Github } from "@/components/icons/github";
 import { projectTags } from "@/lib/types/projects.types";
 import { Bot, FileText, GitPullRequest, Palette } from "lucide-react";
 import type { ComponentType } from "react";
@@ -64,3 +65,41 @@ export const tagStyles: Record<GroupedTag, TagStyle> = {
     color: "#E0703A",
   },
 };
+
+/** What a tag looks like: its colour and, when there is one, its logo. */
+export type TagLook = {
+  Icon?: ComponentType<{ className?: string }>;
+  /** Any CSS colour, see TagStyle.color */
+  color: string;
+};
+
+/**
+ * Skills shown as tags on /cv, keyed by the name written in lib/data/cv.data.ts.
+ * Logos and brand colours where they exist, neutral otherwise (see skillLook).
+ */
+export const skillStyles: Record<string, TagLook> = {
+  TypeScript: { color: "#3178C6" },
+  JavaScript: { color: "#F7DF1E" },
+  HTML: { color: "#E34F26" },
+  CSS: { color: "#1572B6" },
+  PHP: { Icon: Php, color: "#777BB4" },
+  Rust: { Icon: Rust, color: NEUTRAL },
+  Go: { Icon: Go, color: "#00ADD8" },
+  Python: { color: "#3776AB" },
+  React: { Icon: ReactLogo, color: "#61DAFB" },
+  "Next.js": { Icon: NextJs, color: NEUTRAL },
+  TailwindCSS: { Icon: TailwindCss, color: "#06B6D4" },
+  PostgreSQL: { color: "#4169E1" },
+  Supabase: { color: "#3ECF8E" },
+  Docker: { color: "#2496ED" },
+  Git: { color: "#F05032" },
+  GitHub: { Icon: Github, color: NEUTRAL },
+  Figma: { color: "#F24E1E" },
+  WordPress: { color: "#21759B" },
+};
+
+/** Look of a skill without a brand colour or logo of its own. */
+const neutralLook: TagLook = { color: NEUTRAL };
+
+export const skillLook = (name: string): TagLook =>
+  skillStyles[name] ?? neutralLook;

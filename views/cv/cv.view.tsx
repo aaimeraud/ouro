@@ -1,4 +1,5 @@
 import CvEntryItem from "@/components/custom/cv/CvEntryItem";
+import SkillTags from "@/components/custom/cv/SkillTags";
 import ProjectList from "@/components/custom/home/ProjectList";
 import PageShell from "@/components/custom/PageShell";
 import {
@@ -107,7 +108,7 @@ export default function CvPage({ locale }: CvProps) {
             <div key={skill.label.en} className="contents">
               <dt className="text-ink font-medium">{skill.label[locale]}</dt>
               <dd className={cn(styles.note, "mb-2 text-sm md:mb-0")}>
-                {skill.items[locale]}
+                <SkillTags text={skill.items[locale]} />
               </dd>
             </div>
           ))}

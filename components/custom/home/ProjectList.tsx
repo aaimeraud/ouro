@@ -219,7 +219,12 @@ export default function ProjectList({
                   <Meta key={group} label={t.sheet[group]}>
                     <span className="flex flex-wrap gap-1.5">
                       {tags.map((tag) => (
-                        <TechTag key={tag} tag={tag} label={t.tags[tag]} />
+                        <TechTag
+                          key={tag}
+                          label={t.tags[tag]}
+                          color={tagStyles[tag].color}
+                          Icon={tagStyles[tag].Icon}
+                        />
                       ))}
                     </span>
                   </Meta>

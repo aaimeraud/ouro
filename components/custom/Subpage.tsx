@@ -9,7 +9,7 @@ import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles
 import { cn } from "@sglara/cn";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** Building blocks shared by the sub-pages (/now, /cv), in the homepage's look. */
 export const subpageStyles = {
@@ -66,13 +66,19 @@ export const SubpageNav = ({
 export const SubpageSection = ({
   title,
   list = true,
+  enter = 0,
   children,
 }: {
   title: string;
   list?: boolean;
+  /** Place in the arrival sequence, see .page-enter in core.css */
+  enter?: number;
   children: ReactNode;
 }) => (
-  <section className="rule-top flex flex-col gap-4 py-10 print:break-inside-avoid">
+  <section
+    style={{ "--enter": enter } as CSSProperties}
+    className="page-enter rule-top flex flex-col gap-4 py-10 print:break-inside-avoid"
+  >
     <h2 className={subpageStyles.label}>{title}</h2>
     {list ? <ul className="flex flex-col gap-4">{children}</ul> : children}
   </section>

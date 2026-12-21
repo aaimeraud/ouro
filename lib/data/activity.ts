@@ -95,9 +95,11 @@ export async function getActivity(): Promise<Activity> {
 }
 
 /**
- * Every day's tooltip and screen-reader label: its contribution count and
- * localised date. GitHub counts commits, pull requests, issues and reviews, so
- * the wording stays "contributions". Zero and one get their own phrasing.
+ * Every day's tooltip text: its contribution count and localised date. Screen
+ * readers do not read these (the grid has one summary label), so the wording
+ * is for mouse and touch users. GitHub counts commits, pull requests, issues
+ * and reviews, so the wording stays "contributions". Zero and one get their own
+ * phrasing.
  */
 export function getActivityLabels(
   days: ActivityDay[],

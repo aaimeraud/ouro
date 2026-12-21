@@ -7,6 +7,7 @@ import {
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import type { CSSProperties } from "react";
 
 type ProjectsProps = {
   locale: Locale;
@@ -17,7 +18,10 @@ const Projects = ({ locale }: ProjectsProps) => {
   const { projects: t } = getDictionary(locale);
 
   return (
-    <section className="rule-top flex flex-col gap-3 py-10">
+    <section
+      style={{ "--enter": 3 } as CSSProperties}
+      className="page-enter rule-top flex flex-col gap-3 py-10"
+    >
       <div className="text-ink-muted flex items-baseline font-mono text-xs">
         <Tooltip>
           <TooltipTrigger render={<h2 className="w-fit">{t.title}</h2>} />

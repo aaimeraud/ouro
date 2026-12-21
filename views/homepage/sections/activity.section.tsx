@@ -7,6 +7,7 @@ import {
 import { getActivity, getActivityLabels } from "@/lib/data/activity";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import type { CSSProperties } from "react";
 import { cn } from "cn";
 
 type ActivityProps = {
@@ -23,6 +24,9 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   const labels = getActivityLabels(days, locale);
+  // The one label screen readers get for the whole grid. Each day is hidden
+  // from assistive tech, so the total must say it is sample data when it is.
+  const summary = `${t.title}: ${total} ${t.contributions}${isSample ? `, ${t.sample}` : ""}`;
 
   // A month label sits above the first column showing that month: the week
   // holding the 1st, as on GitHub. A month that began before the grid opened
@@ -36,7 +40,10 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   return (
-    <section className="rule-top flex flex-col gap-3 py-10">
+    <section
+      style={{ "--enter": 2 } as CSSProperties}
+      className="page-enter rule-top flex flex-col gap-3 py-10"
+    >
       <div className="text-ink-muted flex items-baseline justify-between gap-4 font-mono text-xs">
         <h2>{t.title}</h2>
         <p>
@@ -63,7 +70,7 @@ const Activity = async ({ locale }: ActivityProps) => {
               </span>
             ))}
           </div>
-          <ActivityGrid days={days} labels={labels} />
+          <ActivityGrid days={days} labels={labels} summary={summary} />
 
           <div className="text-ink-muted mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[10px]">
             <span>

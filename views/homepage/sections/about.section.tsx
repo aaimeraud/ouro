@@ -8,6 +8,7 @@ import { getDictionary } from "@/lib/i18n";
 import { pagePath, type Locale } from "@/lib/i18n/config";
 import { LinkType } from "@/lib/types/links.types";
 import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AskAiMenu } from "./about-actions/ask-ai-menu";
 import { ResumeButton } from "./about-actions/resume-button";
@@ -24,7 +25,10 @@ const About = ({ locale }: AboutProps) => {
   const t = getDictionary(locale);
 
   return (
-    <section className="flex flex-col gap-6 pb-10">
+    <section
+      style={{ "--enter": 1 } as CSSProperties}
+      className="page-enter flex flex-col gap-6 pb-10"
+    >
       {/* Visually hidden heading: gives the section its h2 for heading order without changing the design */}
       <h2 className="sr-only">{t.about.sectionTitle}</h2>
 

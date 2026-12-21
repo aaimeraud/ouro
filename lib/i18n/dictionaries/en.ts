@@ -146,6 +146,20 @@ export const en = {
       },
     },
   },
+  recommendations: {
+    title: "Recommendations",
+    role: "Founder of ComKani",
+    // English translation of the French quote in lib/data/recommendations.data.ts
+    quote: [
+      "I was delighted to welcome Daniel to the ComKani agency as a web developer.",
+      "Throughout our collaboration, Daniel showed strong technical skills, real intellectual curiosity, and a constant willingness to learn and improve.",
+      "He took part in several web development projects in a demanding technical environment that required rigor, adaptability, and autonomy. I particularly appreciated his ability to get to grips with new tools, look for solutions, and take on the technical challenges entrusted to him.",
+      "Beyond his technical skills, Daniel is respectful, committed, and pleasant to work with, and I truly enjoyed working with him.",
+      "I am convinced that he has great qualities to pursue his professional development and become an excellent developer.",
+      "I recommend Daniel with pleasure to any company looking to hire a promising, curious, motivated profile eager to grow its skills.",
+      "I wish him every success and a great deal of achievement in the rest of his career!",
+    ],
+  },
   nowPage: {
     meta: {
       title: "Now · aaimeraud",

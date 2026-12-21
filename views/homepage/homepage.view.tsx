@@ -7,6 +7,7 @@ import Faq from "@/views/homepage/sections/faq.section";
 import Footer from "@/views/homepage/sections/footer.section";
 import Profile from "@/views/homepage/sections/profile.section";
 import Projects from "@/views/homepage/sections/projects.section";
+import Recommendations from "@/views/homepage/sections/recommendations.section";
 
 type HomepageProps = {
   locale: Locale;
@@ -25,6 +26,7 @@ export default function Homepage({ locale }: HomepageProps) {
       <About locale={locale} />
       <Activity locale={locale} />
       <Projects locale={locale} />
+      <Recommendations locale={locale} />
       <Faq locale={locale} />
       <Footer locale={locale} />
     </PageShell>

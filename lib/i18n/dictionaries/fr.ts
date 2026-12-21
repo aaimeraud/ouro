@@ -1,3 +1,4 @@
+import { recommendation } from "@/lib/data/recommendations.data";
 import { projectTags, projectTypes } from "@/lib/types/projects.types";
 import type { Dictionary } from "./en";
 
@@ -144,6 +145,11 @@ export const fr: Dictionary = {
           "J'ai payé un mois d'API OpenCode, donc je me suis fait plaisir en la créant haha",
       },
     },
+  },
+  recommendations: {
+    title: "Recommandations",
+    role: "Fondatrice de ComKani",
+    quote: recommendation.quoteFr,
   },
   nowPage: {
     meta: {

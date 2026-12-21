@@ -104,3 +104,21 @@ I speak English and French fluently.
 My ambition is to become a full-stack developer who can also write low-level code. I'm highly interested in Rust: I've started learning it, and although I find it a bit hard, I'm enjoying the journey.
 
 During my internships and apprenticeship, I mostly worked on projects alone. While that taught me a lot, I'd like to work in a team, build connections, and learn from my peers as well.
+
+## Recommendation
+
+> "I was delighted to welcome Daniel to the ComKani agency as a web developer.
+>
+> Throughout our collaboration, Daniel showed strong technical skills, real intellectual curiosity and a constant desire to learn and grow.
+>
+> He took part in several web development projects in a demanding technical environment that required rigor, adaptability, and autonomy. I particularly appreciated his ability to get to grips with new tools, look for solutions, and take on the technical challenges entrusted to him.
+>
+> Beyond his technical skills, Daniel is a respectful, dedicated and pleasant person with whom I enjoyed working.
+>
+> I am convinced that he has great qualities to pursue his professional development and become an excellent developer.
+>
+> I recommend Daniel with pleasure to any company looking to hire a promising, curious, motivated profile eager to grow its skills.
+>
+> I wish him every success and a great deal of achievement in the rest of his career!"
+
+From [Kani Diarra, founder of ComKani](https://www.linkedin.com/in/danielfortun%C3%A9/details/recommendations/?detailScreenTabIndex=0).

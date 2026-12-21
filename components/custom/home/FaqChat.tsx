@@ -99,6 +99,8 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
     .map((_, offset) => (from + offset) % items.length)
     .filter((index) => !asked.includes(index))
     .slice(0, asked.length > 0 ? NEXT_SUGGESTIONS : FIRST_SUGGESTIONS);
+  // Every question has been asked and the last answer is written
+  const done = next.length === 0 && !typing;
 
   useEffect(() => {
     if (!typing) return;
@@ -200,7 +202,11 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
 
       <div
         ref={suggestions}
-        className="border-line flex min-h-24 shrink-0 flex-wrap content-start gap-1.5 border-t p-3"
+        className={cn(
+          "border-line flex min-h-24 shrink-0 flex-wrap gap-1.5 border-t p-3",
+          // The end message is centred in the box; the suggestions stay at the top
+          done ? "content-center" : "content-start",
+        )}
       >
         {next.map((index) => (
           <Button
@@ -219,8 +225,8 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
             {items[index].question}
           </Button>
         ))}
-        {next.length === 0 && !typing && (
-          <p className="text-ink-muted px-1 text-sm">
+        {done && (
+          <p className="text-ink-muted w-full px-1 text-center text-sm">
             {withLinks(labels.done)}
           </p>
         )}

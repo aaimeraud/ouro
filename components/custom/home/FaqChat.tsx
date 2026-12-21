@@ -3,7 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { quietActionStyles } from "@/views/homepage/sections/about-actions/styles";
 import { cn } from "cn";
-import { Bot, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** How long the three dots stay before an answer, in ms. */
@@ -44,14 +45,15 @@ const withLinks = (text: string): ReactNode[] =>
     );
   });
 
-/** Stand-in for aaimebot's profile picture. */
+/** Decorative: the frame already names aaimebot. */
 const Avatar = () => (
-  <span
-    className="border-line bg-paper text-brand grid size-7 shrink-0 place-items-center rounded-lg border"
-    aria-hidden
-  >
-    <Bot className="size-4" />
-  </span>
+  <Image
+    src="/images/aaimebot.webp"
+    alt=""
+    width={32}
+    height={32}
+    className="ring-line size-8 shrink-0 rounded-lg ring-1"
+  />
 );
 
 const BotMessage = ({

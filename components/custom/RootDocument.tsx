@@ -52,6 +52,17 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
         {/* First in <body>: a blocking inline script, so it runs before anything paints */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <TooltipProvider>{children}</TooltipProvider>
+        {/*
+         * Fixed to the viewport bottom: content scrolling under it blurs and fades out
+         * toward the edge. Sits below dialogs (z-50) and never takes pointer events,
+         * so the footer and the chat input underneath stay clickable.
+         * It is fixed, so it adds no height and causes no layout shift.
+         * Blur is static (no animation), so it needs no reduced-motion handling.
+         */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-40 [mask-image:linear-gradient(to_top,black_0%,rgb(0_0_0/0.9)_30%,rgb(0_0_0/0.5)_60%,rgb(0_0_0/0.15)_85%,transparent_100%)] backdrop-blur-md"
+        />
       </body>
     </html>
   );

@@ -191,3 +191,22 @@
     border-top: 1px solid var(--line);
   }
 }
+
+/*
+ * Page content fades in and rises 8px when a page arrives (first load or route change).
+ * Pure CSS: it runs without JavaScript, and a new page always starts at opacity 0 so
+ * nothing flashes. `backwards` holds only the start state, so no transform stays after
+ * the animation. Off entirely under reduced motion.
+ */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 350ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+}

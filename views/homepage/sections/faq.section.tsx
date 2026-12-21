@@ -7,7 +7,7 @@ type FaqProps = {
 };
 
 const Faq = ({ locale }: FaqProps) => (
-  <section className="rule-top flex flex-col gap-3 py-10">
+  <section className="page-enter rule-top flex flex-col gap-3 py-10">
     <h2 className="text-ink-muted font-mono text-xs">{faq.title[locale]}</h2>
 
     {/* Only the current language is sent to the browser */}

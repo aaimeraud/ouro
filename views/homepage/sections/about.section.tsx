@@ -24,7 +24,7 @@ const About = ({ locale }: AboutProps) => {
   const t = getDictionary(locale);
 
   return (
-    <section className="flex flex-col gap-6 pb-10">
+    <section className="page-enter flex flex-col gap-6 pb-10">
       {/* Visually hidden heading: gives the section its h2 for heading order without changing the design */}
       <h2 className="sr-only">{t.about.sectionTitle}</h2>
 

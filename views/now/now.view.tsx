@@ -33,7 +33,7 @@ export default function NowPage({ locale }: NowProps) {
   return (
     <PageShell>
       <SubpageNav locale={locale} path="/now" backLabel={t.back} />
-      <header className="flex flex-col gap-2 pb-10">
+      <header className="page-enter flex flex-col gap-2 pb-10">
         <h1 className={styles.h1}>{t.title}</h1>
         <span className={styles.subtitle}>{t.subtitle}</span>
         <p className={cn(styles.meta, "mt-2")}>

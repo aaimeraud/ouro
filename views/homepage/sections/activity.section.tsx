@@ -36,7 +36,7 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   return (
-    <section className="rule-top flex flex-col gap-3 py-10">
+    <section className="page-enter rule-top flex flex-col gap-3 py-10">
       <div className="text-ink-muted flex items-baseline justify-between gap-4 font-mono text-xs">
         <h2>{t.title}</h2>
         <p>

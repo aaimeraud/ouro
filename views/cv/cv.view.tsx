@@ -63,7 +63,7 @@ export default function CvPage({ locale }: CvProps) {
         </Tooltip>
       </SubpageNav>
 
-      <header className="flex flex-col gap-2 pb-10">
+      <header className="page-enter flex flex-col gap-2 pb-10">
         <h1 className={styles.h1}>{cv.name}</h1>
         <span className={styles.subtitle}>
           {cv.headline[locale]} · {cv.location[locale]}

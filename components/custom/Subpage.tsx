@@ -72,7 +72,7 @@ export const SubpageSection = ({
   list?: boolean;
   children: ReactNode;
 }) => (
-  <section className="rule-top flex flex-col gap-4 py-10 print:break-inside-avoid">
+  <section className="page-enter rule-top flex flex-col gap-4 py-10 print:break-inside-avoid">
     <h2 className={subpageStyles.label}>{title}</h2>
     {list ? <ul className="flex flex-col gap-4">{children}</ul> : children}
   </section>

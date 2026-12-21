@@ -44,6 +44,7 @@ type Cv = {
 /**
  * Content of the /cv page, copied from public/pdf/daniel_fortune_[public].pdf.
  * Keep both in sync when one changes.
+ * Exception: the PDF ends project descriptions with "Stack: …"; here the tags show it.
  */
 export const cv: Cv = {
   name: "Daniel Fortuné",
@@ -217,8 +218,8 @@ export const cv: Cv = {
       slug: "gua",
       date: { en: "December 2026", fr: "Décembre 2026" },
       description: {
-        en: "CLI that shows the recent public activity of a GitHub user through the GitHub Events API, with the Go standard library only (HTTP client, JSON decoding, tests). Written by hand to learn Go. In progress. Stack: Go, open source.",
-        fr: "CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours. Stack : Go, open source.",
+        en: "CLI that shows the recent public activity of a GitHub user through the GitHub Events API, with the Go standard library only (HTTP client, JSON decoding, tests). Written by hand to learn Go. In progress.",
+        fr: "CLI qui affiche l'activité publique récente d'un utilisateur GitHub via l'API Events de GitHub, avec la seule bibliothèque standard de Go (client HTTP, décodage JSON, tests). Écrit à la main pour apprendre le Go. En cours.",
       },
     },
     {
@@ -233,32 +234,32 @@ export const cv: Cv = {
       slug: "spacejo",
       date: { en: "November 2026", fr: "Novembre 2026" },
       description: {
-        en: "Online multiplayer card game inspired by Skyjo. Fast prototype built with agentic development: I defined the architecture (Rust API, real-time, database, React front-end) and led the agents to a working game. Stack: Rust, React, open source.",
-        fr: "Jeu de cartes multijoueur en ligne inspiré de Skyjo. Prototype rapide en développement agentique : j'ai défini l'architecture (API Rust, temps réel, base de données, front React) et dirigé les agents jusqu'à un jeu fonctionnel. Stack : Rust, React, open source.",
+        en: "Online multiplayer card game inspired by Skyjo. Fast prototype built with agentic development: I defined the architecture (Rust API, real-time, database, React front-end) and led the agents to a working game.",
+        fr: "Jeu de cartes multijoueur en ligne inspiré de Skyjo. Prototype rapide en développement agentique : j'ai défini l'architecture (API Rust, temps réel, base de données, front React) et dirigé les agents jusqu'à un jeu fonctionnel.",
       },
     },
     {
       slug: "aarshi",
       date: { en: "October 2026", fr: "Octobre 2026" },
       description: {
-        en: "Rust CLI that generates a multilingual (i18n) Next.js site in one command: route tree, typed dictionaries, sitemap and language switcher. Designed and led through agentic development. Stack: Rust, open source.",
-        fr: "CLI en Rust qui génère un site Next.js multilingue (i18n) en une commande : arbre de routes, dictionnaires typés, sitemap et sélecteur de langue. Conçu et piloté en développement agentique. Stack : Rust, open source.",
+        en: "Rust CLI that generates a multilingual (i18n) Next.js site in one command: route tree, typed dictionaries, sitemap and language switcher. Designed and led through agentic development.",
+        fr: "CLI en Rust qui génère un site Next.js multilingue (i18n) en une commande : arbre de routes, dictionnaires typés, sitemap et sélecteur de langue. Conçu et piloté en développement agentique.",
       },
     },
     {
       slug: "ouro",
       date: { en: "October 2026", fr: "Octobre 2026" },
       description: {
-        en: "Personal website, rebuilt from scratch with Next.js and React, with special attention to UI/UX design. Stack: Next.js, React.",
-        fr: "Site personnel, refait de zéro avec Next.js et React, avec une attention particulière au design UI/UX. Stack : Next.js, React.",
+        en: "Personal website, rebuilt from scratch with Next.js and React, with special attention to UI/UX design.",
+        fr: "Site personnel, refait de zéro avec Next.js et React, avec une attention particulière au design UI/UX.",
       },
     },
     {
       slug: "aimerss",
       date: { en: "June 2025", fr: "Juin 2025" },
       description: {
-        en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel. Stack: Next.js, TailwindCSS.",
-        fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel. Stack : Next.js, TailwindCSS.",
+        en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel.",
+        fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel.",
       },
     },
   ],

@@ -19,6 +19,7 @@ import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
+import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
 
 type ProjectListProps = {
@@ -188,75 +189,105 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex flex-1 flex-col gap-10 px-6 pt-12 pb-10 duration-300 sm:px-10"
+              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex flex-1 flex-col gap-6 px-4 pt-6 pb-8 duration-300 sm:px-10 sm:pt-10"
             >
-              <header className="flex flex-col gap-4">
-                {inProgress && (
-                  <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
-                    <span
-                      className="bg-info size-1.5 rounded-full"
-                      aria-hidden
-                    />
-                    {t.tags[projectTags.wip]}
-                  </span>
-                )}
-                <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-                  {project.name}
-                </Dialog.Title>
-                <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
-                  {description}
-                </Dialog.Description>
-              </header>
-
-              <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
-                <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
-                  {t.sheet.note}
-                </span>
-                {t.items[project.slug].tooltip}
-              </aside>
-
-              <dl className="border-line grid grid-cols-[6rem_1fr] border-t text-sm">
-                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
-                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
-                {groups.map(({ group, tags }) => (
-                  <Meta key={group} label={t.sheet[group]}>
-                    <span className="flex flex-wrap gap-1.5">
-                      {tags.map((tag) => (
-                        <TechTag
-                          key={tag}
-                          label={t.tags[tag]}
-                          color={tagStyles[tag].color}
-                          Icon={tagStyles[tag].Icon}
-                        />
-                      ))}
-                    </span>
-                  </Meta>
-                ))}
-              </dl>
-
-              {links.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <span className="text-ink-muted font-mono text-[11px]">
-                    {t.sheet.links}
-                  </span>
-                  {links.map(({ href, label, Icon }) => (
-                    <a
-                      key={href}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3.5 text-[15px] transition-colors focus-visible:outline-2"
-                    >
-                      <Icon className="size-4" />
-                      {label}
-                      <ArrowUpRight
-                        className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              {/* Bento grid: one column on phones, two from sm up. Blocks with no
+                  content are not rendered, so no empty cell is left behind. */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2">
+                <BentoCell className="sm:col-span-2">
+                  {inProgress && (
+                    <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
+                      <span
+                        className="bg-info size-1.5 rounded-full"
                         aria-hidden
                       />
-                    </a>
-                  ))}
-                </div>
-              )}
+                      {t.tags[projectTags.wip]}
+                    </span>
+                  )}
+                  <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+                    {project.name}
+                  </Dialog.Title>
+                </BentoCell>
+
+                <BentoCell className="sm:col-span-2">
+                  <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
+                    {description}
+                  </Dialog.Description>
+                </BentoCell>
+
+                {project.previewImage && (
+                  <div className="border-line bg-surface relative min-h-40 overflow-hidden rounded-lg border sm:row-span-2">
+                    <Image
+                      src={project.previewImage}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 300px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
+                <BentoCell>
+                  <dl className="flex flex-col gap-3">
+                    <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
+                    <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
+                  </dl>
+                </BentoCell>
+
+                <BentoCell>
+                  <aside className="text-ink-muted text-[15px] leading-relaxed">
+                    <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
+                      {t.sheet.note}
+                    </span>
+                    {t.items[project.slug].tooltip}
+                  </aside>
+                </BentoCell>
+
+                {groups.length > 0 && (
+                  <BentoCell className="sm:col-span-2">
+                    <dl className="flex flex-col gap-3">
+                      {groups.map(({ group, tags }) => (
+                        <Meta key={group} label={t.sheet[group]}>
+                          <span className="flex flex-wrap gap-1.5">
+                            {tags.map((tag) => (
+                              <TechTag
+                                key={tag}
+                                label={t.tags[tag]}
+                                color={tagStyles[tag].color}
+                                Icon={tagStyles[tag].Icon}
+                              />
+                            ))}
+                          </span>
+                        </Meta>
+                      ))}
+                    </dl>
+                  </BentoCell>
+                )}
+
+                {links.length > 0 && (
+                  <BentoCell className="sm:col-span-2">
+                    <span className="text-ink-muted font-mono text-[11px]">
+                      {t.sheet.links}
+                    </span>
+                    {links.map(({ href, label, Icon }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link border-line bg-paper hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3.5 text-[15px] transition-colors focus-visible:outline-2"
+                      >
+                        <Icon className="size-4" />
+                        {label}
+                        <ArrowUpRight
+                          className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          aria-hidden
+                        />
+                      </a>
+                    ))}
+                  </BentoCell>
+                )}
+              </div>
 
               {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
               <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
@@ -299,6 +330,26 @@ export default function ProjectList({
   );
 }
 
+/** One bento cell: a rounded card on the site's surface colour, using the card radius. */
+function BentoCell({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "border-line bg-surface flex flex-col gap-3 rounded-lg border p-4",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 function Meta({
   label,
   children,
@@ -307,11 +358,9 @@ function Meta({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <dt className="border-line text-ink-muted border-b py-3 font-mono text-[11px]">
-        {label}
-      </dt>
-      <dd className="border-line text-ink border-b py-3">{children}</dd>
-    </>
+    <div className="flex flex-col gap-1">
+      <dt className="text-ink-muted font-mono text-[11px]">{label}</dt>
+      <dd className="text-ink text-[15px]">{children}</dd>
+    </div>
   );
 }

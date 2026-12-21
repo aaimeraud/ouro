@@ -13,6 +13,7 @@ export enum projectTags {
   uiUx = "UI/UX Design",
   next = "Next.js",
   react = "React",
+  tailwind = "Tailwind CSS",
   tauri = "Tauri",
   rust = "Rust",
   php = "PHP",

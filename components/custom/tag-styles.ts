@@ -6,6 +6,7 @@ import {
   Php,
   ReactLogo,
   Rust,
+  TailwindCss,
   Tauri,
 } from "@/components/icons/tech";
 import { projectTags } from "@/lib/types/projects.types";
@@ -34,6 +35,11 @@ export const tagStyles: Record<GroupedTag, TagStyle> = {
   // Brands: official logo and colour (https://simpleicons.org)
   [projectTags.next]: { group: "stack", Icon: NextJs, color: NEUTRAL },
   [projectTags.react]: { group: "stack", Icon: ReactLogo, color: "#61DAFB" },
+  [projectTags.tailwind]: {
+    group: "stack",
+    Icon: TailwindCss,
+    color: "#06B6D4",
+  },
   [projectTags.rust]: { group: "stack", Icon: Rust, color: NEUTRAL },
   [projectTags.go]: { group: "stack", Icon: Go, color: "#00ADD8" },
   [projectTags.githubActions]: {

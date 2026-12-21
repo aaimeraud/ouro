@@ -171,7 +171,7 @@ export default function ProjectList({
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)]",
+              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
@@ -202,7 +202,10 @@ export default function ProjectList({
             <article
               key={project.slug}
               className={cn(
-                "animate-in fade-in-0 flex flex-1 flex-col gap-6 px-4 pt-6 pb-8 duration-300 [animation-timing-function:var(--ease-sheet)] sm:px-10 sm:pt-10",
+                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
+                // Opening: each block fades and rises in, 40ms apart
+                staggered &&
+                  "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",
                 // Switching: the new content slides in from the side it comes from
                 !staggered &&
                   (direction > 0
@@ -210,110 +213,90 @@ export default function ProjectList({
                     : "motion-safe:slide-in-from-left-4"),
               )}
             >
-              {/* Bento grid: one column on phones, two from sm up. Blocks with no
-                  content are not rendered, so no empty cell is left behind. */}
-              <div
-                className={cn(
-                  "grid grid-cols-1 gap-3 sm:grid-flow-dense sm:grid-cols-2",
-                  // Opening: each cell fades and rises in, 60ms apart
-                  staggered &&
-                    "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:60ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:180ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:240ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:300ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:360ms]",
+              <header className="flex flex-col gap-3">
+                {inProgress && (
+                  <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
+                    <span
+                      className="bg-info size-1.5 rounded-full"
+                      aria-hidden
+                    />
+                    {t.tags[projectTags.wip]}
+                  </span>
                 )}
-              >
-                <BentoCell className="sm:col-span-2">
-                  {inProgress && (
-                    <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
-                      <span
-                        className="bg-info size-1.5 rounded-full"
+                <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+                  {project.name}
+                </Dialog.Title>
+                <Dialog.Description className="text-ink max-w-[46ch] text-[17px] leading-relaxed sm:text-lg">
+                  {description}
+                </Dialog.Description>
+              </header>
+
+              {project.previewImage && (
+                <div className="border-line bg-surface relative aspect-video overflow-hidden rounded-lg border">
+                  <Image
+                    src={project.previewImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 640px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              <dl className="grid grid-cols-2 gap-4">
+                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
+                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
+              </dl>
+
+              <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
+                <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
+                  {t.sheet.note}
+                </span>
+                {t.items[project.slug].tooltip}
+              </aside>
+
+              {groups.length > 0 && (
+                <dl className="border-line flex flex-col gap-3 border-t pt-4">
+                  {groups.map(({ group, tags }) => (
+                    <Meta key={group} label={t.sheet[group]}>
+                      <span className="flex flex-wrap gap-1.5">
+                        {tags.map((tag) => (
+                          <TechTag
+                            key={tag}
+                            label={t.tags[tag]}
+                            color={tagStyles[tag].color}
+                            Icon={tagStyles[tag].Icon}
+                          />
+                        ))}
+                      </span>
+                    </Meta>
+                  ))}
+                </dl>
+              )}
+
+              {links.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-ink-muted font-mono text-[11px]">
+                    {t.sheet.links}
+                  </span>
+                  {links.map(({ href, label, Icon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3 text-[15px] transition-[color,border-color,transform] duration-200 ease-out focus-visible:outline-2 motion-safe:active:scale-[0.98]"
+                    >
+                      <Icon className="size-4" />
+                      {label}
+                      <ArrowUpRight
+                        className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                         aria-hidden
                       />
-                      {t.tags[projectTags.wip]}
-                    </span>
-                  )}
-                  <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-                    {project.name}
-                  </Dialog.Title>
-                </BentoCell>
-
-                <BentoCell className="sm:col-span-2">
-                  <Dialog.Description className="text-ink max-w-[46ch] text-lg leading-relaxed">
-                    {description}
-                  </Dialog.Description>
-                </BentoCell>
-
-                {project.previewImage && (
-                  <div className="border-line bg-surface relative min-h-40 overflow-hidden rounded-lg border sm:row-span-2">
-                    <Image
-                      src={project.previewImage}
-                      alt=""
-                      fill
-                      sizes="(min-width: 640px) 300px, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-
-                <BentoCell>
-                  <dl className="flex flex-col gap-3">
-                    <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
-                    <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
-                  </dl>
-                </BentoCell>
-
-                <BentoCell>
-                  <aside className="text-ink-muted text-[15px] leading-relaxed">
-                    <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
-                      {t.sheet.note}
-                    </span>
-                    {t.items[project.slug].tooltip}
-                  </aside>
-                </BentoCell>
-
-                {groups.length > 0 && (
-                  <BentoCell className="sm:col-span-2">
-                    <dl className="flex flex-col gap-3">
-                      {groups.map(({ group, tags }) => (
-                        <Meta key={group} label={t.sheet[group]}>
-                          <span className="flex flex-wrap gap-1.5">
-                            {tags.map((tag) => (
-                              <TechTag
-                                key={tag}
-                                label={t.tags[tag]}
-                                color={tagStyles[tag].color}
-                                Icon={tagStyles[tag].Icon}
-                              />
-                            ))}
-                          </span>
-                        </Meta>
-                      ))}
-                    </dl>
-                  </BentoCell>
-                )}
-
-                {links.length > 0 && (
-                  <BentoCell className="sm:col-span-2">
-                    <span className="text-ink-muted font-mono text-[11px]">
-                      {t.sheet.links}
-                    </span>
-                    {links.map(({ href, label, Icon }) => (
-                      <a
-                        key={href}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link border-line bg-paper hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3.5 text-[15px] transition-colors focus-visible:outline-2"
-                      >
-                        <Icon className="size-4" />
-                        {label}
-                        <ArrowUpRight
-                          className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                          aria-hidden
-                        />
-                      </a>
-                    ))}
-                  </BentoCell>
-                )}
-              </div>
+                    </a>
+                  ))}
+                </div>
+              )}
 
               {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
               <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
@@ -353,26 +336,6 @@ export default function ProjectList({
         </Dialog.Portal>
       </Dialog.Root>
     </>
-  );
-}
-
-/** One bento cell: a rounded card on the site's surface colour, using the card radius. */
-function BentoCell({
-  className,
-  children,
-}: {
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "border-line bg-surface flex flex-col gap-3 rounded-lg border p-4",
-        className,
-      )}
-    >
-      {children}
-    </div>
   );
 }
 

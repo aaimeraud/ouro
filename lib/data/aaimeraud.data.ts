@@ -8,7 +8,7 @@ export const aaimeraud = {
   projects,
   socials,
   profile: {
-    portrait: "/images/portrait.png",
+    portrait: "/images/portrait.webp",
     // Shown in turn on the home page; the first one is the still photo for reduced motion
     portraitFrames: [
       "/images/profile/portrait-02.webp",

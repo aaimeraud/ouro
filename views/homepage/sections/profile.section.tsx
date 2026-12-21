@@ -19,8 +19,9 @@ const Profile = ({ locale }: ProfileProps) => {
 
   return (
     // On phones the photo sits above the text (column), and from sm up it sits beside it (row).
+    // From sm up the photo and text share the same vertical centre
     // The photo starts below the controls, so the text keeps the full width
-    <section className="relative flex flex-col items-start gap-4 pt-24 pb-8 sm:flex-row sm:pt-14">
+    <section className="relative flex flex-col items-start gap-4 pt-24 pb-8 sm:flex-row sm:items-center sm:pt-14">
       {/* top-10 is the padding above the /now and /cv nav: same spot on every page */}
       <div className="absolute top-10 right-0">
         <PageControls locale={locale} />
@@ -29,7 +30,8 @@ const Profile = ({ locale }: ProfileProps) => {
       <Tooltip>
         <TooltipTrigger
           render={
-            <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1">
+            // sm:h-auto + sm:self-stretch: from sm up the photo spans the height of the text block, and object-cover keeps the photo's ratio
+            <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1 sm:h-auto sm:self-stretch">
               <RotatingPortrait
                 sources={profile.portraitFrames}
                 alt={`${t.profile.portraitAlt} ${profile.username}`}

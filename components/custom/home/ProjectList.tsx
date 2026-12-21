@@ -1,5 +1,7 @@
 "use client";
 
+import type { StackTag } from "@/components/custom/tag-styles";
+import TechTag from "@/components/custom/TechTag";
 import { Github } from "@/components/icons/github";
 import {
   Tooltip,
@@ -61,7 +63,9 @@ export default function ProjectList({
   const previous = projects[(shown - 1 + projects.length) % projects.length];
   const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
-  const tags = project.tags.filter((tag) => tag !== projectTags.wip);
+  const tags = project.tags.filter(
+    (tag): tag is StackTag => tag !== projectTags.wip,
+  );
   const links = [
     project.website && {
       href: project.website.url,
@@ -195,12 +199,7 @@ export default function ProjectList({
                   <Meta label={t.sheet.stack}>
                     <span className="flex flex-wrap gap-1.5">
                       {tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="border-line bg-surface text-ink-muted rounded border px-1.5 py-0.5 font-mono text-[11px]"
-                        >
-                          {t.tags[tag]}
-                        </span>
+                        <TechTag key={tag} tag={tag} label={t.tags[tag]} />
                       ))}
                     </span>
                   </Meta>

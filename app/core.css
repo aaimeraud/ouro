@@ -150,6 +150,7 @@
  * - heat (teal): the accent, used only by the activity heatmap and the CV bullets;
  * - info (dusty rose): special information (open to work, in progress, live).
  * Everything else stays neutral so those three colours keep their meaning.
+ * One exception: project tags wear their brand's colour (components/custom/tag-styles.ts).
  * The light paper is a warm off-white rather than pure white, easier on the eyes;
  * body text stays above 4.5:1 contrast on it.
  */

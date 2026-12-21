@@ -1,4 +1,4 @@
-import { activity, activityTotal } from "@/lib/data/activity.data";
+import { getActivity } from "@/lib/data/activity";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "cn";
@@ -34,9 +34,10 @@ const periods = [
   { weeks: FULL_FROM, style: "hidden @[26rem]:inline @[34rem]:hidden" },
 ];
 
-const Activity = ({ locale }: ActivityProps) => {
+const Activity = async ({ locale }: ActivityProps) => {
   const t = getDictionary(locale).activity;
-  const weeks = Math.ceil(activity.length / 7);
+  const { days, total, isSample } = await getActivity();
+  const weeks = Math.ceil(days.length / 7);
   const month = new Intl.DateTimeFormat(locale, {
     month: "short",
     timeZone: "UTC",
@@ -51,21 +52,25 @@ const Activity = ({ locale }: ActivityProps) => {
   // holding the 1st (as on GitHub), plus the opening column for a month the
   // grid starts in after its 1st.
   const months = Array.from({ length: weeks }, (_, week) => {
-    const first = new Date(activity[week * 7].date);
-    const last = new Date(
-      activity[Math.min(week * 7 + 6, activity.length - 1)].date,
-    );
+    const first = new Date(days[week * 7].date);
+    const last = new Date(days[Math.min(week * 7 + 6, days.length - 1)].date);
     const crosses = first.getUTCMonth() !== last.getUTCMonth();
     if (week > 0 && !crosses && first.getUTCDate() !== 1) return null;
     return month.format(crosses ? last : first).replace(".", "");
   });
+
+  // When the grid opens on the tail of a month, its label would collide with
+  // the next month's label: skip it, as GitHub does with close labels.
+  const MIN_LABEL_GAP = 3;
+  const nextLabel = months.findIndex((label, week) => week > 0 && label);
+  if (nextLabel > 0 && nextLabel < MIN_LABEL_GAP) months[0] = null;
 
   return (
     <section className="rule-top flex flex-col gap-3 py-10">
       <div className="text-ink-muted flex items-baseline justify-between gap-4 font-mono text-xs">
         <h2>{t.title}</h2>
         <p>
-          <span className="text-ink tabular-nums">{activityTotal}</span>{" "}
+          <span className="text-ink tabular-nums">{total}</span>{" "}
           {t.contributions}
         </p>
       </div>
@@ -89,7 +94,7 @@ const Activity = ({ locale }: ActivityProps) => {
             ))}
           </div>
           <div className="grid auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
-            {activity.map((entry, index) => (
+            {days.map((entry, index) => (
               <span
                 key={entry.date}
                 title={`${entry.count} ${t.cell} ${day.format(new Date(entry.date))}`}
@@ -107,10 +112,11 @@ const Activity = ({ locale }: ActivityProps) => {
               {/* The total above covers the year, so say when the grid shows less */}
               {periods.map(({ weeks: shown, style }) => (
                 <span key={shown} className={style}>
-                  {t.lastWeeks.replace("{weeks}", String(shown))} ·{" "}
+                  {t.lastWeeks.replace("{weeks}", String(shown))}
+                  {isSample ? " · " : null}
                 </span>
               ))}
-              {t.sample}
+              {isSample ? t.sample : null}
             </span>
             <span className="flex items-center gap-[3px]">
               {t.less}

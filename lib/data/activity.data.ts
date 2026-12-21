@@ -1,9 +1,9 @@
 /**
  * Sample GitHub activity for the redesign prototype.
  *
- * The values are generated, not fetched: the real data needs a GitHub token,
- * which is a separate decision. The generator is seeded, so the server and every
- * build render the same grid.
+ * The values are generated, not fetched: they stand in for the activity
+ * heatmap when no GitHub token is configured or the API call fails. The
+ * generator is seeded, so every fallback renders the same grid.
  */
 
 export type ActivityDay = {
@@ -68,6 +68,9 @@ function generate(): ActivityDay[] {
   return days;
 }
 
-export const activity = generate();
+export const sampleActivity = generate();
 
-export const activityTotal = activity.reduce((sum, day) => sum + day.count, 0);
+export const sampleActivityTotal = sampleActivity.reduce(
+  (sum, day) => sum + day.count,
+  0,
+);

@@ -22,7 +22,7 @@ export const en = {
     nameTooltip: "But you can call me",
     description: "Looking for an apprenticeship in software development",
     jobTitle: "Junior Full-Stack Developer",
-    openTo: "Open to an apprenticeship",
+    openTo: "Looking for an apprenticeship",
   },
   theme: {
     toLight: "Switch to light mode",

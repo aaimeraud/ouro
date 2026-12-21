@@ -19,7 +19,7 @@ export const fr: Dictionary = {
     nameTooltip: "Mais tu peux m'appeler",
     description: "En recherche d'une alternance en développement logiciel",
     jobTitle: "Développeur full-stack junior",
-    openTo: "Ouvert à une alternance",
+    openTo: "En recherche d'alternance",
   },
   theme: {
     toLight: "Passer en mode clair",

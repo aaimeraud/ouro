@@ -4,6 +4,7 @@ import About from "@/views/homepage/sections/about.section";
 import Footer from "@/views/homepage/sections/footer.section";
 import Profile from "@/views/homepage/sections/profile.section";
 import Projects from "@/views/homepage/sections/projects.section";
+import Recommendations from "@/views/homepage/sections/recommendations.section";
 
 type HomepageProps = {
   locale: Locale;
@@ -21,6 +22,7 @@ export default function Homepage({ locale }: HomepageProps) {
       <Profile profilePicture={true} locale={locale} />
       <About locale={locale} />
       <Projects locale={locale} />
+      <Recommendations locale={locale} />
       <Footer locale={locale} />
     </main>
   );

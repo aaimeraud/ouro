@@ -23,6 +23,9 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   const labels = getActivityLabels(days, locale);
+  // The one label screen readers get for the whole grid. Each day is hidden
+  // from assistive tech, so the total must say it is sample data when it is.
+  const summary = `${t.title}: ${total} ${t.contributions}${isSample ? `, ${t.sample}` : ""}`;
 
   // A month label sits above the first column showing that month: the week
   // holding the 1st, as on GitHub. A month that began before the grid opened
@@ -63,7 +66,7 @@ const Activity = async ({ locale }: ActivityProps) => {
               </span>
             ))}
           </div>
-          <ActivityGrid days={days} labels={labels} />
+          <ActivityGrid days={days} labels={labels} summary={summary} />
 
           <div className="text-ink-muted mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[10px]">
             <span>

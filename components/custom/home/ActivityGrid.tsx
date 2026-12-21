@@ -9,8 +9,10 @@ import { hiddenWeekStyles, levelStyles } from "./activity-styles";
 
 type ActivityGridProps = {
   days: ActivityDay[];
-  /** Localised tooltip and accessible name for each day, by index. */
+  /** Localised tooltip text for each day, by index. */
   labels: string[];
+  /** Localised accessible name of the whole grid, e.g. the yearly total. */
+  summary: string;
 };
 
 type ActiveDay = {
@@ -24,17 +26,24 @@ const VIEWPORT_MARGIN = 8;
 const TOOLTIP_GAP = 8;
 
 /**
- * The day cells of the activity heatmap. Each cell is a keyboard-focusable
- * button whose aria-label is the same text as the tooltip shown on hover or
- * focus. One shared tooltip follows the active cell, clamped to the viewport
- * and placed out of flow so it never shifts the layout or overflows on mobile.
+ * The day cells of the activity heatmap. The cells are not focusable: with
+ * hundreds of them, a keyboard or screen reader user would have to walk through
+ * each one. The grid is one image with a single summary label instead, and the
+ * cells are hidden from assistive tech. The tooltip is for pointer and touch
+ * users only. One shared tooltip follows the active cell, clamped to the
+ * viewport and placed out of flow so it never shifts the layout or overflows on
+ * mobile.
  */
-export default function ActivityGrid({ days, labels }: ActivityGridProps) {
+export default function ActivityGrid({
+  days,
+  labels,
+  summary,
+}: ActivityGridProps) {
   const weeks = Math.ceil(days.length / 7);
   const [active, setActive] = useState<ActiveDay | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  const show = (index: number, target: HTMLButtonElement) => {
+  const show = (index: number, target: HTMLElement) => {
     const rect = target.getBoundingClientRect();
     setActive({
       index,
@@ -72,22 +81,20 @@ export default function ActivityGrid({ days, labels }: ActivityGridProps) {
 
   return (
     <>
-      <div className="grid auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
+      <div
+        role="img"
+        aria-label={summary}
+        className="grid auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]"
+      >
         {days.map((entry, index) => (
-          <button
+          <div
             key={entry.date}
-            type="button"
-            aria-label={labels[index]}
+            aria-hidden="true"
             onMouseEnter={(event) => show(index, event.currentTarget)}
             onMouseLeave={() => hide(index)}
-            onFocus={(event) => show(index, event.currentTarget)}
-            onBlur={() => hide(index)}
             onClick={(event) => show(index, event.currentTarget)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") hide(index);
-            }}
             className={cn(
-              "hover:ring-ink/40 focus-visible:ring-ink aspect-square cursor-default rounded-[2px] p-0 transition-shadow hover:ring-1 focus-visible:ring-2 focus-visible:outline-none",
+              "hover:ring-ink/40 aspect-square cursor-default rounded-[2px] transition-shadow hover:ring-1",
               levelStyles[entry.level],
               hiddenWeekStyles(weeks - 1 - Math.floor(index / 7)),
             )}

@@ -45,7 +45,7 @@ const withLinks = (text: string): ReactNode[] =>
     );
   });
 
-/** Decorative: the frame already names aaimebot. */
+/** Decorative: the label above each bubble already names aaimebot. */
 const Avatar = () => (
   <Image
     src="/images/aaimebot.webp"
@@ -58,15 +58,21 @@ const Avatar = () => (
 
 const BotMessage = ({
   className,
+  name,
   children,
 }: {
   className?: string;
+  /** Spoken name shown above the bubble, as in a basic chat app */
+  name: string;
   children: ReactNode;
 }) => (
   <div className={cn("flex items-end gap-2", className)}>
     <Avatar />
-    <div className="bg-ink/[0.07] max-w-[86%] min-w-0 rounded-2xl rounded-bl-[5px] px-3.5 py-2 wrap-anywhere">
-      {children}
+    <div className="flex max-w-[86%] min-w-0 flex-col gap-1">
+      <span className="text-ink-muted pl-1 font-mono text-xs">{name}</span>
+      <div className="bg-ink/[0.07] min-w-0 rounded-2xl rounded-bl-[5px] px-3.5 py-2 wrap-anywhere">
+        {children}
+      </div>
     </div>
   </div>
 );
@@ -131,21 +137,6 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
 
   return (
     <div className="border-line flex h-[31rem] flex-col overflow-hidden rounded-lg border text-[15px] leading-normal sm:h-[28rem]">
-      <div className="border-line text-ink-muted flex h-10 shrink-0 items-center justify-between border-b pr-1.5 pl-4 font-mono text-xs">
-        <span>{bot}</span>
-        {asked.length > 0 && (
-          <button
-            ref={reset}
-            type="button"
-            onClick={startOver}
-            className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2.5 transition-colors focus-visible:outline-2"
-          >
-            <RotateCcw className="size-3" aria-hidden />
-            {labels.reset}
-          </button>
-        )}
-      </div>
-
       {/* role="log" announces each new message once. Focusable, to scroll with the arrow keys.
           relative keeps the screen-reader labels inside, or they would lengthen the page. */}
       <div
@@ -156,7 +147,7 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
         className="bg-surface focus-visible:outline-brand relative min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
         <div className="flex min-h-full flex-col justify-end gap-2 p-3.5">
-          <BotMessage>{labels.greeting}</BotMessage>
+          <BotMessage name={bot}>{labels.greeting}</BotMessage>
           {asked.map((index, position) => {
             const waiting = typing && position === asked.length - 1;
             return (
@@ -172,7 +163,7 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
                 </p>
                 {waiting ? (
                   <div key="typing" aria-hidden>
-                    <BotMessage className={enter}>
+                    <BotMessage name={bot} className={enter}>
                       <span className="flex h-[1.5em] items-center gap-1">
                         {[0, 150, 300].map((delay) => (
                           <span
@@ -186,14 +177,24 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
                   </div>
                 ) : (
                   // A new element, not the dots' one: it is announced whole
-                  <BotMessage key="answer" className={enter}>
-                    <span className="sr-only">{bot} : </span>
+                  <BotMessage key="answer" name={bot} className={enter}>
                     {withLinks(items[index].answer)}
                   </BotMessage>
                 )}
               </div>
             );
           })}
+          {asked.length > 0 && (
+            <button
+              ref={reset}
+              type="button"
+              onClick={startOver}
+              className="hover:bg-ink/5 hover:text-ink text-ink-muted focus-visible:outline-brand inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 self-end rounded-md px-2.5 font-mono text-xs transition-colors focus-visible:outline-2"
+            >
+              <RotateCcw className="size-3" aria-hidden />
+              {labels.reset}
+            </button>
+          )}
         </div>
       </div>
 

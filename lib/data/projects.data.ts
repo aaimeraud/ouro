@@ -25,6 +25,11 @@ export const projects: Project[] = [
     name: "skills",
     type: type.collection,
     tags: [tag.openSource, tag.githubActions, tag.wip],
+    website: createLink({
+      url: "https://www.skills.sh/aaimeraud/skills",
+      label: "skills.sh",
+      type: LinkType.external,
+    }),
     repo: createLink({
       url: "https://github.com/aaimeraud/skills",
       label: "skills",

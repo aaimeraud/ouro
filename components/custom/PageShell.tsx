@@ -11,7 +11,7 @@ export default async function PageShell({ children }: { children: ReactNode }) {
 
   return (
     // relative: the photo trail is positioned against the whole page.
-    // overflow-x-clip keeps the full-width hairlines from adding a horizontal scrollbar
+    // overflow-x-clip keeps anything wider than the screen from adding a horizontal scrollbar
     <div className="bg-paper text-ink selection:bg-heat/20 relative min-h-dvh overflow-x-clip transition-colors duration-200 print:bg-transparent">
       {/* The side rails only show once the column is narrower than the screen: below 700px they would sit on the screen edges */}
       <main className="border-line mx-auto min-h-dvh max-w-[700px] px-6 min-[700px]:border-x sm:px-10 print:max-w-none print:border-none print:px-0">

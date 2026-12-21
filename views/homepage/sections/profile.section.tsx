@@ -31,7 +31,7 @@ const Profile = ({ locale }: ProfileProps) => {
         <TooltipTrigger
           render={
             // sm:h-auto + sm:self-stretch: from sm up the photo spans the height of the text block, and object-cover keeps the photo's ratio
-            <div className="ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1 sm:h-auto sm:self-stretch">
+            <div className="page-enter ring-line size-16 shrink-0 overflow-hidden rounded-xl ring-1 sm:h-auto sm:self-stretch">
               <RotatingPortrait
                 sources={profile.portraitFrames}
                 alt={`${t.profile.portraitAlt} ${profile.username}`}
@@ -46,7 +46,7 @@ const Profile = ({ locale }: ProfileProps) => {
       </Tooltip>
 
       {/* self-stretch: on phones the text takes the full width under the photo */}
-      <div className="flex min-w-0 flex-col gap-1.5 self-stretch sm:flex-1 sm:self-auto">
+      <div className="page-enter flex min-w-0 flex-col gap-1.5 self-stretch sm:flex-1 sm:self-auto">
         <Tooltip>
           <TooltipTrigger
             render={

@@ -7,6 +7,7 @@ import {
 import { getActivity, getActivityLabels } from "@/lib/data/activity";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import type { CSSProperties } from "react";
 import { cn } from "cn";
 
 type ActivityProps = {
@@ -36,7 +37,10 @@ const Activity = async ({ locale }: ActivityProps) => {
   });
 
   return (
-    <section className="rule-top flex flex-col gap-3 py-10">
+    <section
+      style={{ "--enter": 2 } as CSSProperties}
+      className="page-enter rule-top flex flex-col gap-3 py-10"
+    >
       <div className="text-ink-muted flex items-baseline justify-between gap-4 font-mono text-xs">
         <h2>{t.title}</h2>
         <p>

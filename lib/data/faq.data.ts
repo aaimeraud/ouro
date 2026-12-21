@@ -111,8 +111,8 @@ export const faq = {
         fr: "Que disent les employeurs de Daniel ?",
       },
       answer: {
-        en: "Kani Diarra, founder of ComKani, in a [recommendation](RECOMMENDATION_URL): “Daniel showed strong technical skills, real intellectual curiosity and a constant desire to learn and grow.” “Daniel is a respectful, dedicated and pleasant person with whom I enjoyed working.”",
-        fr: "Kani Diarra, fondatrice de ComKani, dans une [recommandation](RECOMMENDATION_URL) : « Daniel a su démontrer de solides compétences techniques, une réelle curiosité intellectuelle et une volonté constante d’apprendre et de progresser. » « Daniel est une personne respectueuse, investie et agréable avec laquelle j’ai pris plaisir à travailler. »",
+        en: "Kani Diarra, founder of ComKani, in a [recommendation](https://www.linkedin.com/in/danielfortun%C3%A9/details/recommendations/?detailScreenTabIndex=0): “Daniel showed strong technical skills, real intellectual curiosity and a constant desire to learn and grow.” “Daniel is a respectful, dedicated and pleasant person with whom I enjoyed working.”",
+        fr: "Kani Diarra, fondatrice de ComKani, dans une [recommandation](https://www.linkedin.com/in/danielfortun%C3%A9/details/recommendations/?detailScreenTabIndex=0) : « Daniel a su démontrer de solides compétences techniques, une réelle curiosité intellectuelle et une volonté constante d’apprendre et de progresser. » « Daniel est une personne respectueuse, investie et agréable avec laquelle j’ai pris plaisir à travailler. »",
       },
     },
   ] satisfies FaqItem[],

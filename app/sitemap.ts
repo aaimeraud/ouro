@@ -3,7 +3,7 @@ import { locales, pagePath } from "@/lib/i18n/config";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
-const LAST_MODIFIED = new Date("2026-10-20");
+const LAST_MODIFIED = new Date("2026-12-21");
 
 /** Every page, with the date it last changed. */
 const pages = [

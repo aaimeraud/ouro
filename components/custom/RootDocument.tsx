@@ -45,7 +45,10 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
       // The theme script changes the class before React hydrates
       suppressHydrationWarning
     >
-      <body className="bg-neutral-50 dark:bg-neutral-900">
+      <body
+        // Same paper as PageShell: when the page is pulled past its end, this colour shows
+        className="bg-paper"
+      >
         {/* First in <body>: a blocking inline script, so it runs before anything paints */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <TooltipProvider>{children}</TooltipProvider>

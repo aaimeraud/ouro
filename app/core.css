@@ -175,7 +175,10 @@
   --info: #e59aab;
 }
 
-/* A hairline that runs across the whole viewport, crossing the column's side rails. */
+/*
+ * A hairline across the column, stopping at its side rails (700px wide, see PageShell).
+ * On phones the column is the whole screen, so min() keeps it full width there.
+ */
 @utility rule-top {
   position: relative;
   &::before {
@@ -183,7 +186,7 @@
     position: absolute;
     top: 0;
     left: 50%;
-    width: 100vw;
+    width: min(100vw, 700px);
     translate: -50% 0;
     border-top: 1px solid var(--line);
   }

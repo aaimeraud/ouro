@@ -161,7 +161,7 @@ export default function ProjectList({
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-4",
+              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-4 sm:overflow-hidden",
               "motion-safe:transition-transform motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[starting-style]:translate-x-[100vw]",
             )}
           >
@@ -191,7 +191,7 @@ export default function ProjectList({
             {/* Keyed by project so the content fades in again on every change */}
             <article
               key={project.slug}
-              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex flex-1 flex-col gap-6 px-4 pt-6 pb-8 duration-300 sm:px-10 sm:pt-10"
+              className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 flex min-h-0 flex-1 flex-col gap-4 px-4 pt-4 pb-6 duration-300 sm:gap-3 sm:px-8 sm:pt-6 sm:pb-5"
             >
               {/* Bento grid: one column on phones, two from sm up. Blocks with no
                   content are not rendered, so no empty cell is left behind. */}
@@ -206,7 +206,7 @@ export default function ProjectList({
                       {t.tags[projectTags.wip]}
                     </span>
                   )}
-                  <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+                  <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight">
                     {project.name}
                   </Dialog.Title>
                 </BentoCell>

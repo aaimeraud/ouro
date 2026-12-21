@@ -82,8 +82,8 @@ export const cv: Cv = {
     {
       label: { en: "Languages", fr: "Langages" },
       items: {
-        en: "TypeScript, JavaScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Go, Python, SQL",
-        fr: "TypeScript, JavaScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL",
+        en: "TypeScript, HTML, CSS | familiar with: PHP, Java, C++ | learning: Rust, Go, Python, SQL",
+        fr: "TypeScript, HTML, CSS | notions : PHP, Java, C++ | en apprentissage : Rust, Go, Python, SQL",
       },
     },
     {
@@ -100,8 +100,8 @@ export const cv: Cv = {
     {
       label: { en: "Tools", fr: "Outils" },
       items: {
-        en: "Git, GitHub, Docker, Bash/Linux, Figma, Penpot",
-        fr: "Git, GitHub, Docker, Bash/Linux, Figma, Penpot",
+        en: "GitHub, Docker, Linux, Figma",
+        fr: "GitHub, Docker, Linux, Figma",
       },
     },
     {
@@ -111,8 +111,8 @@ export const cv: Cv = {
     {
       label: { en: "AI", fr: "IA" },
       items: {
-        en: "Agentic development (Claude Code, OpenCode, T3 Code), automation workflows (n8n)",
-        fr: "Développement agentique (Claude Code, OpenCode, T3 Code), workflows d'automatisation (n8n)",
+        en: "Agentic development (Claude Code, Conductor), N8N",
+        fr: "Développement agentique (Claude Code, Conductor), N8N",
       },
     },
   ],

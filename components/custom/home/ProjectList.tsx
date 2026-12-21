@@ -15,6 +15,7 @@ import {
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { projectTags, type Project } from "@/lib/types/projects.types";
+import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
@@ -164,12 +165,21 @@ export default function ProjectList({
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
                 / {pad(projects.length)}
               </span>
-              <Dialog.Close
-                aria-label={t.actions.close}
-                className="hover:bg-ink/5 hover:text-ink focus-visible:outline-brand grid size-8 place-items-center rounded-md transition-colors focus-visible:outline-2"
-              >
-                <X className="size-4" />
-              </Dialog.Close>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Dialog.Close
+                      aria-label={t.actions.close}
+                      className={iconButtonStyles}
+                    />
+                  }
+                >
+                  <X className="size-4" aria-hidden />
+                </TooltipTrigger>
+                <TooltipContent side="bottom" sideOffset={6}>
+                  {t.actions.close}
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             {/* Keyed by project so the content fades in again on every change */}
@@ -209,7 +219,12 @@ export default function ProjectList({
                   <Meta key={group} label={t.sheet[group]}>
                     <span className="flex flex-wrap gap-1.5">
                       {tags.map((tag) => (
-                        <TechTag key={tag} tag={tag} label={t.tags[tag]} />
+                        <TechTag
+                          key={tag}
+                          label={t.tags[tag]}
+                          color={tagStyles[tag].color}
+                          Icon={tagStyles[tag].Icon}
+                        />
                       ))}
                     </span>
                   </Meta>

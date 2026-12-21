@@ -147,7 +147,7 @@
 /*
  * Portfolio palette "Café & bleu canard". Exactly three colours, one job each:
  * - brand (coffee): the primary ink for the name, links and project titles;
- * - heat (teal): the accent, used only by the activity heatmap;
+ * - heat (teal): the accent, used only by the activity heatmap and the CV bullets;
  * - info (dusty rose): special information (open to work, in progress, live).
  * Everything else stays neutral so those three colours keep their meaning.
  * The light paper is a warm off-white rather than pure white, easier on the eyes;

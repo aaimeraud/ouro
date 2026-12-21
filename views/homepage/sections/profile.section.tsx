@@ -18,8 +18,9 @@ const Profile = ({ locale }: ProfileProps) => {
   const { profile } = aaimeraud;
 
   return (
-    // On phones the photo starts below the controls, so the text keeps the full width
-    <section className="relative flex items-start gap-4 pt-24 pb-8 sm:pt-14">
+    // On phones the photo sits above the text (column), and from sm up it sits beside it (row).
+    // The photo starts below the controls, so the text keeps the full width
+    <section className="relative flex flex-col items-start gap-4 pt-24 pb-8 sm:flex-row sm:pt-14">
       {/* top-10 is the padding above the /now and /cv nav: same spot on every page */}
       <div className="absolute top-10 right-0">
         <PageControls locale={locale} />
@@ -42,7 +43,8 @@ const Profile = ({ locale }: ProfileProps) => {
         </TooltipContent>
       </Tooltip>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-0.5">
+      {/* self-stretch: on phones the text takes the full width under the photo */}
+      <div className="flex min-w-0 flex-col gap-1.5 self-stretch pt-0.5 sm:flex-1 sm:self-auto">
         <Tooltip>
           <TooltipTrigger
             render={

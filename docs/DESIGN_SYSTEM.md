@@ -143,29 +143,26 @@ Still in the code, not to be copied:
 
 - The shadcn red behind `destructive`: the palette has no error colour, and the
   site shows no error state.
-- Tailwind greys, blue, red and teal in `actionButtonStyles`, `Tag.tsx`,
-  `LinkCustom.tsx` and `components/ui/dialog.tsx`.
 
 ## Which component when
 
-| Need                        | Use                                                        |
-| --------------------------- | ---------------------------------------------------------- |
-| Page frame                  | `PageShell`                                                |
-| Sub-page header and section | `SubpageNav`, `SubpageSection`, `subpageStyles`            |
-| Language and theme controls | `PageControls`                                             |
-| Action button               | `components/ui/button` with `quietActionStyles`            |
-| Icon-only button            | `iconButtonStyles`, with an `aria-label` and a tooltip     |
-| Text link                   | `subpageStyles.link`; `MaybeLink` if the URL may be absent |
-| Short hint on hover/focus   | `components/ui/tooltip`                                    |
-| Short list of choices       | `components/ui/dropdown-menu`                              |
-| Technology or domain tag    | `TechTag`, with `tag-styles.ts`                            |
-| Scrolling frame             | `ScrollArea`; put `ref`, `role` and `tabIndex` on it       |
-| Project list and details    | `ProjectList` (rows and side sheet)                        |
-| Questions and answers       | `FaqChat`                                                  |
-| Expandable CV entry         | `CvEntryItem`                                              |
+| Need                        | Use                                                               |
+| --------------------------- | ----------------------------------------------------------------- |
+| Page frame                  | `PageShell`                                                       |
+| Sub-page header and section | `SubpageNav`, `SubpageSection`, `subpageStyles`                   |
+| Language and theme controls | `PageControls`                                                    |
+| Action button               | `ActionButton variant="quiet"`                                    |
+| Icon-only button            | `ActionButton variant="icon"`, with an `aria-label` and a tooltip |
+| Text link                   | `TextLink`; `MaybeLink` if the URL may be absent                  |
+| Short hint on hover/focus   | `components/ui/tooltip`                                           |
+| Short list of choices       | `components/ui/dropdown-menu`                                     |
+| Technology or domain tag    | `TechTag`, with `tag-styles.ts`                                   |
+| Status (open, in progress)  | `StatusChip`                                                      |
+| Scrolling frame             | `ScrollArea`; put `ref`, `role` and `tabIndex` on it              |
+| Project list and details    | `ProjectList` (rows and side sheet)                               |
+| Questions and answers       | `FaqChat`                                                         |
+| Expandable CV entry         | `CvEntryItem`                                                     |
 
 - A tooltip is never the only place for information: touch screens have no hover.
-- Not used by any page, do not start using them: `Tag`, `LinkCustom`,
-  `ActionsButtonGroup`, `components/ui/button-group`, `separator` and `dialog`.
 - Do not edit `components/ui/` by hand. Style it from the caller or through the
   variables above.

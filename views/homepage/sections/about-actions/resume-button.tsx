@@ -1,25 +1,16 @@
-import { Button } from "@/components/ui/button";
+import ActionButton from "@/components/custom/ActionButton";
 import { getDictionary } from "@/lib/i18n";
 import { pagePath, type Locale } from "@/lib/i18n/config";
-import { cn } from "cn";
 import { FileText } from "lucide-react";
 import Link from "next/link";
-import { actionButtonStyles } from "./styles";
 
-/** Link to the /cv page (which offers the PDF), styled like the other action buttons. */
-export function ResumeButton({
-  locale,
-  className,
-}: {
-  locale: Locale;
-  className?: string;
-}) {
+/** Link to the /cv page (which offers the PDF), looking like the other action buttons. */
+export function ResumeButton({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
   return (
-    <Button
-      className={cn(actionButtonStyles, className)}
-      size={"default"}
+    <ActionButton
+      variant="quiet"
       nativeButton={false}
       render={<Link href={pagePath(locale, "/cv")} />}
     >
@@ -27,6 +18,6 @@ export function ResumeButton({
       <FileText className="md:hidden" />
       <span className="md:hidden">{t.ai.resumeShort}</span>
       <span className="hidden md:inline">{t.ai.resume}</span>
-    </Button>
+    </ActionButton>
   );
 }

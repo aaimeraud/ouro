@@ -1,12 +1,13 @@
+import ActionButton from "@/components/custom/ActionButton";
 import PageControls from "@/components/custom/PageControls";
+import TextLink from "@/components/custom/TextLink";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { pagePath, type Locale } from "@/lib/i18n/config";
-import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
-import { cn } from "@sglara/cn";
+import { cn } from "cn";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -19,10 +20,6 @@ export const subpageStyles = {
   label: cn("font-mono text-xs text-ink-muted"),
   item: cn("flex flex-col gap-0.5 text-[15px] leading-relaxed text-ink"),
   note: cn("text-ink-muted"),
-  link: cn(
-    "inline-flex items-center gap-0.5 font-medium text-brand underline decoration-brand/25 underline-offset-4 transition-colors",
-    "hover:decoration-brand",
-  ),
 };
 
 /** "Back home" on the left; extra actions, the language and the theme on the right. */
@@ -42,11 +39,11 @@ export const SubpageNav = ({
     <Tooltip>
       <TooltipTrigger
         render={
-          <Link
-            href={pagePath(locale)}
+          <ActionButton
+            variant="icon"
+            render={<Link href={pagePath(locale)} />}
             // Icon only, so the label moves to the accessible name
             aria-label={backLabel}
-            className={iconButtonStyles}
           />
         }
       >
@@ -93,15 +90,15 @@ export const MaybeLink = ({
   children: ReactNode;
 }) =>
   url ? (
-    <a
+    <TextLink
       href={url}
-      className={subpageStyles.link}
+      className="inline-flex items-center gap-0.5"
       target="_blank"
       rel="noopener noreferrer"
     >
       {children}
       <ArrowUpRight className="size-3.5" aria-hidden />
-    </a>
+    </TextLink>
   ) : (
     <span className="text-ink font-medium">{children}</span>
   );

@@ -1,5 +1,6 @@
 import PageControls from "@/components/custom/PageControls";
 import RotatingPortrait from "@/components/custom/home/RotatingPortrait";
+import StatusChip from "@/components/custom/StatusChip";
 import {
   Tooltip,
   TooltipContent,
@@ -62,10 +63,9 @@ const Profile = ({ locale }: ProfileProps) => {
           </TooltipContent>
         </Tooltip>
         <p className="text-ink-muted text-sm">{t.profile.jobTitle} · Paris</p>
-        <p className="bg-info/10 text-info mt-1 inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
-          <span className="bg-info size-1.5 rounded-full" aria-hidden />
+        <StatusChip as="p" className="mt-1">
           {t.profile.openTo}
-        </p>
+        </StatusChip>
       </div>
     </section>
   );

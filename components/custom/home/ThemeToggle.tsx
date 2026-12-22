@@ -1,11 +1,11 @@
 "use client";
 
+import ActionButton from "@/components/custom/ActionButton";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { Moon, Sun } from "lucide-react";
 
 type ThemeToggleProps = {
@@ -30,11 +30,7 @@ export default function ThemeToggle({ toLight, toDark }: ThemeToggleProps) {
 
   return (
     <Tooltip>
-      <TooltipTrigger
-        render={
-          <button type="button" onClick={toggle} className={iconButtonStyles} />
-        }
-      >
+      <TooltipTrigger render={<ActionButton variant="icon" onClick={toggle} />}>
         <Moon className="size-4 dark:hidden" aria-hidden />
         <Sun className="hidden size-4 dark:block" aria-hidden />
         <span className="sr-only dark:hidden">{toDark}</span>

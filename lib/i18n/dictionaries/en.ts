@@ -136,7 +136,8 @@ export const en = {
       },
       rrss: {
         description: "A selection of RSS feeds I like",
-        tooltip: "One-shotted this one, I have to work on the UI I know lol...",
+        tooltip:
+          "One-shotted this one. Since then, I've added features and updated the UI.",
       },
       aarshi: {
         description:

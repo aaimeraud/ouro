@@ -184,12 +184,16 @@ export default function ProjectList({
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
-            {/* Out of the tab order: focus starts on the close button, and the keys scroll from there */}
+            {/* Out of the tab order: focus starts on the close button, and the keys scroll from there.
+                The panel hands it the focus after a switch, so it is named after the project
+                for screen readers to announce which one is now shown. */}
             <ScrollArea
               ref={scroller}
               className="flex-1"
               viewportClassName="outline-none"
               tabIndex={-1}
+              role="group"
+              aria-label={project.name}
             >
               <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
                 <span>

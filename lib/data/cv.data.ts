@@ -254,13 +254,5 @@ export const cv: Cv = {
         fr: "Site personnel, refait de zéro avec Next.js et React, avec une attention particulière au design UI/UX.",
       },
     },
-    {
-      slug: "aimerss",
-      date: { en: "May 2026", fr: "Mai 2026" },
-      description: {
-        en: "RSS feed aggregator (dynamic routes, RSS parsing), responsive, deployed on Vercel.",
-        fr: "Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel.",
-      },
-    },
   ],
 };

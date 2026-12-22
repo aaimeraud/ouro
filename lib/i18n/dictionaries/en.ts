@@ -134,10 +134,6 @@ export const en = {
         tooltip:
           "I've finally made this fourth redesign in almost a day after a long time of procrastination...",
       },
-      aimerss: {
-        description: "A selection of RSS feeds I like",
-        tooltip: "One-shotted this one, I have to work on the UI I know lol...",
-      },
       aarshi: {
         description:
           "A CLI that scaffolds a Next.js app and simplifies my developer experience",

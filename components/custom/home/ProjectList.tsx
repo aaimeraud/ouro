@@ -65,15 +65,13 @@ export default function ProjectList({
     overrides[item.slug]?.description ?? t.items[item.slug].description;
   const yearOf = (item: Project) => overrides[item.slug]?.year ?? item.year;
 
-  // The arrow keys mirror the Previous / Up next buttons at the bottom of the sheet.
+  // The arrow keys mirror the Previous / Next buttons at the bottom of the sheet.
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowRight") step(1);
     if (event.key === "ArrowLeft") step(-1);
   };
 
   const project = projects[shown];
-  const upNext = projects[(shown + 1) % projects.length];
-  const previous = projects[(shown - 1 + projects.length) % projects.length];
   const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter(
@@ -164,17 +162,17 @@ export default function ProjectList({
         <Dialog.Portal>
           {/* Only mounted while open. It also stops taking clicks as soon as it starts fading out. */}
           <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] data-[ending-style]:pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
-          {/* A near full-screen panel, 8px in from every edge on phones and 16px
-              from sm up, with the same
-              rounded-lg radius as the site's cards. It slides in from the right;
-              100vw moves it fully past the viewport edge.
+          {/* A near full-screen panel, 24px in from every edge on phones (the
+              page's own side gutter, so the two line up) and 16px from sm up,
+              with the same rounded-lg radius as the site's cards. It slides in
+              from the right; 100vw moves it fully past the viewport edge.
               overflow-x-clip hides the sideways slide of the switched content
               without making a horizontal scrollbar: on phones the panel scrolls
               vertically, which would otherwise turn overflow-x into auto. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
+              "border-line bg-paper text-ink fixed inset-6 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
@@ -301,37 +299,30 @@ export default function ProjectList({
                 </div>
               )}
 
-              {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
-              <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
+              {/* The sheet's only on-screen navigation: previous on the left, next on
+                  the right. min-h-11 keeps each button 44px tall, a comfortable touch target. */}
+              <nav className="border-line mt-auto flex items-center justify-between gap-4 border-t pt-4">
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  className="group/prev focus-visible:outline-brand flex items-end gap-3 text-left focus-visible:outline-2"
+                  className="group/prev text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
                 >
-                  <ArrowLeft className="text-ink-muted group-hover/prev:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/prev:-translate-x-1" />
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="text-ink-muted font-mono text-[11px]">
-                      {t.sheet.previous}
-                    </span>
-                    <span className="text-ink group-hover/prev:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
-                      {previous.name}
-                    </span>
-                  </span>
+                  <ArrowLeft
+                    className="text-ink-muted group-hover/prev:text-brand size-4 shrink-0 transition-transform group-hover/prev:-translate-x-1"
+                    aria-hidden
+                  />
+                  {t.sheet.previous}
                 </button>
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  className="group/next focus-visible:outline-brand flex items-end justify-end gap-3 text-right focus-visible:outline-2"
+                  className="group/next text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
                 >
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="text-ink-muted font-mono text-[11px]">
-                      {t.sheet.upNext}
-                    </span>
-                    <span className="text-ink group-hover/next:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
-                      {upNext.name}
-                    </span>
-                  </span>
-                  <ArrowRight className="text-ink-muted group-hover/next:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/next:translate-x-1" />
+                  {t.sheet.next}
+                  <ArrowRight
+                    className="text-ink-muted group-hover/next:text-brand size-4 shrink-0 transition-transform group-hover/next:translate-x-1"
+                    aria-hidden
+                  />
                 </button>
               </nav>
             </article>

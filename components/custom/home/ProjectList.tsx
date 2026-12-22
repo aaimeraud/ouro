@@ -5,6 +5,7 @@ import {
   tagStyles,
   type GroupedTag,
 } from "@/components/custom/tag-styles";
+import ScrollArea from "@/components/custom/ScrollArea";
 import TechTag from "@/components/custom/TechTag";
 import { Github } from "@/components/icons/github";
 import {
@@ -20,7 +21,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
 import Image from "next/image";
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 type ProjectListProps = {
   projects: Project[];
@@ -50,6 +51,7 @@ export default function ProjectList({
   const [direction, setDirection] = useState<1 | -1>(1);
   // Opening staggers the bento cells in; switching only slides the new content.
   const [staggered, setStaggered] = useState(true);
+  const scroller = useRef<HTMLDivElement>(null);
 
   const open = (next: number) => {
     setShown(next);
@@ -166,166 +168,186 @@ export default function ProjectList({
               page's own side gutter, so the two line up) and 16px from sm up,
               with the same rounded-lg radius as the site's cards. It slides in
               from the right; 100vw moves it fully past the viewport edge.
-              overflow-x-clip hides the sideways slide of the switched content
-              without making a horizontal scrollbar: on phones the panel scrolls
-              vertically, which would otherwise turn overflow-x into auto. */}
+              The panel clips; the scroll area inside it scrolls everything, header
+              included, when the window is too short, and hides the sideways slide
+              of the switched content. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
+            // Switching project removes the focused button and the panel gets the
+            // focus: pass it on, or the up and down keys would scroll nothing.
+            onFocus={(event) => {
+              if (event.target === event.currentTarget)
+                scroller.current?.focus({ preventScroll: true });
+            }}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-6 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
+              "border-line bg-paper text-ink fixed inset-6 z-50 flex flex-col overflow-hidden rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)]",
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
-            <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
-              <span>
-                {t.sheet.counter}{" "}
-                <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
-                / {pad(projects.length)}
-              </span>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Dialog.Close
-                      aria-label={t.actions.close}
-                      className={iconButtonStyles}
-                    />
-                  }
-                >
-                  <X className="size-4" aria-hidden />
-                </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={6}>
-                  {t.actions.close}
-                </TooltipContent>
-              </Tooltip>
-            </div>
-
-            {/* Keyed by project so the content fades in again on every change */}
-            <article
-              key={project.slug}
-              className={cn(
-                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
-                // Opening: each block fades and rises in, 40ms apart
-                staggered &&
-                  "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",
-                // Switching: the new content slides in from the side it comes from
-                !staggered &&
-                  (direction > 0
-                    ? "motion-safe:slide-in-from-right-4"
-                    : "motion-safe:slide-in-from-left-4"),
-              )}
+            {/* Out of the tab order: focus starts on the close button, and the keys scroll from there.
+                The panel hands it the focus after a switch, so it is named after the project
+                for screen readers to announce which one is now shown. */}
+            <ScrollArea
+              ref={scroller}
+              className="flex-1"
+              viewportClassName="outline-none"
+              tabIndex={-1}
+              role="group"
+              aria-label={project.name}
             >
-              <header className="flex flex-col gap-3">
-                {inProgress && (
-                  <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
-                    <span
-                      className="bg-info size-1.5 rounded-full"
-                      aria-hidden
-                    />
-                    {t.tags[projectTags.wip]}
-                  </span>
-                )}
-                <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-                  {project.name}
-                </Dialog.Title>
-                <Dialog.Description className="text-ink max-w-[46ch] text-[17px] leading-relaxed sm:text-lg">
-                  {description}
-                </Dialog.Description>
-              </header>
-
-              {project.previewImage && (
-                <div className="border-line bg-surface relative aspect-video overflow-hidden rounded-lg border">
-                  <Image
-                    src={project.previewImage}
-                    alt=""
-                    fill
-                    sizes="(min-width: 640px) 640px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-
-              <dl className="grid grid-cols-2 gap-4">
-                <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
-                <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
-              </dl>
-
-              <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
-                <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
-                  {t.sheet.note}
+              <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
+                <span>
+                  {t.sheet.counter}{" "}
+                  <span className="text-ink tabular-nums">
+                    {pad(shown + 1)}
+                  </span>{" "}
+                  / {pad(projects.length)}
                 </span>
-                {t.items[project.slug].tooltip}
-              </aside>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Dialog.Close
+                        aria-label={t.actions.close}
+                        className={iconButtonStyles}
+                      />
+                    }
+                  >
+                    <X className="size-4" aria-hidden />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" sideOffset={6}>
+                    {t.actions.close}
+                  </TooltipContent>
+                </Tooltip>
+              </div>
 
-              {groups.length > 0 && (
-                <dl className="border-line flex flex-col gap-3 border-t pt-4">
-                  {groups.map(({ group, tags }) => (
-                    <Meta key={group} label={t.sheet[group]}>
-                      <span className="flex flex-wrap gap-1.5">
-                        {tags.map((tag) => (
-                          <TechTag
-                            key={tag}
-                            label={t.tags[tag]}
-                            color={tagStyles[tag].color}
-                            Icon={tagStyles[tag].Icon}
-                          />
-                        ))}
-                      </span>
-                    </Meta>
-                  ))}
-                </dl>
-              )}
-
-              {links.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <span className="text-ink-muted font-mono text-[11px]">
-                    {t.sheet.links}
-                  </span>
-                  {links.map(({ href, label, Icon }) => (
-                    <a
-                      key={href}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3 text-[15px] transition-[color,border-color,transform] duration-200 ease-out focus-visible:outline-2 motion-safe:active:scale-[0.98]"
-                    >
-                      <Icon className="size-4" />
-                      {label}
-                      <ArrowUpRight
-                        className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              {/* Keyed by project so the content fades in again on every change */}
+              <article
+                key={project.slug}
+                className={cn(
+                  "animate-in fade-in-0 flex flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
+                  // Opening: each block fades and rises in, 40ms apart
+                  staggered &&
+                    "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",
+                  // Switching: the new content slides in from the side it comes from
+                  !staggered &&
+                    (direction > 0
+                      ? "motion-safe:slide-in-from-right-4"
+                      : "motion-safe:slide-in-from-left-4"),
+                )}
+              >
+                <header className="flex flex-col gap-3">
+                  {inProgress && (
+                    <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
+                      <span
+                        className="bg-info size-1.5 rounded-full"
                         aria-hidden
                       />
-                    </a>
-                  ))}
-                </div>
-              )}
+                      {t.tags[projectTags.wip]}
+                    </span>
+                  )}
+                  <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+                    {project.name}
+                  </Dialog.Title>
+                  <Dialog.Description className="text-ink max-w-[46ch] text-[17px] leading-relaxed sm:text-lg">
+                    {description}
+                  </Dialog.Description>
+                </header>
 
-              {/* The sheet's only on-screen navigation: previous on the left, next on
+                {project.previewImage && (
+                  <div className="border-line bg-surface relative aspect-video overflow-hidden rounded-lg border">
+                    <Image
+                      src={project.previewImage}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 640px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
+                <dl className="grid grid-cols-2 gap-4">
+                  <Meta label={t.sheet.type}>{t.kind[project.type]}</Meta>
+                  <Meta label={t.sheet.year}>{yearOf(project)}</Meta>
+                </dl>
+
+                <aside className="border-line text-ink-muted border-l-2 pl-4 text-[15px] leading-relaxed">
+                  <span className="text-ink-muted/80 mb-1 block font-mono text-[11px]">
+                    {t.sheet.note}
+                  </span>
+                  {t.items[project.slug].tooltip}
+                </aside>
+
+                {groups.length > 0 && (
+                  <dl className="border-line flex flex-col gap-3 border-t pt-4">
+                    {groups.map(({ group, tags }) => (
+                      <Meta key={group} label={t.sheet[group]}>
+                        <span className="flex flex-wrap gap-1.5">
+                          {tags.map((tag) => (
+                            <TechTag
+                              key={tag}
+                              label={t.tags[tag]}
+                              color={tagStyles[tag].color}
+                              Icon={tagStyles[tag].Icon}
+                            />
+                          ))}
+                        </span>
+                      </Meta>
+                    ))}
+                  </dl>
+                )}
+
+                {links.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <span className="text-ink-muted font-mono text-[11px]">
+                      {t.sheet.links}
+                    </span>
+                    {links.map(({ href, label, Icon }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link border-line bg-surface hover:border-brand/30 hover:text-brand focus-visible:outline-brand flex items-center gap-3 rounded-lg border px-4 py-3 text-[15px] transition-[color,border-color,transform] duration-200 ease-out focus-visible:outline-2 motion-safe:active:scale-[0.98]"
+                      >
+                        <Icon className="size-4" />
+                        {label}
+                        <ArrowUpRight
+                          className="ml-auto size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          aria-hidden
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {/* The sheet's only on-screen navigation: previous on the left, next on
                   the right. min-h-11 keeps each button 44px tall, a comfortable touch target. */}
-              <nav className="border-line mt-auto flex items-center justify-between gap-4 border-t pt-4">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  className="group/prev text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
-                >
-                  <ArrowLeft
-                    className="text-ink-muted group-hover/prev:text-brand size-4 shrink-0 transition-transform group-hover/prev:-translate-x-1"
-                    aria-hidden
-                  />
-                  {t.sheet.previous}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  className="group/next text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
-                >
-                  {t.sheet.next}
-                  <ArrowRight
-                    className="text-ink-muted group-hover/next:text-brand size-4 shrink-0 transition-transform group-hover/next:translate-x-1"
-                    aria-hidden
-                  />
-                </button>
-              </nav>
-            </article>
+                <nav className="border-line mt-auto flex items-center justify-between gap-4 border-t pt-4">
+                  <button
+                    type="button"
+                    onClick={() => step(-1)}
+                    className="group/prev text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
+                  >
+                    <ArrowLeft
+                      className="text-ink-muted group-hover/prev:text-brand size-4 shrink-0 transition-transform group-hover/prev:-translate-x-1"
+                      aria-hidden
+                    />
+                    {t.sheet.previous}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => step(1)}
+                    className="group/next text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
+                  >
+                    {t.sheet.next}
+                    <ArrowRight
+                      className="text-ink-muted group-hover/next:text-brand size-4 shrink-0 transition-transform group-hover/next:translate-x-1"
+                      aria-hidden
+                    />
+                  </button>
+                </nav>
+              </article>
+            </ScrollArea>
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>

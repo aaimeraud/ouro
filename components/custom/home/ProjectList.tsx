@@ -162,21 +162,21 @@ export default function ProjectList({
         <Dialog.Portal>
           {/* Only mounted while open. It also stops taking clicks as soon as it starts fading out. */}
           <Dialog.Backdrop className="bg-ink/25 fixed inset-0 z-50 backdrop-blur-[2px] data-[ending-style]:pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:opacity-0 dark:bg-black/50" />
-          {/* A near full-screen panel, 8px in from every edge on phones and 16px
-              from sm up, with the same
-              rounded-lg radius as the site's cards. It slides in from the right;
-              100vw moves it fully past the viewport edge.
+          {/* A near full-screen panel, 24px in from every edge on phones (the
+              page's own side gutter, so the two line up) and 16px from sm up,
+              with the same rounded-lg radius as the site's cards. It slides in
+              from the right; 100vw moves it fully past the viewport edge.
               overflow-x-clip hides the sideways slide of the switched content
               without making a horizontal scrollbar: on phones the panel scrolls
               vertically, which would otherwise turn overflow-x into auto. */}
           <Dialog.Popup
             onKeyDown={onKeyDown}
             className={cn(
-              "border-line bg-paper text-ink fixed inset-2 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
+              "border-line bg-paper text-ink fixed inset-6 z-50 flex flex-col overflow-x-clip overflow-y-auto rounded-lg border shadow-xl shadow-black/5 outline-none sm:inset-y-4 sm:right-4 sm:left-[calc(50%+0.5rem)] sm:overflow-hidden",
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
-            <div className="text-ink-muted flex items-center justify-between px-7 pt-5 font-mono text-xs sm:px-10 sm:pt-4">
+            <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
               <span>
                 {t.sheet.counter}{" "}
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
@@ -203,7 +203,7 @@ export default function ProjectList({
             <article
               key={project.slug}
               className={cn(
-                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-7 pt-6 pb-8 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
+                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
                 // Opening: each block fades and rises in, 40ms apart
                 staggered &&
                   "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",

@@ -1,3 +1,4 @@
+import ActionButton from "@/components/custom/ActionButton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +14,6 @@ import { getDictionary } from "@/lib/i18n";
 import { locales, pagePath, type Locale } from "@/lib/i18n/config";
 import { cn } from "cn";
 import { Check, Languages } from "lucide-react";
-import { iconButtonStyles } from "./styles";
 
 /**
  * Locale switcher, an icon button. Plain links: each locale is its own root layout, so switching does a full page load.
@@ -34,7 +34,7 @@ export function LanguageMenu({
         <TooltipTrigger
           render={
             <DropdownMenuTrigger
-              className={iconButtonStyles}
+              render={<ActionButton variant="icon" />}
               // Says which language is active, since only the icon is visible
               aria-label={`${t.language.label} (${t.language[locale]})`}
             />

@@ -1,8 +1,8 @@
 "use client";
 
+import ActionButton from "@/components/custom/ActionButton";
 import ScrollArea from "@/components/custom/ScrollArea";
-import { Button } from "@/components/ui/button";
-import { quietActionStyles } from "@/views/homepage/sections/about-actions/styles";
+import TextLink from "@/components/custom/TextLink";
 import { cn } from "cn";
 import { RotateCcw } from "lucide-react";
 import Image from "next/image";
@@ -36,13 +36,13 @@ const withLinks = (text: string): ReactNode[] =>
     if (index % 3 === 0) return part;
     if (index % 3 === 2) return null;
     return (
-      <a
+      <TextLink
         key={index}
         href={parts[index + 1]}
-        className="text-brand decoration-brand/25 hover:decoration-brand focus-visible:outline-brand rounded-sm font-medium underline underline-offset-4 transition-colors focus-visible:outline-2"
+        className="focus-visible:outline-brand rounded-sm focus-visible:outline-2"
       >
         {part}
-      </a>
+      </TextLink>
     );
   });
 
@@ -210,21 +210,20 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
         )}
       >
         {next.map((index) => (
-          <Button
+          <ActionButton
             key={index}
-            variant="ghost"
+            variant="quiet"
             disabled={typing}
             // Keeps the focus on the suggestion while the dots are showing
             focusableWhenDisabled
             onClick={() => ask(index)}
             className={cn(
-              quietActionStyles,
               "h-auto min-h-8 max-w-full rounded-2xl py-1 text-left whitespace-normal",
-              "focus-visible:border-brand focus-visible:ring-brand/60 dark:hover:bg-surface focus-visible:ring-2",
+              "focus-visible:border-brand focus-visible:ring-brand/60 focus-visible:ring-2",
             )}
           >
             {items[index].question}
-          </Button>
+          </ActionButton>
         ))}
         {done && (
           <p className="text-ink-muted w-full px-1 text-center text-sm">

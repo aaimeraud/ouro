@@ -5,7 +5,9 @@ import {
   tagStyles,
   type GroupedTag,
 } from "@/components/custom/tag-styles";
+import ActionButton from "@/components/custom/ActionButton";
 import ScrollArea from "@/components/custom/ScrollArea";
+import StatusChip from "@/components/custom/StatusChip";
 import TechTag from "@/components/custom/TechTag";
 import { Github } from "@/components/icons/github";
 import {
@@ -16,7 +18,6 @@ import {
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { projectTags, type Project } from "@/lib/types/projects.types";
-import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
@@ -61,6 +62,8 @@ export default function ProjectList({
     setDirection(delta > 0 ? 1 : -1);
     setStaggered(false);
     open((shown + delta + projects.length) % projects.length);
+    // The next project starts at its title, not where the last one was left.
+    scroller.current?.scrollTo({ top: 0 });
   };
 
   const describe = (item: Project) =>
@@ -208,7 +211,7 @@ export default function ProjectList({
                     render={
                       <Dialog.Close
                         aria-label={t.actions.close}
-                        className={iconButtonStyles}
+                        render={<ActionButton variant="icon" />}
                       />
                     }
                   >
@@ -237,13 +240,7 @@ export default function ProjectList({
               >
                 <header className="flex flex-col gap-3">
                   {inProgress && (
-                    <span className="bg-info/10 text-info inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px]">
-                      <span
-                        className="bg-info size-1.5 rounded-full"
-                        aria-hidden
-                      />
-                      {t.tags[projectTags.wip]}
-                    </span>
+                    <StatusChip>{t.tags[projectTags.wip]}</StatusChip>
                   )}
                   <Dialog.Title className="text-brand text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
                     {project.name}

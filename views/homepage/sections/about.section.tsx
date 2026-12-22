@@ -1,3 +1,4 @@
+import TextLink from "@/components/custom/TextLink";
 import {
   Tooltip,
   TooltipContent,
@@ -12,14 +13,10 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AskAiMenu } from "./about-actions/ask-ai-menu";
 import { ResumeButton } from "./about-actions/resume-button";
-import { quietActionStyles } from "./about-actions/styles";
 
 type AboutProps = {
   locale: Locale;
 };
-
-const linkStyles =
-  "font-medium text-brand underline decoration-brand/25 underline-offset-4 transition-colors hover:decoration-brand";
 
 const About = ({ locale }: AboutProps) => {
   const t = getDictionary(locale);
@@ -55,16 +52,16 @@ const About = ({ locale }: AboutProps) => {
         </p>
         <p>
           {t.about.nowBefore}{" "}
-          <Link href={pagePath(locale, "/now")} className={linkStyles}>
+          <TextLink as={Link} href={pagePath(locale, "/now")}>
             {t.about.nowLink}
-          </Link>
+          </TextLink>
           .
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <AskAiMenu locale={locale} className={quietActionStyles} />
-        <ResumeButton locale={locale} className={quietActionStyles} />
+        <AskAiMenu locale={locale} />
+        <ResumeButton locale={locale} />
       </div>
 
       <ul className="text-ink-muted flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">

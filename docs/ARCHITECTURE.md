@@ -32,7 +32,7 @@ lib/
   site.ts                       → SITE_URL, origine canonique du site
 components/
   ui/                           → primitives shadcn/base-ui (ne pas modifier à la main)
-  custom/                       → composants maison (LinkCustom, ProjectCard, Tag…)
+  custom/                       → composants maison (ActionButton, TextLink, StatusChip…)
 public/
   home.txt        → fichiers destinés aux IA (synchronisation MANUELLE)
 ```

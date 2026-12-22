@@ -8,7 +8,6 @@
 @theme inline {
   --font-mono: var(--font-geist-mono);
   --font-sans: "Allo", system-ui, sans-serif;
-  --font-bagel-fat: var(--font-arrow);
   --font-heading: var(--font-sans);
   /* Portfolio palette: neutral paper and ink, plus three colours with one job each */
   --color-paper: var(--paper);

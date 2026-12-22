@@ -1,3 +1,4 @@
+import ActionButton from "@/components/custom/ActionButton";
 import CvEntryItem from "@/components/custom/cv/CvEntryItem";
 import SkillTags from "@/components/custom/cv/SkillTags";
 import ProjectList from "@/components/custom/home/ProjectList";
@@ -18,8 +19,7 @@ import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { RESUME_PDF } from "@/lib/site";
 import Footer from "@/views/homepage/sections/footer.section";
-import { iconButtonStyles } from "@/views/homepage/sections/about-actions/styles";
-import { cn } from "@sglara/cn";
+import { cn } from "cn";
 import { ArrowUpRight, FileDown } from "lucide-react";
 
 type CvProps = {
@@ -48,9 +48,9 @@ export default function CvPage({ locale }: CvProps) {
         <Tooltip>
           <TooltipTrigger
             render={
-              <a
-                href={RESUME_PDF}
-                className={iconButtonStyles}
+              <ActionButton
+                variant="icon"
+                render={<a href={RESUME_PDF} />}
                 aria-label={t.download}
               />
             }

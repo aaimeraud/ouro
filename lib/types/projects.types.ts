@@ -30,7 +30,7 @@ export enum projectTags {
 export type ProjectSlug =
   | "gua"
   | "skills"
-  | "spacejo" | "ouro" | "aarshi";
+  | "spacejo" | "ouro" | "rrss" | "aarshi";
 
 export interface Project {
   slug: ProjectSlug;

@@ -88,4 +88,21 @@ export const projects: Project[] = [
     }),
     year: "2026",
   }),
+  createProject({
+    slug: "rrss",
+    name: "RRSS",
+    type: type.website,
+    tags: [tag.next, tag.react, tag.tailwind],
+    website: createLink({
+      url: "https://feed.fortunedaniel.com",
+      label: "feed.com",
+      type: LinkType.external,
+    }),
+    repo: createLink({
+      url: "https://github.com/aaimeraud/feed.com",
+      label: "rrss",
+      type: LinkType.external,
+    }),
+    year: "2026",
+  }),
 ];

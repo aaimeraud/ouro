@@ -132,6 +132,11 @@ export const fr: Dictionary = {
         tooltip:
           "J'ai enfin fait ce quatrième redesign en presque une journée, après une longue période de procrastination...",
       },
+      rrss: {
+        description: "Une sélection de flux RSS que j'aime",
+        tooltip:
+          "Celui-ci je l'ai fait en une soirée d'illumination, il faut que je travaille l'UI et j'ai plein d'idées de fonctionnalités à ajouter",
+      },
       aarshi: {
         description:
           "Une CLI qui génère le squelette d'une app Next.js et simplifie mon expérience développeur",

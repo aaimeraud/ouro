@@ -196,3 +196,5 @@ bun run lint
 - Commits au format `type(scope): summary` via GitButler (`but`).
 - Les styles passent par Tailwind (`cn()` pour composer) ; les primitives UI
   viennent de shadcn/base-ui.
+- Couleurs, textes, arrondis, espacements, animations, focus et choix des
+  composants : voir [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) (en anglais).

@@ -90,7 +90,7 @@ export const projects: Project[] = [
   }),
   createProject({
     slug: "rrss",
-    name: "RRSS",
+    name: "rrss",
     type: type.website,
     tags: [tag.next, tag.react, tag.tailwind],
     website: createLink({

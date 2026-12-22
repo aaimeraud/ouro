@@ -82,7 +82,7 @@ Site personnel, refait de zéro avec Next.js et React, avec une attention partic
 
 *Next.js · React*
 
-### [RRSS](https://feed.fortunedaniel.com) · Mai 2026
+### [rrss](https://feed.fortunedaniel.com) · Mai 2026
 
 Agrégateur de flux RSS (routes dynamiques, parsing RSS), responsive, déployé sur Vercel. ([GitHub](https://github.com/aaimeraud/feed.com))
 

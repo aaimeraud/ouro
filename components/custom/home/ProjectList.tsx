@@ -65,15 +65,13 @@ export default function ProjectList({
     overrides[item.slug]?.description ?? t.items[item.slug].description;
   const yearOf = (item: Project) => overrides[item.slug]?.year ?? item.year;
 
-  // The arrow keys mirror the Previous / Up next buttons at the bottom of the sheet.
+  // The arrow keys mirror the Previous / Next buttons at the bottom of the sheet.
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowRight") step(1);
     if (event.key === "ArrowLeft") step(-1);
   };
 
   const project = projects[shown];
-  const upNext = projects[(shown + 1) % projects.length];
-  const previous = projects[(shown - 1 + projects.length) % projects.length];
   const description = describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter(
@@ -178,7 +176,7 @@ export default function ProjectList({
               "motion-safe:ease-sheet motion-safe:transition-[transform,opacity] motion-safe:duration-[500ms] motion-safe:data-[ending-style]:translate-x-[100vw] motion-safe:data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-[100vw] motion-safe:data-[starting-style]:opacity-0",
             )}
           >
-            <div className="text-ink-muted flex items-center justify-between px-6 pt-4 font-mono text-xs sm:px-10">
+            <div className="text-ink-muted flex items-center justify-between px-7 pt-5 font-mono text-xs sm:px-10 sm:pt-4">
               <span>
                 {t.sheet.counter}{" "}
                 <span className="text-ink tabular-nums">{pad(shown + 1)}</span>{" "}
@@ -205,7 +203,7 @@ export default function ProjectList({
             <article
               key={project.slug}
               className={cn(
-                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-5 pt-6 pb-6 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
+                "animate-in fade-in-0 flex min-h-0 flex-1 flex-col gap-5 px-7 pt-6 pb-8 duration-300 [animation-timing-function:var(--ease-sheet)] sm:gap-4 sm:px-8 sm:pt-8 sm:pb-6",
                 // Opening: each block fades and rises in, 40ms apart
                 staggered &&
                   "motion-safe:[&>*]:animate-in motion-safe:[&>*]:fade-in-0 motion-safe:[&>*]:slide-in-from-bottom-2 motion-safe:[&>*]:duration-500 motion-safe:[&>*]:[animation-timing-function:var(--ease-sheet)] motion-safe:[&>*:nth-child(2)]:[animation-delay:40ms] motion-safe:[&>*:nth-child(3)]:[animation-delay:80ms] motion-safe:[&>*:nth-child(4)]:[animation-delay:120ms] motion-safe:[&>*:nth-child(5)]:[animation-delay:160ms] motion-safe:[&>*:nth-child(6)]:[animation-delay:200ms] motion-safe:[&>*:nth-child(7)]:[animation-delay:240ms]",
@@ -301,37 +299,30 @@ export default function ProjectList({
                 </div>
               )}
 
-              {/* The sheet's only on-screen navigation: previous on the left, next on the right */}
-              <nav className="border-line mt-auto grid grid-cols-2 gap-4 border-t pt-6">
+              {/* The sheet's only on-screen navigation: previous on the left, next on
+                  the right. min-h-11 keeps each button 44px tall, a comfortable touch target. */}
+              <nav className="border-line mt-auto flex items-center justify-between gap-4 border-t pt-4">
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  className="group/prev focus-visible:outline-brand flex items-end gap-3 text-left focus-visible:outline-2"
+                  className="group/prev text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
                 >
-                  <ArrowLeft className="text-ink-muted group-hover/prev:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/prev:-translate-x-1" />
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="text-ink-muted font-mono text-[11px]">
-                      {t.sheet.previous}
-                    </span>
-                    <span className="text-ink group-hover/prev:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
-                      {previous.name}
-                    </span>
-                  </span>
+                  <ArrowLeft
+                    className="text-ink-muted group-hover/prev:text-brand size-4 shrink-0 transition-transform group-hover/prev:-translate-x-1"
+                    aria-hidden
+                  />
+                  {t.sheet.previous}
                 </button>
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  className="group/next focus-visible:outline-brand flex items-end justify-end gap-3 text-right focus-visible:outline-2"
+                  className="group/next text-ink hover:text-brand focus-visible:outline-brand flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-[15px] font-medium transition-colors focus-visible:outline-2"
                 >
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="text-ink-muted font-mono text-[11px]">
-                      {t.sheet.upNext}
-                    </span>
-                    <span className="text-ink group-hover/next:text-brand truncate text-2xl font-semibold tracking-tight transition-colors">
-                      {upNext.name}
-                    </span>
-                  </span>
-                  <ArrowRight className="text-ink-muted group-hover/next:text-brand mb-1.5 size-5 shrink-0 transition-transform group-hover/next:translate-x-1" />
+                  {t.sheet.next}
+                  <ArrowRight
+                    className="text-ink-muted group-hover/next:text-brand size-4 shrink-0 transition-transform group-hover/next:translate-x-1"
+                    aria-hidden
+                  />
                 </button>
               </nav>
             </article>

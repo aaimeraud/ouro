@@ -114,6 +114,22 @@ dots are skipped when reduced motion is on).
   (`brand` at 50%). `components/ui/button` adds a `ring` halo.
 - Never remove an outline without giving another visible focus style.
 
+## Scrollbars
+
+Two kinds, both with an `ink-muted` thumb, in light and dark.
+
+- **Frames inside the page** (chat log, project side sheet): `ScrollArea`
+  (`components/custom/ScrollArea.tsx`, built on Base UI Scroll Area). A thin
+  rounded thumb on an `ink` 5% track, drawn over the content's padding and shown
+  only when there is something to scroll.
+- **Page and menus**: the browser's own scrollbar, coloured by
+  `scrollbar-color` on `html`. Its width and shape differ between browsers.
+  Safari only applies the colour since version 26.2, and macOS may hide the bar
+  until you scroll. Both are accepted.
+
+`scrollbar-color` is inherited, and it takes precedence over
+`::-webkit-scrollbar` styles, so do not add those.
+
 ## Colour exceptions
 
 Colours outside the palette that are allowed:
@@ -143,6 +159,7 @@ Still in the code, not to be copied:
 | Short hint on hover/focus   | `components/ui/tooltip`                                    |
 | Short list of choices       | `components/ui/dropdown-menu`                              |
 | Technology or domain tag    | `TechTag`, with `tag-styles.ts`                            |
+| Scrolling frame             | `ScrollArea`; put `ref`, `role` and `tabIndex` on it       |
 | Project list and details    | `ProjectList` (rows and side sheet)                        |
 | Questions and answers       | `FaqChat`                                                  |
 | Expandable CV entry         | `CvEntryItem`                                              |

@@ -48,10 +48,7 @@ export function LanguageMenu({
       </Tooltip>
       <DropdownMenuContent
         align="end"
-        className={
-          // The highlighted item uses the accent colours, which have no dark version
-          "w-full border border-line bg-surface text-ink shadow-lg shadow-black/5 [--accent-foreground:var(--ink)] [--accent:color-mix(in_oklab,var(--ink)_7%,transparent)]"
-        }
+        className="border-line bg-surface text-ink w-full border shadow-lg shadow-black/5"
       >
         {locales.map((code) => (
           <DropdownMenuItem

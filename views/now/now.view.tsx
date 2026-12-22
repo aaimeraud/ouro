@@ -10,7 +10,7 @@ import { now } from "@/lib/data/now.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import Footer from "@/views/homepage/sections/footer.section";
-import { cn } from "@sglara/cn";
+import { cn } from "cn";
 
 type NowProps = {
   locale: Locale;

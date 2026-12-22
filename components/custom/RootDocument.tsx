@@ -1,17 +1,11 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Locale } from "@/lib/i18n/config";
 import "allo-font";
-import { Geist_Mono, M_PLUS_Rounded_1c } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const arrow = M_PLUS_Rounded_1c({
-  variable: "--font-arrow",
   weight: "400",
   subsets: ["latin"],
 });
@@ -41,7 +35,7 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
   return (
     <html
       lang={lang}
-      className={`${geistMono.variable} ${arrow.variable} antialiased`}
+      className={`${geistMono.variable} antialiased`}
       // The theme script changes the class before React hydrates
       suppressHydrationWarning
     >

@@ -62,6 +62,8 @@ export default function ProjectList({
     setDirection(delta > 0 ? 1 : -1);
     setStaggered(false);
     open((shown + delta + projects.length) % projects.length);
+    // The next project starts at its title, not where the last one was left.
+    scroller.current?.scrollTo({ top: 0 });
   };
 
   const describe = (item: Project) =>

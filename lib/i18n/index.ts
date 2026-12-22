@@ -10,6 +10,15 @@ export const getDictionary = (locale: Locale) => dictionaries[locale];
 
 type PageMeta = { title: string; description: string };
 
+// Served from public/ with absolute URLs: file-based images in app/ sit above
+// the route-group layouts, so Next resolved them without our metadataBase.
+const socialImage = (file: string) => ({
+  url: new URL(`/${file}`, SITE_URL).toString(),
+  type: "image/png",
+  width: 1200,
+  height: 630,
+});
+
 /**
  * Page metadata for a locale, including the alternate-language links.
  * Pass `path` for a sub-page, e.g. getMetadata("fr", "/about"), and `meta`
@@ -24,6 +33,11 @@ export const getMetadata = (
     metadataBase: new URL(SITE_URL),
     title: meta.title,
     description: meta.description,
+    openGraph: { images: [socialImage("opengraph-image.png")] },
+    twitter: {
+      card: "summary_large_image",
+      images: [socialImage("twitter-image.png")],
+    },
     alternates: {
       canonical: pagePath(locale, path),
       languages: {

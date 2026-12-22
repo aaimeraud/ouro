@@ -1,5 +1,6 @@
 "use client";
 
+import ScrollArea from "@/components/custom/ScrollArea";
 import { Button } from "@/components/ui/button";
 import { quietActionStyles } from "@/views/homepage/sections/about-actions/styles";
 import { cn } from "cn";
@@ -141,64 +142,64 @@ export default function FaqChat({ bot, labels, items }: FaqChatProps) {
     <div className="border-line flex h-[31rem] flex-col overflow-hidden rounded-lg border text-[15px] leading-normal sm:h-[28rem]">
       {/* role="log" announces each new message once. Focusable, to scroll with the arrow keys.
           relative keeps the screen-reader labels inside, or they would lengthen the page. */}
-      <div
+      <ScrollArea
         ref={log}
         role="log"
         aria-label={labels.title}
         tabIndex={0}
-        className="bg-surface focus-visible:outline-brand relative min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
+        className="bg-surface flex-1"
+        viewportClassName="focus-visible:outline-brand relative focus-visible:outline-2 focus-visible:-outline-offset-2"
+        contentClassName="justify-end gap-2 p-3.5"
       >
-        <div className="flex min-h-full flex-col justify-end gap-2 p-3.5">
-          <BotMessage name={bot}>{labels.greeting}</BotMessage>
-          {asked.map((index, position) => {
-            const waiting = typing && position === asked.length - 1;
-            return (
-              <div key={index} className="flex flex-col gap-2">
-                <p
-                  className={cn(
-                    "bg-brand text-paper dark:bg-brand/20 dark:text-brand max-w-[86%] self-end rounded-2xl rounded-br-[5px] px-3.5 py-2 wrap-anywhere",
-                    enter,
-                  )}
-                >
-                  <span className="sr-only">{labels.you} : </span>
-                  {items[index].question}
-                </p>
-                {waiting ? (
-                  <div key="typing" aria-hidden>
-                    <BotMessage name={bot} className={enter}>
-                      <span className="flex h-[1.5em] items-center gap-1">
-                        {[0, 150, 300].map((delay) => (
-                          <span
-                            key={delay}
-                            className="bg-ink-muted size-1.5 animate-pulse rounded-full [animation-duration:1s]"
-                            style={{ animationDelay: `${delay}ms` }}
-                          />
-                        ))}
-                      </span>
-                    </BotMessage>
-                  </div>
-                ) : (
-                  // A new element, not the dots' one: it is announced whole
-                  <BotMessage key="answer" name={bot} className={enter}>
-                    {withLinks(items[index].answer)}
-                  </BotMessage>
+        <BotMessage name={bot}>{labels.greeting}</BotMessage>
+        {asked.map((index, position) => {
+          const waiting = typing && position === asked.length - 1;
+          return (
+            <div key={index} className="flex flex-col gap-2">
+              <p
+                className={cn(
+                  "bg-brand text-paper dark:bg-brand/20 dark:text-brand max-w-[86%] self-end rounded-2xl rounded-br-[5px] px-3.5 py-2 wrap-anywhere",
+                  enter,
                 )}
-              </div>
-            );
-          })}
-          {asked.length > 0 && (
-            <button
-              ref={reset}
-              type="button"
-              onClick={startOver}
-              className="hover:bg-ink/5 hover:text-ink text-ink-muted focus-visible:outline-brand inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 self-end rounded-md px-2.5 font-mono text-xs transition-colors focus-visible:outline-2"
-            >
-              <RotateCcw className="size-3" aria-hidden />
-              {labels.reset}
-            </button>
-          )}
-        </div>
-      </div>
+              >
+                <span className="sr-only">{labels.you} : </span>
+                {items[index].question}
+              </p>
+              {waiting ? (
+                <div key="typing" aria-hidden>
+                  <BotMessage name={bot} className={enter}>
+                    <span className="flex h-[1.5em] items-center gap-1">
+                      {[0, 150, 300].map((delay) => (
+                        <span
+                          key={delay}
+                          className="bg-ink-muted size-1.5 animate-pulse rounded-full [animation-duration:1s]"
+                          style={{ animationDelay: `${delay}ms` }}
+                        />
+                      ))}
+                    </span>
+                  </BotMessage>
+                </div>
+              ) : (
+                // A new element, not the dots' one: it is announced whole
+                <BotMessage key="answer" name={bot} className={enter}>
+                  {withLinks(items[index].answer)}
+                </BotMessage>
+              )}
+            </div>
+          );
+        })}
+        {asked.length > 0 && (
+          <button
+            ref={reset}
+            type="button"
+            onClick={startOver}
+            className="hover:bg-ink/5 hover:text-ink text-ink-muted focus-visible:outline-brand inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 self-end rounded-md px-2.5 font-mono text-xs transition-colors focus-visible:outline-2"
+          >
+            <RotateCcw className="size-3" aria-hidden />
+            {labels.reset}
+          </button>
+        )}
+      </ScrollArea>
 
       <div
         ref={suggestions}

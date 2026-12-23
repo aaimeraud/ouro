@@ -1,4 +1,5 @@
 import ActionButton from "@/components/custom/ActionButton";
+import CvCollapsibleRow from "@/components/custom/cv/CvCollapsibleRow";
 import CvEntryItem from "@/components/custom/cv/CvEntryItem";
 import SkillTags from "@/components/custom/cv/SkillTags";
 import ProjectList from "@/components/custom/home/ProjectList";
@@ -103,16 +104,25 @@ export default function CvPage({ locale }: CvProps) {
       </SubpageSection>
 
       <SubpageSection title={t.sections.skills} list={false} enter={2}>
-        <dl className="grid gap-x-6 gap-y-2 text-[15px] md:grid-cols-[max-content_1fr]">
-          {cv.skills.map((skill) => (
-            <div key={skill.label.en} className="contents">
-              <dt className="text-ink font-medium">{skill.label[locale]}</dt>
-              <dd className={cn(styles.note, "mb-2 text-sm md:mb-0")}>
+        {/* Tighter than the entry lists: these rows are only a word or two */}
+        <ul className="flex flex-col gap-1">
+          {cv.skills.map((skill, index) => (
+            <CvCollapsibleRow
+              key={skill.label.en}
+              summary={
+                <span className="text-brand min-w-0 flex-1 text-[15px] font-medium">
+                  {skill.label[locale]}
+                </span>
+              }
+              // Languages and frameworks: what a recruiter looks for first
+              defaultOpen={index < 2}
+            >
+              <div className={cn(styles.note, "text-sm")}>
                 <SkillTags text={skill.items[locale]} />
-              </dd>
-            </div>
+              </div>
+            </CvCollapsibleRow>
           ))}
-        </dl>
+        </ul>
       </SubpageSection>
 
       <SubpageSection title={t.sections.experience} enter={3}>

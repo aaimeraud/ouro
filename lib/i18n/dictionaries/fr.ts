@@ -79,7 +79,7 @@ export const fr: Dictionary = {
       counter: "Projet",
       previous: "Précédent",
       next: "Suivant",
-      note: "En aparté",
+      note: "Note",
       type: "Type",
       year: "Année",
       stack: "Stack",
@@ -131,6 +131,11 @@ export const fr: Dictionary = {
         description: "Ce site, tout simplement ^^",
         tooltip:
           "J'ai enfin fait ce quatrième redesign en presque une journée, après une longue période de procrastination...",
+      },
+      rrss: {
+        description: "Une sélection de flux RSS que j'aime",
+        tooltip:
+          "Celui-ci, je l'ai fait en une soirée d'illumination. Depuis, j'ai ajouté des fonctionnalités et mis à jour l'UI.",
       },
       aarshi: {
         description:

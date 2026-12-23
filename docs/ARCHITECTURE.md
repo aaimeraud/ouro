@@ -86,8 +86,10 @@ Le contenu de `/cv` et `/fr/cv` est dans `lib/data/cv.data.ts`, recopié du PDF
 Les projets sont rangés du plus récent au plus ancien ; leurs liens viennent des
 projets de la home via `slug`, et leurs descriptions s'affichent aussi dans les
 fiches de la home. Le chemin du PDF est `RESUME_PDF` dans `lib/site.ts`.
-Les expériences s'affichent en lignes dépliables
-(`components/custom/cv/ExperienceEntry.tsx`), toutes ouvertes à l'impression.
+Les groupes de compétences, les expériences et les formations s'affichent en lignes
+dépliables (`components/custom/cv/CvCollapsibleRow.tsx`), toutes ouvertes à
+l'impression. Une expérience ou une formation sans `points` reste une ligne fixe.
+Les deux premiers groupes de `skills` sont ouverts à l'arrivée : leur ordre compte.
 Les blocs communs aux sous-pages (nav, sections `##`, liens) sont dans
 `components/custom/Subpage.tsx`.
 

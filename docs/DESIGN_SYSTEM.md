@@ -163,7 +163,8 @@ Still in the code, not to be copied:
 | Scrolling frame             | `ScrollArea`; put `ref`, `role` and `tabIndex` on it              |
 | Project list and details    | `ProjectList` (rows and side sheet)                               |
 | Questions and answers       | `FaqChat`                                                         |
-| Expandable CV entry         | `CvEntryItem`                                                     |
+| Expandable CV row           | `CvCollapsibleRow`                                                |
+| Job or degree on the CV     | `CvEntryItem` (uses `CvCollapsibleRow`)                           |
 
 - A tooltip is never the only place for information: touch screens have no hover.
 - Do not edit `components/ui/` by hand. Style it from the caller or through the

@@ -59,7 +59,7 @@ const Profile = ({ locale }: ProfileProps) => {
                 </h1>
               }
             />
-            <TooltipContent side="right" sideOffset={10}>
+            <TooltipContent side="top" sideOffset={10}>
               {t.profile.nameTooltip}{" "}
               <span className="font-bold">{profile.fname}</span>
             </TooltipContent>

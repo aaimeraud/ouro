@@ -80,7 +80,7 @@ export const fr: Dictionary = {
       previous: "Précédent",
       next: "Suivant",
       note: "Note",
-      previewAlt: "Capture d'écran de",
+      previewAlt: "Capture d'écran :",
       type: "Type",
       year: "Année",
       stack: "Stack",

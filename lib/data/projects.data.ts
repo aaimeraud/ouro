@@ -39,7 +39,6 @@ export const projects: Project[] = [
   }),
   createProject({
     slug: "spacejo",
-    previewImage: "/images/projects/spacejo.webp",
     name: "spacejo",
     type: type.game,
     tags: [tag.react, tag.uiUx, tag.openSource, tag.rust, tag.agentic],
@@ -57,7 +56,6 @@ export const projects: Project[] = [
   }),
   createProject({
     slug: "aarshi",
-    previewImage: "/images/projects/aarshi.webp",
     name: "aarshi",
     type: type.cli,
     tags: [tag.openSource, tag.rust, tag.agentic],
@@ -92,7 +90,6 @@ export const projects: Project[] = [
   }),
   createProject({
     slug: "rrss",
-    previewImage: "/images/projects/rrss.webp",
     name: "rrss",
     type: type.website,
     tags: [tag.next, tag.react, tag.tailwind],

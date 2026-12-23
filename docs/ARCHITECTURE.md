@@ -59,8 +59,6 @@ Tous les textes visibles sont dans les dictionnaires.
    est le texte de la fiche (le volet qui s'ouvre sur la home). La ligne de la liste
    garde la `description` courte des dictionnaires. Sans entrée CV, la fiche reprend
    ce texte court.
-4. Facultatif, la capture de la fiche : une image WebP en 16:9 (1280 × 720) dans
-   `public/images/projects/`, déclarée par `previewImage`.
 
 **Réseau social** :
 

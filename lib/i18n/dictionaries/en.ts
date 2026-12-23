@@ -83,7 +83,6 @@ export const en = {
       previous: "Previous",
       next: "Next",
       note: "Side note",
-      previewAlt: "Screenshot of",
       type: "Type",
       year: "Year",
       stack: "Stack",

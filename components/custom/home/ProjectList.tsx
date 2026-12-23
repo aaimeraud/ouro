@@ -260,9 +260,9 @@ export default function ProjectList({
                   <div className="border-line bg-surface relative aspect-video overflow-hidden rounded-lg border">
                     <Image
                       src={project.previewImage}
-                      alt={`${t.sheet.previewAlt} ${project.name}`}
+                      alt=""
                       fill
-                      sizes="(min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 640px) 640px, 100vw"
                       className="object-cover"
                     />
                   </div>

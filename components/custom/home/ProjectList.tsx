@@ -27,9 +27,15 @@ import { useRef, useState, type KeyboardEvent } from "react";
 type ProjectListProps = {
   projects: Project[];
   locale: Locale;
-  /** Replaces the short homepage text, e.g. with the CV's longer description and dates */
+  /**
+   * Replaces the short homepage text, e.g. with the CV's longer description and dates.
+   * `details` replaces the sheet's text only and leaves the row as it is.
+   */
   overrides?: Partial<
-    Record<Project["slug"], { description?: string; year?: string }>
+    Record<
+      Project["slug"],
+      { description?: string; details?: string; year?: string }
+    >
   >;
 };
 
@@ -77,7 +83,7 @@ export default function ProjectList({
   };
 
   const project = projects[shown];
-  const description = describe(project);
+  const description = overrides[project.slug]?.details ?? describe(project);
   const inProgress = project.tags.includes(projectTags.wip);
   const tags = project.tags.filter(
     (tag): tag is GroupedTag => tag !== projectTags.wip,

@@ -5,6 +5,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { aaimeraud } from "@/lib/data/aaimeraud.data";
+import { cv } from "@/lib/data/cv.data";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import type { CSSProperties } from "react";
@@ -16,6 +17,13 @@ type ProjectsProps = {
 const Projects = ({ locale }: ProjectsProps) => {
   const projects = aaimeraud.projects;
   const { projects: t } = getDictionary(locale);
+  // The sheet tells each project as the CV does; the rows keep their short line
+  const overrides = Object.fromEntries(
+    cv.projects.map((project) => [
+      project.slug,
+      { details: project.description[locale] },
+    ]),
+  );
 
   return (
     <section
@@ -31,7 +39,7 @@ const Projects = ({ locale }: ProjectsProps) => {
         </Tooltip>
       </div>
 
-      <ProjectList projects={projects} locale={locale} />
+      <ProjectList projects={projects} locale={locale} overrides={overrides} />
     </section>
   );
 };

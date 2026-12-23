@@ -26,7 +26,8 @@ Tailwind name (`text-ink`, `bg-surface`, `border-line`), never the hex value.
 - `heat` also tints the text selection.
 - Shades come from opacity (`bg-ink/5`, `decoration-brand/25`, `bg-info/10`),
   not from new colours.
-- Body text stays above a 4.5:1 contrast ratio.
+- Body text stays above a 4.5:1 contrast ratio. Do not lay a fixed fade over the
+  page: it lowers the contrast of the text under it.
 
 ### shadcn variables
 
@@ -60,6 +61,7 @@ them to the palette, so never edit a primitive to change its colours.
 | Style                 | Classes                                               |
 | --------------------- | ----------------------------------------------------- |
 | Name on the homepage  | `text-[22px] font-semibold tracking-tight text-brand` |
+| Full name beside it   | `text-sm text-ink-muted`                              |
 | Sub-page title        | `text-4xl font-semibold tracking-tight text-brand`    |
 | Project title (sheet) | `text-4xl sm:text-5xl font-semibold tracking-tight`   |
 | Body                  | `text-[15px] leading-relaxed text-ink`                |

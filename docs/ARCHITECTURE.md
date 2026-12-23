@@ -27,7 +27,9 @@ lib/
   i18n/dictionaries/en.ts       → textes anglais (source de vérité du typage)
   i18n/dictionaries/fr.ts       → traduction française (typée sur en.ts)
   i18n/index.ts                 → getDictionary(locale) + getMetadata(locale)
-  data/aaimeraud.data.ts        → données non traduites : projets, réseaux, identité
+  data/aaimeraud.data.ts        → identité, et regroupe projets et réseaux
+  data/projects.data.ts         → liste des projets
+  data/socials.data.ts          → liste des réseaux sociaux
   seo/json-ld.ts                → données structurées schema.org (WebSite + Person)
   site.ts                       → SITE_URL, origine canonique du site
 components/
@@ -47,15 +49,22 @@ Tous les textes visibles sont dans les dictionnaires.
 
 ## Ajouter un projet ou un réseau social
 
-**Projet** (`lib/data/aaimeraud.data.ts`) :
+**Projet** (`lib/data/projects.data.ts`) :
 
-1. Ajouter l'entrée dans `projects` avec un `slug` unique.
+1. Ajouter l'entrée dans `projects` avec un `slug` unique, et ce `slug` dans le type
+   `ProjectSlug` (`lib/types/projects.types.ts`).
 2. Ajouter ses textes dans les deux dictionnaires, sous `projects.items[slug]`
    (`description`, `tooltip`). Le slug est typé : une faute de frappe casse le build.
+3. Ajouter son entrée dans `projects` de `lib/data/cv.data.ts` : sa `description`
+   est le texte de la fiche (le volet qui s'ouvre sur la home). La ligne de la liste
+   garde la `description` courte des dictionnaires. Sans entrée CV, la fiche reprend
+   ce texte court.
+4. Facultatif, la capture de la fiche : une image WebP en 16:9 (1280 × 720) dans
+   `public/images/projects/`, déclarée par `previewImage`.
 
 **Réseau social** :
 
-1. Ajouter le lien dans `socials` avec un `label` unique.
+1. Ajouter le lien dans `socials` (`lib/data/socials.data.ts`) avec un `label` unique.
 2. Ajouter son tooltip dans les deux dictionnaires, sous `socials[label]`.
    Le label est typé de la même façon.
 
@@ -77,7 +86,8 @@ Les libellés fixes de la page (titres, « mis à jour le »…) sont sous `nowP
 Le contenu de `/cv` et `/fr/cv` est dans `lib/data/cv.data.ts`, recopié du PDF
 `public/pdf/daniel_fortune_[public].pdf` : quand l'un change, mettre l'autre à jour.
 Les projets sont rangés du plus récent au plus ancien ; leurs liens viennent des
-projets de la home via `slug`. Le chemin du PDF est `RESUME_PDF` dans `lib/site.ts`.
+projets de la home via `slug`, et leurs descriptions s'affichent aussi dans les
+fiches de la home. Le chemin du PDF est `RESUME_PDF` dans `lib/site.ts`.
 Les expériences s'affichent en lignes dépliables
 (`components/custom/cv/ExperienceEntry.tsx`), toutes ouvertes à l'impression.
 Les blocs communs aux sous-pages (nav, sections `##`, liens) sont dans

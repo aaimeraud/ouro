@@ -46,17 +46,6 @@ export default function RootDocument({ lang, children }: RootDocumentProps) {
         {/* First in <body>: a blocking inline script, so it runs before anything paints */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <TooltipProvider>{children}</TooltipProvider>
-        {/*
-         * Fixed to the viewport bottom: content scrolling under it fades into the paper
-         * colour toward the edge. A plain gradient is much cheaper to paint on every
-         * scroll than a backdrop blur with a mask. Sits below dialogs (z-50) and never
-         * takes pointer events, so the footer and the chat input underneath stay clickable.
-         * It is fixed, so it adds no height and causes no layout shift.
-         */}
-        <div
-          aria-hidden="true"
-          className="from-paper/90 via-paper/50 pointer-events-none fixed inset-x-0 bottom-0 z-40 h-40 bg-linear-to-t to-transparent"
-        />
       </body>
     </html>
   );
